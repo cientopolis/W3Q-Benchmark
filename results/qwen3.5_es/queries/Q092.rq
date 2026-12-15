@@ -1,0 +1,16 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+
+SELECT ?month (COUNT(?listing) AS ?count)
+WHERE {
+  ?listing a pronto:RealEstateListing .
+  OPTIONAL {
+    ?listing time:hasTime ?timeEntity .
+    ?timeEntity time:inXSDDateTimeStamp ?dateTimeStr .
+    BIND(xsd:date(STR(?dateTimeStr)) AS ?dateVal)
+    BIND(CONCAT(YEAR(?dateVal), "-", MONTH(?dateVal)) AS ?month)
+  }
+}
+GROUP BY ?month
+ORDER BY ASC(?month)

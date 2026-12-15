@@ -1,0 +1,45 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?listing ?priceValue
+WHERE {
+  ?listing a io:RealEstateListing ;
+           io:hasPriceValue ?price .
+  ?price a gr:UnitPriceSpecification ;
+          gr:hasCurrency "USD" ;
+          gr:hasCurrencyValue ?priceValue ;
+          gr:hasUnitOfMeasurement "metre" .
+  ?listing io:hasRealEstateFeature ?property .
+  ?property a io:Apartment ;  # Change this to the appropriate class if needed
+           io:TotalSurface ?surface .
+  FILTER(?priceValue > 0 && ?surface > 0)
+  
+  BIND((SELECT (AVG(?priceValue)) WHERE {
+    ?listing2 a io:RealEstateListing ;
+              io:hasPriceValue ?price2 .
+    ?price2 a gr:UnitPriceSpecification ;
+            gr:hasCurrency "USD" ;
+            gr:hasCurrencyValue ?priceValue2 ;
+            gr:hasUnitOfMeasurement "metre" .
+    ?listing2 io:hasRealEstateFeature ?property2 .
+    ?property2 a io:Apartment ;  # Change this to the appropriate class if needed
+              io:TotalSurface ?surface2 .
+    FILTER(?priceValue2 > 0 && ?surface2 > 0)
+  }) AS ?meanPrice)
+  
+  BIND((SELECT (STDEV(?priceValue)) WHERE {
+    ?listing3 a io:RealEstateListing ;
+              io:hasPriceValue ?price3 .
+    ?price3 a gr:UnitPriceSpecification ;
+            gr:hasCurrency "USD" ;
+            gr:hasCurrencyValue ?priceValue3 ;
+            gr:hasUnitOfMeasurement "metre" .
+    ?listing3 io:hasRealEstateFeature ?property3 .
+    ?property3 a io:Apartment ;  # Change this to the appropriate class if needed
+              io:TotalSurface ?surface3 .
+    FILTER(?priceValue3 > 0 && ?surface3 > 0)
+  }) AS ?stdDev)
+  
+  FILTER(ABS(?priceValue - ?meanPrice) > ?stdDev)
+}

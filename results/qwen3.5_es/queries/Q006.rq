@@ -1,0 +1,29 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+
+SELECT ?periodLabel (COUNT(DISTINCT ?listing) AS ?activeListingsCount)
+WHERE {
+  SELECT DISTINCT 
+    CASE 
+      WHEN time:inXSDDateTimeStamp(?timeStart) <= "2026-03-15T00:00:00"^^xsd:dateTime AND time:inXSDDateTimeStamp(?timeEnd) >= "2026-04-01T00:00:00"^^xsd:dateTime THEN "Abril 2026 (mes medio)"
+      WHEN time:inXSDDateTimeStamp(?timeStart) <= "2026-03-15T00:00:00"^^xsd:datetime AND time:inXSDDateTimeStamp(?timeEnd) < "2026-04-01T00:00:00"^^xsd:dateTime THEN "Marzo 2026 (inicio)"
+      ELSE "Febrero-Mayo 2026 (completo)"
+    END AS ?periodLabel,
+    ?listing
+    
+  WHERE {
+    ?listing a pronto:RealEstateListing ;
+             io:hasTime ?time .
+    
+    BIND(time:inXSDDateTimeStamp(?time) AS ?timeVal)
+    FILTER (?timeVal >= "2026-01-31T00:00:00"^^xsd:dateTime && 
+            ?timeVal <= "2026-05-01T00:00:00"^^xsd:dateTime)
+    
+    BIND(?listing AS ?tStart)
+  }
+}

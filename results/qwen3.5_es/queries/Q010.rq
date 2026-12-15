@@ -1,0 +1,61 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <http://purl.org/vocab/recs#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+
+SELECT ?municipality (AVG(?pricePerM2) AS ?avgPricePerM2) WHERE {
+  SELECT DISTINCT ?municipalityIRI
+  WHERE {
+    GRAPH <default> {
+      ?apartment a io:Apartment ;
+                 rec:includes ?space .
+
+      OPTIONAL {
+        ?listing pronto:RealEstateListing ;
+                  hasFeature ?priceFeature .
+        ?priceFeature io:BasePrice ;
+                       io:hasTime ?timeInstant .
+        FILTER (time:inXSDDateTimeStamp(?timeInstant) <= "2026-05-01T00:00:00"^^xsd:dateTime && time:inXSDDateTimeStamp(?timeInstant) >= "2026-02-01T00:00:00"^^xsd:dateTime)
+        
+        OPTIONAL {
+          ?priceFeature gr:PriceSpecification ;
+                         hasCurrencyValue ?currencyValue .
+          FILTER (gr:hasCurrency(?priceFeature) = "USD")
+        }
+
+        BIND(IF(BOUND(?currencyValue), ?basePrice, NULL) AS ?basePrice)
+      }
+
+      OPTIONAL {
+        ?apartment io:TotalSurface ;
+                    hasSurfaceValue ?surfaceSpec .
+        ?surfaceSpec pronto:SizeSpecification ;
+                      gr:QuantitativeValue ;
+                      hasUnitOfMeasurement uom:metre ;
+                      hasValue ?areaM2 .
+      }
+
+      BIND(IF(BOUND(?basePrice) && BOUND(?areaM2), ?basePrice / ?areaM2, NULL) AS ?pricePerM2)
+
+      OPTIONAL {
+        ?space rec:includes ?addressFeature .
+        ?addressFeature io:Address ;
+                        hasAddressValue ?postalAddr .
+        ?postalAddr io:municipality ?municipalityIRI .
+        
+        FILTER (?municipalityIRI IN (
+          <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires>,
+          <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>))
+      }
+
+    }
+    
+  }
+  
+} GROUP BY ?municipalityIRI HAVING (COUNT(DISTINCT ?apartment) >= 1 && COUNT(?pricePerM2) > 0)

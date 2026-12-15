@@ -1,0 +1,17 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT DISTINCT ?aviso ?inmueble ?coordenadas ?ciudad
+WHERE {
+  ?aviso a pronto:RealEstateListing .
+  ?inmueble a rec:RealEstate ;
+            geo:hasGeometry ?geometria ;
+            io:hasRealEstateFeature ?caracteristicaDireccion .
+  ?geometria geo:asWKT ?coordenadas .
+  ?caracteristicaDireccion a io:Address ;
+                           io:hasAddressValue ?direccion .
+  ?direccion io:town ?ciudad .
+}

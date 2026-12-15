@@ -1,0 +1,12 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?inmueble
+WHERE {
+  ?inmueble a rec:RealEstate ;
+            io:hasRealEstateFeature ?pileta .
+  ?pileta a io:SwimmingPool ;
+          io:hasLiteralValue ?valor .
+  FILTER(?valor = true || LCASE(STR(?valor)) IN ("true", "sí", "si", "yes"))
+}

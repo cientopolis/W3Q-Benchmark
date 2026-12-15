@@ -1,0 +1,14 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?yearMonth (COUNT(DISTINCT ?listing) AS ?countListings)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           time:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?dateTime .
+  BIND (SUBSTR(str(?dateTime), 1, 7) AS ?yearMonth)  # Extract year-month (YYYY-MM)
+}
+GROUP BY ?yearMonth
+ORDER BY ?yearMonth

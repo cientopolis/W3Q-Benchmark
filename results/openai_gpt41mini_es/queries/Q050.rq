@@ -1,0 +1,23 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?location (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+  VALUES ?location { ter:Departamento_06098_Berisso ter:Departamento_06245_Ensenada }
+  
+  ?realEstate a rec:RealEstate ;
+              rec:locatedIn ?location .
+  
+  ?listing a pronto:RealEstateListing ;
+           io:hasRealEstateFeature ?realEstate ;
+           time:hasTime ?time .
+  
+  ?time time:inXSDDateTimeStamp ?obsDate .
+  
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}
+GROUP BY ?location
+ORDER BY DESC(?count)

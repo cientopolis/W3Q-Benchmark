@@ -1,0 +1,26 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?land (COUNT(?irregular) AS ?countIrregular) 
+       (COUNT(DISTINCT ?land) - COUNT(?irregular) AS ?countRegular)
+WHERE {
+  ?land a io:Land ;
+        rec:includes ?space .
+  
+  OPTIONAL {
+    ?feature io:hasRealEstateFeature ?land ;
+             io:hasLiteralValue "IrregularLot"^^xsd:string .
+          }
+
+  FILTER EXISTS {
+    ?address io:neighborhood ?popularNeighborhood .
+    ?popularNeighborhood a ter:PopularNeighborhood .
+    
+    OPTIONAL {
+      ?feature2 io:hasRealEstateFeature ?land ;
+                io:hasAddressValue ?address .
+    }
+  }
+}

@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientoplus.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT DISTINCT ?location WHERE {
+  ?listing a pronto:RealEstateListing .
+  OPTIONAL { ?listing io:hasFeature ?addressFeat }
+  FILTER EXISTS {
+    ?addressFeat a io:Address ;
+                 io:hasAddressValue ?postalAddress .
+    ?postalAddress io:municipality ?municipalityIri .
+    BIND(?municipalityIri AS ?location)
+  }
+}

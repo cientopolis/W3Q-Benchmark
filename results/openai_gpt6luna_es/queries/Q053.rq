@@ -1,0 +1,78 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType ?averagePrice2023 ?averagePrice2024 ?percentageVariation
+WHERE {
+  {
+    SELECT ?propertyType (AVG(?price2023) AS ?averagePrice2023)
+    WHERE {
+      {
+        SELECT ?propertyType ?listing ?price2023
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   io:hasFeature ?priceFeature ;
+                   rec:includes ?property .
+          ?property a ?propertyType .
+          ?priceFeature a io:BasePrice ;
+                        io:hasPriceValue ?priceSpec ;
+                        io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+          ?priceSpec gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?price2023 .
+          FILTER(?propertyType IN (io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:House, io:Land, io:Hotel, io:ParkingLot, io:Store, io:Warehouse))
+          FILTER(?observedAt >= "2023-09-10T00:00:00Z"^^xsd:dateTimeStamp &&
+                 ?observedAt <= "2023-12-09T23:59:59Z"^^xsd:dateTimeStamp)
+          FILTER NOT EXISTS {
+            ?listing io:hasFeature ?laterFeature .
+            ?laterFeature a io:BasePrice ;
+                          io:hasPriceValue ?laterSpec ;
+                          io:hasTime/time:inXSDDateTimeStamp ?laterAt .
+            ?laterSpec gr:hasCurrency "USD" .
+            FILTER(?laterAt > ?observedAt &&
+                   ?laterAt <= "2023-12-09T23:59:59Z"^^xsd:dateTimeStamp)
+          }
+        }
+      }
+    }
+    GROUP BY ?propertyType
+  }
+  {
+    SELECT ?propertyType (AVG(?price2024) AS ?averagePrice2024)
+    WHERE {
+      {
+        SELECT ?propertyType ?listing ?price2024
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   io:hasFeature ?priceFeature ;
+                   rec:includes ?property .
+          ?property a ?propertyType .
+          ?priceFeature a io:BasePrice ;
+                        io:hasPriceValue ?priceSpec ;
+                        io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+          ?priceSpec gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?price2024 .
+          FILTER(?propertyType IN (io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:House, io:Land, io:Hotel, io:ParkingLot, io:Store, io:Warehouse))
+          FILTER(?observedAt >= "2024-09-10T00:00:00Z"^^xsd:dateTimeStamp &&
+                 ?observedAt <= "2024-12-09T23:59:59Z"^^xsd:dateTimeStamp)
+          FILTER NOT EXISTS {
+            ?listing io:hasFeature ?laterFeature .
+            ?laterFeature a io:BasePrice ;
+                          io:hasPriceValue ?laterSpec ;
+                          io:hasTime/time:inXSDDateTimeStamp ?laterAt .
+            ?laterSpec gr:hasCurrency "USD" .
+            FILTER(?laterAt > ?observedAt &&
+                   ?laterAt <= "2024-12-09T23:59:59Z"^^xsd:dateTimeStamp)
+          }
+        }
+      }
+    }
+    GROUP BY ?propertyType
+  }
+  FILTER(?averagePrice2023 > 0)
+  BIND(100 * (?averagePrice2024 - ?averagePrice2023) / ?averagePrice2023 AS ?percentageVariation)
+}
+ORDER BY DESC(ABS(?percentageVariation))
+LIMIT 1

@@ -1,0 +1,54 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?usdPerM2) AS ?mediaUSDporM2)
+WHERE {
+  VALUES ?parqueSicardi {
+    <http://sw.cientopolis.org/inmontology#town_Parque_Sicardi_municipality_La_Plata_province_Buenos_Aires>
+  }
+  BIND("2026-02-01T00:00:00-03:00"^^xsd:dateTime AS ?inicio)
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?fin)
+  BIND("POINT (-57.856544 -34.9916103)"^^geo:wktLiteral AS ?referencia)
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property .
+  ?property a io:Land ;
+            io:hasRealEstateFeature ?surfaceFeature, ?addressFeature ;
+            geo:hasGeometry/geo:asWKT ?propertyWKT .
+  ?surfaceFeature a io:TotalSurface ;
+                  io:hasSurfaceValue ?areaSpec .
+  ?areaSpec gr:hasValue ?area .
+  FILTER(xsd:decimal(?area) >= 300 && xsd:decimal(?area) <= 500)
+
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:town ?parqueSicardi .
+
+  FILTER(geof:distance(?propertyWKT, ?referencia, uom:metre) <= 500)
+
+  ?listing io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?price .
+  FILTER(?priceDate >= ?inicio && ?priceDate <= ?fin)
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?newerPriceFeature .
+    ?newerPriceFeature a io:BasePrice ;
+                       io:hasPriceValue ?newerPriceSpec ;
+                       io:hasTime/time:inXSDDateTimeStamp ?newerPriceDate .
+    FILTER(?newerPriceDate > ?priceDate && ?newerPriceDate <= ?fin)
+  }
+
+  BIND(xsd:decimal(?price) / xsd:decimal(?area) AS ?usdPerM2)
+}

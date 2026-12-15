@@ -1,0 +1,410 @@
+{
+  "head": {
+    "vars": [
+      "apartment",
+      "address",
+      "addressValue"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640634"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640634"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640662"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640662"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_43420096"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 y 20"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640672"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1649874558"
+        },
+        "address": {
+          "type": "literal",
+          "value": "CALLE 35 ENTRE 20 Y 21"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640682"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1487525660"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 e/20 y 21 200"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640694"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_10094969"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Avenida 1 entre 48 y 49"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640718"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1547558598"
+        },
+        "address": {
+          "type": "literal",
+          "value": "30 e/ 500 y 501 0"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640727"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        },
+        "address": {
+          "type": "literal",
+          "value": "ERL, C. 12 1814, B1906 La Plata, Provincia de Buenos Aires, Argentina"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node640946"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401309277"
+        },
+        "address": {
+          "type": "literal",
+          "value": "8  490"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641009"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 48 e/ 14 y 15 . Entre 14 y 15"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641028"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Barrio Norte, 8 E/ 41 Y 42"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641040"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        },
+        "address": {
+          "type": "literal",
+          "value": "66  1105"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641056"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1112420858"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Diag. 80 Esq. 49 (piso 1º1)"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641092"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1104254670"
+        },
+        "address": {
+          "type": "literal",
+          "value": "47 1047"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641113"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50363180"
+        },
+        "address": {
+          "type": "literal",
+          "value": "44 N° 306"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641122"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1275704602"
+        },
+        "address": {
+          "type": "literal",
+          "value": "70 e/ 15 y 16"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641134"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1159949234"
+        },
+        "address": {
+          "type": "literal",
+          "value": "17 e/ 66 y 67 s/n"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641146"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        },
+        "address": {
+          "type": "literal",
+          "value": "9 69 y 70"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641158"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        },
+        "address": {
+          "type": "literal",
+          "value": "66 entre 18 y Plaza Sarmiento 1162"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641168"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1198286680"
+        },
+        "address": {
+          "type": "literal",
+          "value": "11 esq 38"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641178"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1366297189"
+        },
+        "address": {
+          "type": "literal",
+          "value": "11 esq 38"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641190"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401601250"
+        },
+        "address": {
+          "type": "literal",
+          "value": "6 Entre 63 y 64"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641200"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1245132811"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 6 1524 (entre 63 Y 64) PB DC"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641212"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        },
+        "address": {
+          "type": "literal",
+          "value": "3 1027 e/ 53 y 54 - 2°A"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641277"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_57057642"
+        },
+        "address": {
+          "type": "literal",
+          "value": "65 Entre 136 y 137 2070"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641351"
+        }
+      },
+      {
+        "apartment": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_59631486"
+        },
+        "address": {
+          "type": "literal",
+          "value": "67 entre 135 y 136 2034"
+        },
+        "addressValue": {
+          "type": "bnode",
+          "value": "node641361"
+        }
+      }
+    ]
+  },
+  "query_id": "Q087",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

@@ -1,0 +1,10 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?town ?municipality ?province WHERE {
+  VALUES ?townName "City Bell"
+  ?town a io:Town ;
+    rdfs:label ?townName .
+  ?town io:municipality ?municipality .
+  ?municipality io:province ?province .
+}

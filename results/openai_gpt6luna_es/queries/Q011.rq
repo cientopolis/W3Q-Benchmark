@@ -1,0 +1,22 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+
+SELECT DISTINCT ?departamento ?barrio ?localidad
+WHERE {
+  ?departamento a io:Apartment ;
+                io:hasRealEstateFeature ?direccion .
+  ?direccion a io:Address ;
+             io:hasAddressValue ?domicilio .
+  ?domicilio io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  OPTIONAL { ?domicilio io:neighborhood ?barrio }
+  OPTIONAL { ?domicilio io:town ?localidad }
+
+  FILTER EXISTS {
+    ?departamento io:hasRealEstateFeature ?antiguedad .
+    ?antiguedad a io:PropertyAge ;
+                io:hasLiteralValue ?edad .
+    FILTER(xsd:decimal(?edad) = 0)
+  }
+}

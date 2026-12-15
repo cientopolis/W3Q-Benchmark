@@ -1,0 +1,30 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?lugar
+WHERE {
+  ?oferta a pronto:RealEstateListing ;
+          sioc:about ?inmueble ;
+          io:hasListingFeature ?precio .
+  ?precio a io:Price ;
+          io:hasTime ?instante .
+  ?instante time:inXSDDateTimeStamp ?fecha .
+  FILTER(?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+         ?fecha < "2026-05-01T00:00:00"^^xsd:dateTime)
+
+  ?inmueble rec:locatedIn ?lugar .
+  ?lugar a rec:Region .
+
+  FILTER NOT EXISTS {
+    ?oferta sioc:about ?inmueble ;
+            io:hasListingFeature ?precioAnterior .
+    ?precioAnterior a io:Price ;
+                    io:hasTime ?instanteAnterior .
+    ?instanteAnterior time:inXSDDateTimeStamp ?fechaAnterior .
+    FILTER(?fechaAnterior < ?fecha)
+  }
+}

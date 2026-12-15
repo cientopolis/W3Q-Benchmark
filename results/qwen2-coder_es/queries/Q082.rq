@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?priceValue
+WHERE {
+  ?listing a io:RealEstateListing ;
+           io:hasRealEstateFeature ?property .
+  ?property a io:Apartment ;
+             io:municipality <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> ;
+             io:hasPriceValue ?price .
+  ?price a gr:UnitPriceSpecification ;
+          gr:hasCurrency "USD" ;
+          gr:hasCurrencyValue ?priceValue ;
+          gr:hasUnitOfMeasurement "USD" .
+}

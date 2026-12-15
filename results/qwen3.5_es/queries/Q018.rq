@@ -1,0 +1,54 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?pricePerM2) AS ?avgPricePerM2) WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?property .
+  
+  ?property rdfs:subClassOf io:Apartment .
+  
+  OPTIONAL { 
+    ?property io:hasRealEstateFeature ?ageFeat ;
+              io:hasLiteralValue ?ageVal .
+    FILTER (?ageFeat a io:PropertyAge && ?ageVal >= "30"^^xsd:int && ?ageVal <= "40")
+  }
+
+  OPTIONAL { 
+    ?property pronto:has_number_of_rooms ?roomsCount .
+    FILTER (?roomsCount = "2")
+  }
+
+  OPTIONAL { 
+    ?listing io:BasePrice ?priceFeat ;
+             gr:hasCurrencyValue ?usdPrice .
+    
+    ?property io:TotalSurface ?surfaceFeat .
+    ?surfaceFeat pronto:SizeSpecification ?sizeSpec .
+    ?sizeSpec gr:hasValue ?areaM2 .
+
+    FILTER (?usdPrice > 0 && ?areaM2 > 0)
+  }
+
+  BIND((?usdPrice / ?areaM2) AS ?pricePerM2)
+
+  OPTIONAL { 
+    ?property geo:hasGeometry ?geom .
+    FILTER(geof:within(?geom, "POLYGON ((-57.968545 -34.900609, -57.975368 -34.906276, -57.96833 -34.911273, -57.961807 -34.905572, -57.968545 -34.900609))"^^geo:wktLiteral) = true)
+  }
+
+}

@@ -1,0 +1,48 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <http://sw.cientopolis.org/inmontology/rail#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?priceUSD) AS ?averagePriceUSD)
+WHERE {
+  # Reference polygon for Universidad Nacional de La Plata in WKT EPSG:4326
+  BIND("POLYGON ((-57.92902 -34.897688, -57.945414 -34.90698, -57.930307 -34.919156, -57.913313 -34.907472, -57.92902 -34.897688))" AS ?universityGeom)
+  
+  # Find apartments (io:Apartment is subclass of rec:RealEstate) with price information
+  {
+    SELECT DISTINCT ?listing ?priceUSD WHERE {
+      ?listing a pronto:RealEstateListing .
+      
+      # Get the latest USD price for this listing
+      OPTIONAL {
+        ?basePrice io:BasePrice ;
+                   gr:hasCurrencyValue "USD"^^xsd:string ;
+                   gr:hasUnitOfMeasurement uom:meterSquare ;
+                   gr:hasValue ?priceUSD .
+      }
+      
+      # Filter to only USD prices (as per methodology)
+      FILTER (?basePrice/gr:hasCurrency = "USD")
+    }
+  }
+  
+  # Get geometry for each property location - assuming properties have spatial representation through some feature
+  OPTIONAL {
+    ?listing geo:hasGeometry ?propGeom .
+  }
+  
+  # Filter by distance from university (5 km = 5000 meters)
+  FILTER (?distance <= "5000"^^xsd:double)
+}

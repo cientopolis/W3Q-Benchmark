@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(?apartment) AS ?numApartments) (COUNT(?house) AS ?numHouses)
+WHERE {
+  VALUES ?municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+  
+  ?listing io:hasRealEstateFeature ?realEstate .
+  ?realEstate rec:locatedIn ?municipality ;
+               a rec:RealEstate .
+  
+  OPTIONAL { ?realEstate a io:Apartment ; io:curatedBy/io:reviewedBy ?apartmentCurator . }
+  OPTIONAL { ?realEstate a io:House ; io:curatedBy/io:reviewedBy ?houseCurator . }
+}
+
+GROUP BY ?municipality

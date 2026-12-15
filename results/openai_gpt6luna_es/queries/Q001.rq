@@ -1,0 +1,28 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?listing ?priceUSD ?observedAt
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?house ;
+           io:hasFeature ?priceFeature .
+  ?house a io:House ;
+         io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?address .
+  ?address io:municipality <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires> .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?instant .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceUSD .
+  ?instant time:inXSDDateTimeStamp ?observedAt .
+  FILTER(?observedAt >= "2025-04-15T00:00:00-03:00"^^xsd:dateTimeStamp &&
+         ?observedAt <= "2025-05-15T00:00:00-03:00"^^xsd:dateTimeStamp)
+}
+ORDER BY DESC(?observedAt)
+LIMIT 1

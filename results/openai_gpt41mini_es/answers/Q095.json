@@ -1,0 +1,25 @@
+{
+  "head": {
+    "vars": [
+      "type",
+      "areaRange",
+      "roomsRange",
+      "ageRange",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q095",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <https://karlhammar.com/owl2oas/o2o.owl#has_number_of_rooms>",
+    "[RANGE_VIOLATION] ?featureNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?featureNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?featureNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Address> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?featureNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

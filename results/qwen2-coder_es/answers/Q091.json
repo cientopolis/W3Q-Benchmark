@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "realEstate",
+      "latestPrice"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q091",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasPrice>",
+    "[DOMAIN_VIOLATION] ?price is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

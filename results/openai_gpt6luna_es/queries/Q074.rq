@@ -1,0 +1,31 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?localidad (MAX(?area) AS ?terrenoMasGrande)
+WHERE {
+  ?listing rdf:type pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature ;
+           io:hasFeature ?surfaceFeature ;
+           io:hasFeature ?addressFeature .
+  ?priceFeature rdf:type io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?priceInstant .
+  ?priceSpec gr:hasCurrency "USD" .
+  ?priceInstant <http://www.w3.org/2006/time#inXSDDateTimeStamp> ?priceDate .
+  FILTER(?priceDate >= "2026-02-01T00:00:00"^^xsd:dateTime && ?priceDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+  ?surfaceFeature rdf:type io:LandSurface ;
+                  io:hasSurfaceValue ?sizeSpec .
+  ?sizeSpec gr:hasValue ?area .
+  ?addressFeature rdf:type io:Address ;
+                  io:hasAddressValue ?address .
+  ?address io:town ?localidad .
+  ?localidad rdf:type io:Town .
+}
+GROUP BY ?localidad
+ORDER BY DESC(?terrenoMasGrande)
+LIMIT 1

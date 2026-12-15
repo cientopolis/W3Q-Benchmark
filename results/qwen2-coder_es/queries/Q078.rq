@@ -1,0 +1,75 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?tipoInmueble (COUNT(?listing) AS ?cantidadOfertas) (AVG(?superficie) AS ?superficiePromedio) (AVG(?numeroHabitaciones) AS ?numeroHabitacionesPromedio) (AVG(?antiguedad) AS ?antiguedadPromedio)
+WHERE {
+  ?listing a io:RealEstateListing ;
+            io:hasTime ?time .
+  FILTER (?time >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?time <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime) .
+  ?listing io:hasRealEstateFeature ?feature .
+  FILTER EXISTS {
+    ?feature a io:RealEstateFeature ;
+              io:hasValue ?value .
+    ?value a gr:QuantitativeValue ;
+             gr:hasUnitOfMeasurement "m²" ;
+             gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?superficie .
+  } .
+  FILTER EXISTS {
+    ?feature a io:RealEstateFeature ;
+              io:hasLiteralValue ?numeroHabitaciones .
+    ?numeroHabitaciones rdf:type xsd:int .
+  } .
+  FILTER EXISTS {
+    ?feature a io:RealEstateFeature ;
+              io:hasLiteralValue ?antiguedad .
+    ?antiguedad rdf:type xsd:int .
+  } .
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?tipoInmuebleFeature .
+    ?tipoInmuebleFeature a io:Apartment .
+    BIND ("Apartamento" AS ?tipoInmueble)
+  }
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?tipoInmuebleFeature .
+    ?tipoInmuebleFeature a io:House .
+    BIND ("Casa" AS ?tipoInmueble)
+  }
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?tipoInmuebleFeature .
+    ?tipoInmuebleFeature a io:CondominiumUnit .
+    BIND ("Departamento" AS ?tipoInmueble)
+  }
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?tipoInmuebleFeature .
+    ?tipoInmuebleFeature a io:Land .
+    BIND ("Terreno" AS ?tipoInmueble)
+  }
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?tipoInmuebleFeature .
+    ?tipoInmuebleFeature a io:Farm .
+    BIND ("Campo" AS ?tipoInmueble)
+  }
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?tipoInmuebleFeature .
+    ?tipoInmuebleFeature a io:ParkingLot .
+    BIND ("Cochera" AS ?tipoInmueble)
+  }
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?tipoInmuebleFeature .
+    ?tipoInmuebleFeature a io:Store .
+    BIND ("Local comercial" AS ?tipoInmueble)
+  }
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?tipoInmuebleFeature .
+    ?tipoInmuebleFeature a io:Hotel .
+    BIND ("Hotel" AS ?tipoInmueble)
+  }
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?tipoInmuebleFeature .
+    ?tipoInmuebleFeature a io:Warehouse .
+    BIND ("Almacén" AS ?tipoInmueble)
+  }
+}
+GROUP BY ?tipoInmueble

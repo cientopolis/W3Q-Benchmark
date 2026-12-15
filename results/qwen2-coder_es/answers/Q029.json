@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q029",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Encountered \" \"select\" \"SELECT \"\" at line 30, column 20.\nWas expecting one of:\n    \"(\" ...\n    \"!\" ...\n    \"+\" ...\n    \"-\" ...\n    \"not\" ...\n    \"exists\" ...\n    \"str\" ...\n    \"lang\" ...\n    \"langmatches\" ...\n    \"datatype\" ...\n    \"bound\" ...\n    \"sameTerm\" ...\n    <IS_IRI> ...\n    \"isBlank\" ...\n    \"isLiteral\" ...\n    \"isNumeric\" ...\n    \"coalesce\" ...\n    \"bnode\" ...\n    \"strdt\" ...\n    \"strlang\" ...\n    \"uuid\" ...\n    \"struuid\" ...\n    <IRI> ...\n    \"if\" ...\n    \"count\" ...\n",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'F'  (at char 1325), (line:30, col:3)"
+  ]
+}

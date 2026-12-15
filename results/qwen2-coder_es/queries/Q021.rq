@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?localidad (COUNT(?listing) AS ?num_listings)
+WHERE {
+  ?listing a gr:Offering ;
+           io:hasRealEstateFeature ?realEstate ;
+           time:inXSDDateTimeStamp ?timestamp .
+  ?realEstate io:locatedIn ?localidad ;
+             io:address ?address .
+  FILTER(?timestamp >= xsd:dateTime("2026-02-01T00:00:00-03:00") && ?timestamp <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  FILTER(?localidad io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>)
+}
+GROUP BY ?localidad
+HAVING (COUNT(?listing) >= 10)

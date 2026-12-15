@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?period (AVG(?priceValue) AS ?averagePrice)
+WHERE {
+  VALUES ?period ("2024-10-01T00:00:00Z"^^xsd:dateTime "2025-10-01T00:00:00Z"^^xsd:dateTime)
+  
+  ?listing a io:RealEstateListing ;
+           gr:hasCurrencyValue ?priceValue ;
+           io:hasTime [ time:inXSDDateTimeStamp ?observationDate ] .
+  
+  FILTER(?observationDate >= ?period && ?observationDate < xsd:dateTime(CONCAT(STR(YEAR(?period) + 1), "-10-01T00:00:00Z")))
+}
+GROUP BY ?period

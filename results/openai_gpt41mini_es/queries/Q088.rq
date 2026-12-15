@@ -1,0 +1,20 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?realEstate WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature1, ?feature2 ;
+           io:hasRealEstateFeature ?realEstateFeature .
+  ?realEstateFeature a rec:RealEstate .
+  ?feature1 io:hasTime ?timeInterval1 .
+  ?feature2 io:hasTime ?timeInterval2 .
+  FILTER(?feature1 != ?feature2) .
+  ?timeInterval1 time:inXSDDateTimeStamp ?end1 .
+  ?timeInterval2 time:inXSDDateTimeStamp ?start2 .
+  FILTER(xsd:dateTime(?start2) > xsd:dateTime(?end1)) .
+  BIND(xsd:dateTime(?start2) - xsd:dateTime(?end1) AS ?gap) .
+  FILTER(?gap >= "P3M"^^xsd:duration) .
+  ?listing io:hasRealEstateFeature ?realEstate .
+} LIMIT 100

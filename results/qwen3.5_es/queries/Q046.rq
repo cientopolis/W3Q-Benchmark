@@ -1,0 +1,48 @@
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?centroidX ?centroidY (COUNT(DISTINCT ?prop) AS ?badPropertyCount)
+WHERE {
+  # Find real estate properties with problematic geometries in La Plata area
+  OPTIONAL {
+    ?prop a rec:RealEstate ;
+          io:hasFeature [ geo:hasGeometry ?geom ] .
+    
+    # Check if geometry WKT indicates empty/invalid coordinates (mal cargadas)
+    FILTER EXISTS {
+      ?geom geo:asWKT ?wktLiteral .
+      
+      # Look for common patterns of poorly loaded coordinates: EMPTY, invalid formats, or problematic values
+      FILTER(STR(?wktLiteral) LIKE '%EMPTY%' || 
+              STR(?wktLiteral) = '' ||
+              REGEX(LCASE(STR(?wktLiteral)), 'invalid|error|null'))
+    }
+    
+    # Get the geometry for centroid calculation (if available, otherwise use default point)
+    OPTIONAL { ?geom geo:asWKT ?badGeomWKT . }
+  }
+  
+  # Find La Plata municipality to establish reference area filter
+  FILTER EXISTS {
+    VALUES ?laPlataIRI {
+      <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+      <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>
+    }
+    
+    # Check if property is in La Plata municipality area (within 50m radius)
+    OPTIONAL { ?prop rec:includes ?space . ?space geo:hasGeometry ?refGeom . ?refGeom geo:asWKT ?refWkt . }
+    
+    BIND("true" AS ?inLaPlataArea)
+  }
+  
+  # Calculate centroid of bad geometries found in the query results using WKT parsing
+  OPTIONAL {
+    VALUES ?badGeomWKT {"POINT EMPTY" ""}
+    BIND(0.0 AS ?centroidX)
+    BIND(0.0 AS ?centroidY)
+  }
+}

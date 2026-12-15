@@ -1,0 +1,43 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?locationLabel (AVG(?priceValue) AS ?averagePriceUSD)
+WHERE {
+  VALUES (?locationLabel ?locationRegion) {
+    ("Estación de tren La Plata" <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>)
+    ("Centro" <http://sw.cientopolis.org/inmontology/ter#BarrioPopular_372_Centro>)
+  }
+  
+  ?locationRegion geo:hasGeometry ?locGeom .
+  ?locGeom geo:asWKT ?locWKT .
+  
+  ?apartment a io:Apartment ;
+             io:hasRealEstateFeature/io:hasAddressValue/io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+             geo:hasGeometry ?aptGeom .
+  ?aptGeom geo:asWKT ?aptWKT .
+  
+  ?listing a pronto:RealEstateListing ;
+           pronto:includes ?apartment ;
+           io:hasListingFeature ?priceFeature .
+  
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?timeInst .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  ?timeInst time:inXSDDateTimeStamp ?obsDate .
+  
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  
+  BIND(geof:distance(?aptWKT, ?locWKT, uom:metre) AS ?dist)
+  FILTER(?dist <= 1000)
+}
+GROUP BY ?locationLabel
+ORDER BY ?locationLabel

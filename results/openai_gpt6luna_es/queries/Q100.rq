@@ -1,0 +1,28 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?durationDays) AS ?averagePublicationTimeDays)
+WHERE {
+  {
+    SELECT ?property (MIN(?entryDate) AS ?entry) (MAX(?exitDate) AS ?exit)
+    WHERE {
+      ?property a io:Land .
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               time:hasTime ?entryInstant .
+      ?entryInstant time:inXSDDateTimeStamp ?entryDate .
+      FILTER(?entryDate >= "2024-05-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?entryDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      ?listing io:hasListingFeature ?feature .
+      ?feature io:hasTime ?exitInstant .
+      ?exitInstant time:inXSDDateTimeStamp ?exitDate .
+      FILTER(?exitDate >= "2024-05-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?exitDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+    }
+    GROUP BY ?property
+  }
+  BIND((?exit - ?entry) / "P1D"^^xsd:dayTimeDuration AS ?durationDays)
+}

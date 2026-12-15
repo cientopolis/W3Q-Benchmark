@@ -1,0 +1,18 @@
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT ?tipoInmueble (COUNT(DISTINCT ?inmueble) AS ?cantidad)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:has_creator ?user ;
+           io:hasFeature/io:hasValue ?inmueble .
+  ?user a sioc:UserAccount ;
+        foaf:name "Deanna Watts" .
+  ?inmueble a ?tipoInmueble .
+  FILTER(?tipoInmueble IN (io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:Hotel, io:House, io:Land, io:ParkingLot, io:Store, io:Warehouse))
+}
+GROUP BY ?tipoInmueble
+ORDER BY DESC(?cantidad)
+LIMIT 1

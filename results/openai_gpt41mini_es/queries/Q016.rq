@@ -1,0 +1,37 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT ?tipo (AVG(?precio) AS ?precio_promedio_usd)
+WHERE {
+  VALUES ?tipo { io:Apartment io:House }
+  
+  ?inmueble a ?tipo .
+  
+  ?inmueble io:hasRealEstateFeature ?feature_rooms .
+  ?feature_rooms a pronto:NumberOfRooms .
+  ?feature_rooms io:hasLiteralValue 2 .
+  
+  ?inmueble io:hasRealEstateFeature ?feature_address .
+  ?feature_address a io:Address .
+  ?feature_address io:hasAddressValue ?address_value .
+  ?address_value io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature_price ;
+           pronto:realEstate ?inmueble .
+  
+  ?feature_price a io:BasePrice ;
+                 io:hasPriceValue ?price_spec .
+  ?price_spec gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?precio .
+  
+  ?feature_price io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?fecha .
+  
+  FILTER(?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}
+GROUP BY ?tipo
+ORDER BY ?tipo

@@ -1,0 +1,20 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT ?year (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+  ?realEstate a rec:RealEstate .
+  ?listing a pronto:RealEstateListing ;
+           gr:includes ?realEstate ;
+           time:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?date .
+  FILTER (?date >= "2023-01-01T00:00:00"^^xsd:dateTime && ?date <= "2025-12-31T23:59:59"^^xsd:dateTime)
+  BIND(year(xsd:dateTime(?date)) AS ?year)
+}
+GROUP BY ?year
+ORDER BY DESC(?count)
+LIMIT 1

@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "priceValue"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q082",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>",
+    "[DOMAIN_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)"
+  ]
+}

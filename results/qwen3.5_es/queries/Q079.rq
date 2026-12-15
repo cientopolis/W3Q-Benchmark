@@ -1,0 +1,38 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+
+SELECT (COUNT(DISTINCT ?listingNow) AS ?countNow) 
+       (COUNT(DISTINCT ?listing2023) AS ?count2023)
+WHERE {
+  # Current active listings (within 3 months before reference date: ~Feb-May 2026)
+  {
+    SELECT DISTINCT ?listingNow WHERE {
+      ?listingNow a pronto:RealEstateListing .
+      OPTIONAL { 
+        ?feature io:hasTime ?timeInstant .
+        ?timeInstant time:inXSDDateTimeStamp ?dateTime .
+        FILTER (YEAR(?dateTime) = 2026 && MONTH(?dateTime) >= 3 && MONTH(?dateTime) <= 5)
+      }
+    }
+  }
+
+  # Listings active during 2023
+  {
+    SELECT DISTINCT ?listing2023 WHERE {
+      ?listing2023 a pronto:RealEstateListing .
+      OPTIONAL { 
+        ?feature io:hasTime ?timeInstant .
+        ?timeInstant time:inXSDDateTimeStamp ?dateTime .
+        FILTER (YEAR(?dateTime) = 2023)
+      }
+    }
+  }
+
+}

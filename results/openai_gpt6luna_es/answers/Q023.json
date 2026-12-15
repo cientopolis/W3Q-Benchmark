@@ -1,0 +1,28 @@
+{
+  "head": {
+    "vars": [
+      "ciudad",
+      "cantidad"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "ciudad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "cantidad": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        }
+      }
+    ]
+  },
+  "query_id": "Q023",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

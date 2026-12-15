@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "realEstate"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q052",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#refersTo>"
+  ]
+}

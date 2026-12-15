@@ -1,0 +1,15 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?month (COUNT(DISTINCT ?listing) AS ?listingCount)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature .
+  ?feature io:hasTime ?instant .
+  ?instant time:inXSDDateTimeStamp ?dateTime .
+  BIND(MONTH(?dateTime) AS ?month)
+}
+GROUP BY ?month
+ORDER BY ?month

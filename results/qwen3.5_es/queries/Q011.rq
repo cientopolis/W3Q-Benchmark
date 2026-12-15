@@ -1,0 +1,33 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT DISTINCT ?property ?ageValue WHERE {
+  ?property a io:Apartment ;
+            rec:includes ?space .
+  
+  OPTIONAL {
+    ?feature io:hasRealEstateFeature ?property ;
+             io:PropertyAge ;
+             io:hasLiteralValue ?ageValue .
+  }
+  
+  FILTER (BOUND(?ageValue) && STRAFTER(STR(?ageValue), "0") = "" || REGEX(REPLACE(STR(?ageValue), "^-?", ""), "^[0-5]$"))
+  
+  OPTIONAL {
+    ?addrFeature io:hasRealEstateFeature ?property ;
+                  io:Address .
+    ?postalAddr a io:PostalAddress ;
+                 io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  }
+  
+  FILTER EXISTS {
+    OPTIONAL {
+      ?addrFeature2 io:hasRealEstateFeature ?property ;
+                     io:Address .
+      ?postalAddr2 a io:PostalAddress ;
+                    io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+    }
+  }
+}

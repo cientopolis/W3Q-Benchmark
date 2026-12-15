@@ -1,0 +1,118 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?inmueble WHERE {
+  BIND("POINT(-57.943570 -34.909167)"^^geo:wktLiteral AS ?refPoint)
+
+  ?inmueble a rec:RealEstate .
+  ?inmueble a ?type .
+  FILTER(?type != rec:RealEstate)
+
+  ?inmueble io:hasRealEstateFeature ?totalSurfaceFeature .
+  ?totalSurfaceFeature a io:TotalSurface .
+  ?totalSurfaceFeature io:hasSurfaceValue ?totalSurfaceSizeSpec .
+  ?totalSurfaceSizeSpec pronto:hasValue ?totalSurfaceValue .
+
+  OPTIONAL {
+    ?inmueble pronto:has_number_of_rooms ?rooms .
+  }
+
+  ?inmueble io:hasRealEstateFeature ?ageFeature .
+  ?ageFeature a io:PropertyAge .
+  ?ageFeature io:hasLiteralValue ?ageValue .
+
+  ?inmueble geo:hasGeometry ?geom .
+  ?geom geo:asWKT ?geomWKT .
+  FILTER(geof:distance(?geomWKT, ?refPoint, uom:metre) <= 1000)
+
+  BIND(
+    IF(bound(?rooms),
+      IF(?rooms = 1, "1 habitación",
+        IF(?rooms = 2, "2 habitaciones", "3 o más habitaciones")
+      ),
+      "sin dato"
+    ) AS ?roomsCategory
+  )
+
+  BIND(
+    IF(?ageValue <= 5, "0-5 años",
+      IF(?ageValue <= 10, "6-10 años",
+        IF(?ageValue <= 20, "11-20 años", ">20 años")
+      )
+    ) AS ?ageRange
+  )
+
+  BIND(
+    IF(?totalSurfaceValue < 50, "<50 m²",
+      IF(?totalSurfaceValue < 100, "50-<100 m²",
+        IF(?totalSurfaceValue < 150, "100-<150 m²",
+          IF(?totalSurfaceValue < 200, "150-<200 m²", ">=200 m²")
+        )
+      )
+    ) AS ?surfaceRange
+  )
+
+  {
+    SELECT ?type ?roomsCategory ?ageRange ?surfaceRange (COUNT(DISTINCT ?inmueble) AS ?freq) WHERE {
+      ?inmueble a rec:RealEstate .
+      ?inmueble a ?type .
+      FILTER(?type != rec:RealEstate)
+
+      ?inmueble io:hasRealEstateFeature ?totalSurfaceFeature .
+      ?totalSurfaceFeature a io:TotalSurface .
+      ?totalSurfaceFeature io:hasSurfaceValue ?totalSurfaceSizeSpec .
+      ?totalSurfaceSizeSpec pronto:hasValue ?totalSurfaceValue .
+
+      OPTIONAL {
+        ?inmueble pronto:has_number_of_rooms ?rooms .
+      }
+
+      ?inmueble io:hasRealEstateFeature ?ageFeature .
+      ?ageFeature a io:PropertyAge .
+      ?ageFeature io:hasLiteralValue ?ageValue .
+
+      ?inmueble geo:hasGeometry ?geom .
+      ?geom geo:asWKT ?geomWKT .
+      FILTER(geof:distance(?geomWKT, ?refPoint, uom:metre) <= 1000)
+
+      BIND(
+        IF(bound(?rooms),
+          IF(?rooms = 1, "1 habitación",
+            IF(?rooms = 2, "2 habitaciones", "3 o más habitaciones")
+          ),
+          "sin dato"
+        ) AS ?roomsCategory
+      )
+
+      BIND(
+        IF(?ageValue <= 5, "0-5 años",
+          IF(?ageValue <= 10, "6-10 años",
+            IF(?ageValue <= 20, "11-20 años", ">20 años")
+          )
+        ) AS ?ageRange
+      )
+
+      BIND(
+        IF(?totalSurfaceValue < 50, "<50 m²",
+          IF(?totalSurfaceValue < 100, "50-<100 m²",
+            IF(?totalSurfaceValue < 150, "100-<150 m²",
+              IF(?totalSurfaceValue < 200, "150-<200 m²", ">=200 m²")
+            )
+          )
+        ) AS ?surfaceRange
+      )
+    }
+    GROUP BY ?type ?roomsCategory ?ageRange ?surfaceRange
+    ORDER BY DESC(?freq)
+    LIMIT 1
+  }
+
+  FILTER(?type = ?type)
+  FILTER(?roomsCategory = ?roomsCategory)
+  FILTER(?ageRange = ?ageRange)
+  FILTER(?surfaceRange = ?surfaceRange)
+}

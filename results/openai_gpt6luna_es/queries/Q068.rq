@@ -1,0 +1,31 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType (AVG(?daysOnMarket) AS ?averageDaysOnMarket)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?entryFeature, ?exitFeature .
+  ?property a rec:RealEstate ;
+            a ?propertyType .
+
+  ?entryFeature io:hasTime/time:inXSDDateTimeStamp ?entryDate .
+  ?exitFeature io:hasTime/time:inXSDDateTimeStamp ?exitDate .
+
+  FILTER(?exitDate >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+         ?exitDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+  FILTER(?entryDate < ?exitDate)
+
+  BIND((?exitDate - ?entryDate) / "P1D"^^xsd:dayTimeDuration AS ?daysOnMarket)
+
+  VALUES ?propertyType {
+    io:Apartment io:Condominium io:CondominiumUnit io:Farm io:Hotel
+    io:House io:Land io:ParkingLot io:Store io:Warehouse
+  }
+}
+GROUP BY ?propertyType
+HAVING(AVG(?daysOnMarket) > 365)

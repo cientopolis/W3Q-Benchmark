@@ -1,0 +1,33 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+
+SELECT ?listing (COUNT(DISTINCT ?property) AS ?propertyCount) WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature .
+  
+  OPTIONAL {
+    ?feature io:isMultioffering true .
+    
+    FILTER EXISTS {
+      ?propType rdfs:subClassOf* rec:RealEstate .
+      ?property rdf:type ?propType .
+      
+      # Check if property is in La Plata (via municipality)
+      OPTIONAL {
+        ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                      rdfs:label "La Plata" .
+        
+        # Link property to its postal address through features or direct relation
+        OPTIONAL { ?property io:hasFeature ?addressFeat ;
+                            ?addressFeat io:hasAddressValue ?postalAddress }
+      }
+    }
+  }
+  
+  GROUP BY ?listing
+  
+}

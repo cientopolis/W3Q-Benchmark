@@ -1,0 +1,22 @@
+{
+  "head": {
+    "vars": [
+      "tipo",
+      "precio_promedio_usd"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q016",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/pronto#NumberOfRooms>",
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#realEstate>",
+    "[DOMAIN_VIOLATION] ?feature_rooms is explicitly typed as ['http://sw.cientopolis.org/pronto#NumberOfRooms'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?feature_rooms is explicitly typed as ['http://sw.cientopolis.org/pronto#NumberOfRooms'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?feature_rooms is explicitly typed as ['http://sw.cientopolis.org/pronto#NumberOfRooms'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

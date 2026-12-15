@@ -1,0 +1,27 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?townLabel (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+  ?realEstate a rec:RealEstate .
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?postalAddress .
+  ?postalAddress io:town ?town .
+  ?town rdfs:label ?townLabel .
+  ?postalAddress io:province ter:Buenos_Aires .
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasListingFeature ?listingFeature ;
+           gr:includes ?realEstate .
+  ?listingFeature a io:BasePrice ;
+                  io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?obsDate .
+  FILTER (?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}
+GROUP BY ?townLabel
+ORDER BY DESC(?count)
+LIMIT 1

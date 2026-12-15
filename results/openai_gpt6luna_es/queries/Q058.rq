@@ -1,0 +1,16 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           <http://rdfs.org/sioc/ns#about> ?property ;
+           io:hasFeature ?priceFeature .
+  ?priceFeature a io:Price ;
+                io:hasTime ?instant .
+  ?instant time:inXSDDateTimeStamp ?observedAt .
+  FILTER(?observedAt < "2025-11-01T00:00:00"^^xsd:dateTime)
+}

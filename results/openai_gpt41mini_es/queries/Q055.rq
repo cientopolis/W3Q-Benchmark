@@ -1,0 +1,37 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <https://karlhammar.com/owl2oas/o2o.owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT DISTINCT ?inmueble ?tipoInmueble ?tipoSuperficie ?superficieValue WHERE {
+  ?inmueble a rec:RealEstate .
+  ?inmueble io:hasRealEstateFeature ?superficie .
+  ?superficie a io:Surface .
+  ?superficie io:hasSurfaceValue ?sizeSpec .
+  ?sizeSpec gr:hasValue ?superficieValueLiteral .
+  BIND(xsd:float(?superficieValueLiteral) AS ?superficieValue)
+
+  ?inmueble a ?tipoInmueble .
+  FILTER(?tipoInmueble IN (io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:House, io:Hotel, io:Land, io:ParkingLot, io:Store, io:Warehouse))
+
+  ?superficie a ?tipoSuperficie .
+  FILTER(?tipoSuperficie IN (io:CoveredSurface, io:LandSurface, io:TotalSurface, io:UncoveredSurface))
+
+  {
+    SELECT ?tipoIn ?tipoSurf (AVG(xsd:float(?val)) AS ?mean) (STDDEV_POP(xsd:float(?val)) AS ?stddev) WHERE {
+      ?inv a rec:RealEstate .
+      ?inv a ?tipoIn .
+      FILTER(?tipoIn IN (io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:House, io:Hotel, io:Land, io:ParkingLot, io:Store, io:Warehouse))
+      ?inv io:hasRealEstateFeature ?surf .
+      ?surf a ?tipoSurf .
+      FILTER(?tipoSurf IN (io:CoveredSurface, io:LandSurface, io:TotalSurface, io:UncoveredSurface))
+      ?surf io:hasSurfaceValue ?szSpec .
+      ?szSpec gr:hasValue ?val .
+    } GROUP BY ?tipoIn ?tipoSurf
+  }
+  FILTER(?tipoInmueble = ?tipoIn)
+  FILTER(?tipoSuperficie = ?tipoSurf)
+
+  BIND(ABS(?superficieValue - ?mean) AS ?deviation)
+  FILTER(?deviation > ?stddev)
+} ORDER BY DESC(?deviation)

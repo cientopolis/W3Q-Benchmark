@@ -1,0 +1,16 @@
+{
+  "head": {
+    "vars": [
+      "realEstateType",
+      "percentageChange"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q053",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

@@ -1,0 +1,38 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+
+SELECT ?priceValue WHERE {
+  ?listing a io:RealEstateListing ;
+           gr:hasPriceSpecification ?priceSpec .
+  
+  ?priceSpec gr:hasCurrency "USD"^^xsd:string ;
+             gr:hasCurrencyValue ?priceValue .
+             
+  OPTIONAL { ?listing io:hasFeature ?preSaleFeat }
+  FILTER (?preSaleFeat a io:PreSale)
+  
+  OPTIONAL { 
+    ?realEstate a rec:RealEstate ;
+                rdfs:subClassOf [a owl:Restriction; owl:onProperty rec:includes; owl:someValuesFrom rec:Space] .
+    ?listing gr:hasPriceSpecification ?priceSpec2 .
+  }
+  
+  OPTIONAL { 
+    ?realEstate io:hasFeature ?addressFeat ;
+                io:hasRealEstateFeature ?addrVal .
+    FILTER (?addrVal a io:PostalAddress)
+    ?addrVal io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  }
+  
+  OPTIONAL { 
+    ?listing io:hasFeature ?apartmentFeat ;
+             FILTER (?apartmentFeat a io:Apartment) .
+  }
+}

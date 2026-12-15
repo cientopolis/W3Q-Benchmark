@@ -1,0 +1,40 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?tipoInmueble (AVG(?duracionDias) AS ?duracionPromedio)
+WHERE {
+  BIND("2025-01-01T00:00:00-03:00"^^xsd:dateTime AS ?startPeriod)
+  BIND("2025-12-31T23:59:59-03:00"^^xsd:dateTime AS ?endPeriod)
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?entryFeature, ?exitFeature ;
+           io:hasRealEstateFeature ?inmueble .
+
+  ?entryFeature a io:Feature ;
+                io:hasTime ?entryTime .
+  ?exitFeature a io:Feature ;
+               io:hasTime ?exitTime .
+
+  ?entryTime time:inXSDDateTimeStamp ?entryDate .
+  ?exitTime time:inXSDDateTimeStamp ?exitDate .
+
+  FILTER(?entryDate >= ?startPeriod && ?entryDate <= ?endPeriod)
+  FILTER(?exitDate >= ?startPeriod && ?exitDate <= ?endPeriod)
+
+  ?inmueble a ?tipoInmueble .
+  FILTER(?tipoInmueble IN (io:Apartment, io:House, io:Condominium, io:CondominiumUnit, io:Land, io:Store, io:Warehouse, io:Hotel, io:Farm, io:ParkingLot))
+
+  ?inmueble io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress (io:municipality|ter:locatedIn)* <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  BIND((xsd:dateTime(?exitDate) - xsd:dateTime(?entryDate)) AS ?duracionSegundos)
+  BIND(?duracionSegundos / 86400 AS ?duracionDias)
+}
+GROUP BY ?tipoInmueble
+ORDER BY ASC(?duracionPromedio)
+LIMIT 10

@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT DISTINCT ?apartment ?address ?addressValue
+WHERE {
+  ?apartment a io:Apartment .
+  ?apartment io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?addressValue .
+  ?addressValue io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  OPTIONAL {
+    ?addressValue io:address ?address .
+  }
+}

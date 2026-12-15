@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?month (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+  ?realEstate a rec:RealEstate .
+  ?realEstate io:hasFeature ?feature .
+  ?feature io:hasTime ?timeEntity .
+  ?timeEntity a time:Instant .
+  ?timeEntity time:inXSDDateTimeStamp ?timestamp .
+  BIND (SUBSTR(str(?timestamp), 1, 7) AS ?month)
+}
+GROUP BY ?month
+ORDER BY DESC(?count)

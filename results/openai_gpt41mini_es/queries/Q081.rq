@@ -1,0 +1,16 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT (AVG(xsd:integer(?ageValue)) AS ?averageAge)
+WHERE {
+  ?apartment a io:Apartment ;
+             io:hasRealEstateFeature ?ageFeature ;
+             rec:locatedIn ?location .
+  ?ageFeature a io:PropertyAge ;
+              io:hasLiteralValue ?ageValue .
+  FILTER(?location = <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> || 
+         ?location = <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata> ||
+         ?location = <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>)
+}

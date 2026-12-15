@@ -1,0 +1,25 @@
+{
+  "head": {
+    "vars": [
+      "avgPricePerM2USD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "avgPricePerM2USD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q018",
+  "category": "ok",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[RANGE_VIOLATION] ?roomsFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Feature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)"
+  ]
+}

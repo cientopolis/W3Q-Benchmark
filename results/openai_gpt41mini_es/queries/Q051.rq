@@ -1,0 +1,22 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?site (COUNT(DISTINCT ?listing) AS ?numListings)
+WHERE {
+  ?listing a pronto:RealEstateListing .
+  ?listing io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:Price .
+  ?priceFeature io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  ?listing rec:includes ?realEstate .
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?address .
+  ?address io:neighborhood|io:town|io:municipality|io:province ?site .
+}
+GROUP BY ?site
+ORDER BY DESC(?numListings)

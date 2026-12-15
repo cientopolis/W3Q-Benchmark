@@ -1,0 +1,70 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2006/time#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?pricePerM2) AS ?avgPricePerM2USD) WHERE {
+  # Find La Plata municipality entity for spatial filtering
+  BIND(<http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> AS ?laPlataEntity)
+
+  # Get properties in gated neighborhoods within La Plata
+  {
+    SELECT DISTINCT (STR(?propertyIRI)) AS ?property WHERE {
+      ?listing a pronto:RealEstateListing ;
+               io:hasFeature ?feature .
+      
+      # Feature must be about real estate property
+      ?feature rdfs:subClassOf rec:RealEstate .
+
+      # Property is in La Plata municipality (via address)
+      OPTIONAL {
+        ?property a io:Condominium ;
+                  io:hasFeature ?addressFeature .
+        ?addressFeature io:hasAddressValue ?postalAddress .
+        ?postalAddress io:municipality ?municipality .
+        FILTER(?municipality = <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires>)
+      }
+
+      # Property is in a gated neighborhood or country club (via address neighborhood)
+      OPTIONAL {
+        ?postalAddress io:neighborhood ?gatedNeighborhood .
+        FILTER(?gatedNeighborhood IN (<http://sw.cientopolis.org/inmontology/ter#GatedNeighborhood_0>, <http://sw.cientopolis.org/inmontology/io#GatedNeighborhood>))
+      }
+
+      # Get price specification in USD for the property (latest observation)
+      OPTIONAL {
+        ?property io:hasFeature ?priceFeature .
+        ?priceFeature a io:BasePrice ;
+                      io:hasPriceValue ?grPriceSpec .
+        ?grPriceSpec gr:hasCurrency "USD"^^xsd:string ;
+                     gr:hasCurrencyValue ?usdAmount .
+      }
+
+      # Get surface area (covered or total) for the property
+      OPTIONAL {
+        ?property io:hasRealEstateFeature ?surfaceFeature .
+        FILTER(?surfaceFeature IN (<http://sw.cientopolis.org/inmontology/io#CoveredSurface>, <http://sw.cientopolis.org/inmontology/io#TotalSurface>))
+        ?surfaceFeature io:hasSurfaceValue ?sizeSpec ;
+                       rdfs:subClassOf pronto:SizeSpecification .
+        ?sizeSpec gr:hasUnitOfMeasurement "m2"^^xsd:string ;
+                  gr:hasValue ?areaM2 .
+      }
+
+      # Calculate price per square meter (only if both price and area exist)
+      FILTER(?usdAmount > 0 && ?areaM2 > 0)
+    }
+    
+    BIND((?usdAmount / ?areaM2) AS ?pricePerM2USD)
+  }
+}

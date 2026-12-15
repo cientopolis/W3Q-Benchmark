@@ -1,0 +1,22 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?tipo (COUNT(DISTINCT ?inmueble) AS ?frecuencia)
+WHERE {
+  ?inmueble a rec:RealEstate ;
+            a ?tipo ;
+            io:hasRealEstateFeature ?feature .
+  ?feature a io:Address ;
+           io:hasAddressValue ?address .
+  ?address io:neighborhood ?barrio .
+  ?barrio a io:PopularNeighborhood .
+  ?feature io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?fecha .
+  FILTER (?fecha < "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}
+GROUP BY ?tipo
+ORDER BY DESC(?frecuencia)
+LIMIT 1

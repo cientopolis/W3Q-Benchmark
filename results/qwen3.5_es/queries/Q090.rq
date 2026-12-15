@@ -1,0 +1,27 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> > .
+PREFIX dcterms: <http://www.w3.org/ns/cal#> > .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> > .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> > .
+PREFIX gr: <http://purl.org/goodrelations/v1#> > .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> > .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> > .
+PREFIX pronto: <https://w3id.org/rec/core/> > .
+PREFIX rec: <http://purl.org/vocab/recs#> > .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> > .
+PREFIX time: <http://www.w3.org/2006/time#> > .
+
+SELECT DISTINCT ?listing WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature .
+  
+  OPTIONAL {
+    ?feature io:hasTime ?timeEntity .
+    ?timeEntity time:inXSDDateTimeStamp ?dateTime .
+  }
+  
+  FILTER (BOUND(?dateTime) && 
+          STRAFTER(STR(?dateTime), "T") = "" || CONTAINS(STR(?dateTime), "-"))
+  
+  BIND(REPLACE(STR(?dateTime), "^.*-", "") AS ?dateOnly)
+  FILTER (?dateOnly >= "2026-02-01" && ?dateOnly <= "2026-04-30")
+}

@@ -1,0 +1,43 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/time#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?period (COUNT(DISTINCT ?property) AS ?countProperties) 
+       (GROUP_CONCAT(CONCAT(?type, ":", STR(FLOOR(?area)), "-", STR(CEIL(?age)) + " años", "; "), "; ") AS ?typicalProductPattern)
+WHERE {
+  VALUES (?periodName ?startDate ?endDate) {
+    ("now" "2026-04-15T00:00:00"^^xsd:dateTime "2026-05-01T00:00:00"^^xsd:dateTime)
+    ("two years ago" "2024-03-17T00:00:00"^^xsd:dateTime "2024-06-16T00:00:00"^^xsd:dateTime)
+  }
+
+  OPTIONAL { ?listing a pronto:RealEstateListing . }
+  
+  OPTIONAL { 
+    SELECT DISTINCT ?property ?priceValue ?currency ?surfaceValue ?ageFeature ?roomsFeature ?type WHERE {
+      ?listing io:hasProperty ?property .
+      ?property io:hasFeature [ a io:BasePrice ; 
+                                io:hasTime (time:Instant ; time:inXSDDateTimeStamp ?obsDate),
+                                      (time:Interval ; time:beginning ?startDate,
+                                       time:endpoint ?endDate) ] .
+      OPTIONAL { ?listing io:hasListingFeature [ a io:Price ; 
+                                                 io:hasValue gr:hasCurrencyValue ?priceValue ,
+                                                               gr:hasCurrency "USD"^^xsd:string ] } .
+      OPTIONAL { ?property io:hasFeature [ a pronto:SizeSpecification ; 
+                                           pronto:has_number_of_rooms ?roomsFeature ] . }
+    }
+  }
+
+}

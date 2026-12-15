@@ -1,0 +1,35 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+
+SELECT ?tipo (COUNT(DISTINCT ?inmueble) AS ?cantidad)
+WHERE {
+  VALUES ?tipo { io:House io:Apartment }
+  
+  ?inmueble a ?tipo ;
+            io:hasRealEstateFeature/io:hasAddressValue/io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature ;
+           io:hasFeature ?listingFeature .
+  
+  ?feature a io:BasePrice ;
+           io:hasTime/time:inXSDDateTimeStamp ?fecha .
+  
+  ?listing io:hasFeature ?listingFeature .
+  ?listingFeature a io:ListingFeature .
+  ?listingFeature io:hasTime/time:inXSDDateTimeStamp ?fecha .
+  
+  FILTER(?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  
+  ?listing io:hasFeature ?priceFeature .
+  ?priceFeature a io:BasePrice .
+  ?priceFeature io:hasTime/time:inXSDDateTimeStamp ?fecha .
+  
+  ?listing io:hasFeature ?listingFeature .
+  ?listingFeature io:hasValue ?inmueble .
+}
+GROUP BY ?tipo
+ORDER BY DESC(?cantidad)

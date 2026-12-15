@@ -1,0 +1,57 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?typeLabel ?areaBin ?roomsCount ?ageBin (COUNT(DISTINCT ?listing) AS ?countProperties)
+WHERE {
+  # Find real estate listings in La Plata municipality
+  OPTIONAL {
+    ?listing a pronto:RealEstateListing ;
+             io:hasFeature ?address .
+    FILTER EXISTS {
+      ?address a io:Address ;
+               io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+    }
+  }
+
+  # Get property type from the listing or real estate entity (optional)
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?propertyType ;
+             rdfs:type ?typeLabel .
+    FILTER (?propertyType IN (io:Apartment, io:CondominiumUnit, io:House))
+  }
+
+  # Get surface area via TotalSurface feature
+  OPTIONAL {
+    ?listing io:hasFeature ?surface ;
+             a io:TotalSurface .
+    ?surface io:hasSurfaceValue ?sizeSpec .
+    ?sizeSpec gr:value ?areaVal .
+    FILTER (?areaVal > 0 && ?areaVal <= 1000)
+  }
+
+  # Get room count if available - try different property patterns
+  OPTIONAL {
+    ?listing pronto:has_number_of_rooms ?roomsCountLit .
+    BIND(?roomsCountLit AS ?roomsCount)
+  }
+
+  OPTIONAL {
+    # Try alternative pattern for rooms via feature value
+    ?listing io:hasFeature ?roomFeat ;
+             a io:RealEstateFeature .
+    ?room

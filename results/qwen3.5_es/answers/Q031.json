@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q031",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Lexical error at line 46, column 37.  Encountered: '41' (41), after prefix \"null\"",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found '{'  (at char 999), (line:23, col:3)"
+  ]
+}

@@ -1,0 +1,36 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?periodo (COUNT(DISTINCT ?inmueble) AS ?cantidadInmuebles)
+WHERE {
+  VALUES (?inicio ?fin ?periodo) {
+    ("2014-02-01T00:00:00"^^xsd:dateTime "2014-03-01T00:00:00"^^xsd:dateTime "2014-02")
+    ("2026-02-01T00:00:00"^^xsd:dateTime "2026-05-01T00:00:00"^^xsd:dateTime "actualidad")
+  }
+
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble .
+  ?inmueble a rec:RealEstate ;
+            geo:hasGeometry/geo:asWKT ?wkt .
+
+  FILTER(STRSTARTS(STR(?wkt), "<http://www.opengis.net/def/crs/OGC/1.3/CRS84>"))
+  FILTER(geof:sfWithin(
+    ?wkt,
+    "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))"^^geo:wktLiteral
+  ))
+
+  FILTER EXISTS {
+    ?aviso io:hasFeature ?precio .
+    ?precio a io:Price ;
+            io:hasTime/time:inXSDDateTimeStamp ?fecha .
+    FILTER(?fecha >= ?inicio && ?fecha < ?fin)
+  }
+}
+GROUP BY ?periodo
+ORDER BY ?periodo

@@ -1,0 +1,27 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?apartmentPrice ?housePrice
+WHERE {
+  VALUES ?cityUri <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> .
+  VALUES ?roomCount 2 .
+
+  ?apartment io:locatedIn ?cityUri ;
+             io:hasRealEstateFeature ?apartmentFeature ;
+             io:hasPriceValue ?apartmentPriceSpec .
+  ?apartmentFeature a io:Apartment ;
+                    io:pronto:has_number_of_rooms ?roomCount .
+  ?apartmentPriceSpec a gr:UnitPriceSpecification ;
+                     gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?apartmentPrice .
+
+  ?house io:locatedIn ?cityUri ;
+          io:hasRealEstateFeature ?houseFeature ;
+          io:hasPriceValue ?housePriceSpec .
+  ?houseFeature a io:House ;
+                 io:pronto:has_number_of_rooms ?roomCount .
+  ?housePriceSpec a gr:UnitPriceSpecification ;
+                  gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?housePrice .
+}

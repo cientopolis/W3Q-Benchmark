@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "geomWKT",
+      "addressGeomWKT"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q034",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[RANGE_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Feature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)"
+  ]
+}

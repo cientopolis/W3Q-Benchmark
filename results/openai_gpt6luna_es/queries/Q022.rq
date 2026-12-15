@@ -1,0 +1,24 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?epoca (COUNT(DISTINCT ?aviso) AS ?cantidadAvisos)
+WHERE {
+  ?aviso a pronto:RealEstateListing .
+  ?precio a io:Price ;
+          io:hasTime ?instante .
+  ?aviso io:hasListingFeature ?precio .
+  ?instante time:inXSDDateTimeStamp ?fecha .
+  BIND(MONTH(?fecha) AS ?mes)
+  BIND(
+    IF(?mes IN (12, 1, 2), "verano",
+      IF(?mes IN (3, 4, 5), "otoño",
+        IF(?mes IN (6, 7, 8), "invierno", "primavera")
+      )
+    ) AS ?epoca
+  )
+}
+GROUP BY ?epoca
+ORDER BY DESC(?cantidadAvisos)
+LIMIT 1

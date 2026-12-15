@@ -1,0 +1,43 @@
+{
+  "query_id": "Q041",
+  "status": "INVALID",
+  "input_tokens": 34007,
+  "output_tokens": 3854,
+  "attempt_count": 3,
+  "attempts": [
+    {
+      "input_tokens": 10885,
+      "output_tokens": 1131,
+      "finish_reason": "stop"
+    },
+    {
+      "input_tokens": 11590,
+      "output_tokens": 1042,
+      "finish_reason": "stop"
+    },
+    {
+      "input_tokens": 11532,
+      "output_tokens": 1681,
+      "finish_reason": "stop"
+    }
+  ],
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found '.'  (at char 46), (line:1, col:47)"
+  ],
+  "run_config": {
+    "language": "es",
+    "context_mode": "full_ontology",
+    "reference_now": "2026-05-01T00:00:00",
+    "activity_window": "P3M",
+    "price_currency": "USD",
+    "context_policy_version": "real-estate-text2sparql-v2",
+    "context_chars": 35123,
+    "context_sha256": "5e2106189600424bee535a3a3513955ca1eb07aa2535cf9bd0bcfcd62aaad699",
+    "system_prompt_sha256": "cd87e64122e3ef917af2a39808cacf2a07c01cf81164ae8f1d2b6e9fdda5e0ce",
+    "ontology_sha256": "298d056c989dec0bf73201ddd7c85d2e8daaa99002a6addc3fdfc797a0cc7dc7",
+    "model_name": "qwen3.5",
+    "reasoning_effort": null,
+    "ollama_num_ctx": 32768,
+    "max_output_tokens": 2048
+  }
+}

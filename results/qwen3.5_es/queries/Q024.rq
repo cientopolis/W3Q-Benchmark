@@ -1,0 +1,33 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+
+SELECT ?property ?typeLabel ?address WHERE {
+  {
+    SELECT DISTINCT (STR(?recRealEstate) AS ?property) ?geoWKT
+      WHERE {
+        ?listing a pronto:RealEstateListing ;
+                 io:hasFeature [ a io:Price ] .
+        
+        OPTIONAL {
+          ?realEstate rec:includes ?spaceCollection .
+          ?spaceCollection geo:hasGeometry ?geom .
+          ?geom geo:asWKT ?geoWKT .
+        }
+        
+        FILTER (BOUND(?geoWKT))
+      }
+  }
+  
+  BIND(STRAFETIME("2026-05-01T00:00:00", "yyyy-MM-dd'T'HH:mm:ss") AS ?refDate)
+  BIND(DATE_SUB(CAST(?refDate AS xsd:date), 'P3M') AS ?centerDate)

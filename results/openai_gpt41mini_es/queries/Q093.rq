@@ -1,0 +1,34 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?realEstate WHERE {
+  ?realEstate a rec:RealEstate .
+
+  # Listing active before the inactivity period
+  ?listingBefore a pronto:RealEstateListing ;
+                 io:hasFeature ?featureBefore .
+  ?featureBefore io:hasValue ?realEstate ;
+                 io:hasTime ?timeBefore .
+  ?timeBefore time:inXSDDateTimeStamp ?dateBefore .
+  FILTER(?dateBefore < "2026-02-01T00:00:00-03:00"^^xsd:dateTime)
+
+  # Listing active in the current window
+  ?listingAfter a pronto:RealEstateListing ;
+                io:hasFeature ?featureAfter .
+  ?featureAfter io:hasValue ?realEstate ;
+                io:hasTime ?timeAfter .
+  ?timeAfter time:inXSDDateTimeStamp ?dateAfter .
+  FILTER(?dateAfter >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?dateAfter <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  # No listing active in the intermediate period (inactivity)
+  FILTER NOT EXISTS {
+    ?listingInactive a pronto:RealEstateListing ;
+                     io:hasFeature ?featureInactive .
+    ?featureInactive io:hasValue ?realEstate ;
+                     io:hasTime ?timeInactive .
+    ?timeInactive time:inXSDDateTimeStamp ?dateInactive .
+    FILTER(?dateInactive > ?dateBefore && ?dateInactive < "2026-02-01T00:00:00-03:00"^^xsd:dateTime)
+  }
+}

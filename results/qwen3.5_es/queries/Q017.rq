@@ -1,0 +1,54 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/meta#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?pricePerM2) AS ?averagePricePerM2)
+WHERE {
+  BIND("POINT(-57.856544 -34.9916103)"^^geo:wktLiteral AS ?refPointWKT)
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature [ 
+             a rec:RealEstate ;
+                 rdfs:subClassOf io:Land .
+            ] .
+
+  OPTIONAL {
+    ?property geo:hasGeometry ?geom .
+    FILTER(geof:distance(?refPointWKT, ?geom, uom:metre) <= 500.0)
+  }
+
+  OPTIONAL {
+    ?listing io:hasFeature [ 
+      a io:TotalSurface ;
+          io:hasSurfaceValue ?surfaceSpec .
+        ] .
+    
+    ?surfaceSpec gr:hasUnitOfMeasurement "m"^^xsd:string ;
+                 gr:hasValue ?totalSurfaceValue .
+  }
+
+  OPTIONAL {
+    ?listing io:hasFeature [ 
+      a io:BasePrice ;
+          io:hasPriceValue ?priceSpec .
+        ] .
+    
+    ?priceSpec gr:hasCurrency "USD"^^xsd:string ;
+               gr:hasCurrencyValue ?currencyAmount .
+  }
+
+  FILTER(?totalSurfaceValue >= 300.0 && ?totalSurfaceValue <= 500.0)
+  
+  BIND((?currencyAmount / ?totalSurfaceValue) AS ?pricePerM2)
+}

@@ -1,0 +1,22 @@
+{
+  "head": {
+    "vars": [
+      "propertyType",
+      "avgPriceLonger",
+      "avgPriceShorter"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q027",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasMaintenanceFee>",
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#locatedIn>",
+    "[UNBOUND_VARIABLE] ?propertyType is used in GROUP BY but is not in scope",
+    "[UNBOUND_VARIABLE] ?propertyType is used in aggregate but is not in scope"
+  ]
+}

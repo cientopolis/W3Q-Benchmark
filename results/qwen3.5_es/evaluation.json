@@ -1,0 +1,1345 @@
+{
+  "model": "qwen3.5_es",
+  "gold_answers": "D:\\Documentos\\lucianaTanevitch-PhD\\benchmark\\answers",
+  "model_answers": "D:\\Documentos\\lucianaTanevitch-PhD\\generar query\\results\\qwen3.5_es\\answers",
+  "model_metrics": "D:\\Documentos\\lucianaTanevitch-PhD\\generar query\\results\\qwen3.5_es\\metrics",
+  "token_usage": {
+    "input_tokens_total": 3431480,
+    "output_tokens_total": 399643,
+    "queries_with_usage": 100,
+    "queries_without_usage": [],
+    "per_query": {
+      "Q001": {
+        "input_tokens": 34564,
+        "output_tokens": 4535,
+        "attempt_count": 3
+      },
+      "Q002": {
+        "input_tokens": 34437,
+        "output_tokens": 3514,
+        "attempt_count": 3
+      },
+      "Q003": {
+        "input_tokens": 35887,
+        "output_tokens": 5256,
+        "attempt_count": 3
+      },
+      "Q004": {
+        "input_tokens": 34591,
+        "output_tokens": 5045,
+        "attempt_count": 3
+      },
+      "Q005": {
+        "input_tokens": 35225,
+        "output_tokens": 5027,
+        "attempt_count": 3
+      },
+      "Q006": {
+        "input_tokens": 34192,
+        "output_tokens": 4439,
+        "attempt_count": 3
+      },
+      "Q007": {
+        "input_tokens": 36720,
+        "output_tokens": 3568,
+        "attempt_count": 3
+      },
+      "Q008": {
+        "input_tokens": 34505,
+        "output_tokens": 3857,
+        "attempt_count": 3
+      },
+      "Q009": {
+        "input_tokens": 34046,
+        "output_tokens": 3236,
+        "attempt_count": 3
+      },
+      "Q010": {
+        "input_tokens": 35042,
+        "output_tokens": 3862,
+        "attempt_count": 3
+      },
+      "Q011": {
+        "input_tokens": 33952,
+        "output_tokens": 2669,
+        "attempt_count": 3
+      },
+      "Q012": {
+        "input_tokens": 35571,
+        "output_tokens": 5429,
+        "attempt_count": 3
+      },
+      "Q013": {
+        "input_tokens": 35197,
+        "output_tokens": 4438,
+        "attempt_count": 3
+      },
+      "Q014": {
+        "input_tokens": 33850,
+        "output_tokens": 2213,
+        "attempt_count": 3
+      },
+      "Q015": {
+        "input_tokens": 35550,
+        "output_tokens": 5178,
+        "attempt_count": 3
+      },
+      "Q016": {
+        "input_tokens": 34274,
+        "output_tokens": 3898,
+        "attempt_count": 3
+      },
+      "Q017": {
+        "input_tokens": 34843,
+        "output_tokens": 3928,
+        "attempt_count": 3
+      },
+      "Q018": {
+        "input_tokens": 35894,
+        "output_tokens": 4220,
+        "attempt_count": 3
+      },
+      "Q019": {
+        "input_tokens": 33658,
+        "output_tokens": 3139,
+        "attempt_count": 3
+      },
+      "Q020": {
+        "input_tokens": 35370,
+        "output_tokens": 4744,
+        "attempt_count": 3
+      },
+      "Q021": {
+        "input_tokens": 34784,
+        "output_tokens": 4250,
+        "attempt_count": 3
+      },
+      "Q022": {
+        "input_tokens": 33322,
+        "output_tokens": 2219,
+        "attempt_count": 3
+      },
+      "Q023": {
+        "input_tokens": 33600,
+        "output_tokens": 2829,
+        "attempt_count": 3
+      },
+      "Q024": {
+        "input_tokens": 33595,
+        "output_tokens": 5608,
+        "attempt_count": 3
+      },
+      "Q025": {
+        "input_tokens": 33963,
+        "output_tokens": 3275,
+        "attempt_count": 3
+      },
+      "Q026": {
+        "input_tokens": 33711,
+        "output_tokens": 3880,
+        "attempt_count": 3
+      },
+      "Q027": {
+        "input_tokens": 35599,
+        "output_tokens": 6087,
+        "attempt_count": 3
+      },
+      "Q028": {
+        "input_tokens": 34365,
+        "output_tokens": 4720,
+        "attempt_count": 3
+      },
+      "Q029": {
+        "input_tokens": 34059,
+        "output_tokens": 3725,
+        "attempt_count": 3
+      },
+      "Q030": {
+        "input_tokens": 34742,
+        "output_tokens": 3632,
+        "attempt_count": 3
+      },
+      "Q031": {
+        "input_tokens": 34724,
+        "output_tokens": 4222,
+        "attempt_count": 3
+      },
+      "Q032": {
+        "input_tokens": 33821,
+        "output_tokens": 3124,
+        "attempt_count": 3
+      },
+      "Q033": {
+        "input_tokens": 33856,
+        "output_tokens": 3090,
+        "attempt_count": 3
+      },
+      "Q034": {
+        "input_tokens": 33721,
+        "output_tokens": 4187,
+        "attempt_count": 3
+      },
+      "Q035": {
+        "input_tokens": 33899,
+        "output_tokens": 4966,
+        "attempt_count": 3
+      },
+      "Q036": {
+        "input_tokens": 33553,
+        "output_tokens": 3173,
+        "attempt_count": 3
+      },
+      "Q037": {
+        "input_tokens": 33670,
+        "output_tokens": 3342,
+        "attempt_count": 3
+      },
+      "Q038": {
+        "input_tokens": 33881,
+        "output_tokens": 3419,
+        "attempt_count": 3
+      },
+      "Q039": {
+        "input_tokens": 34105,
+        "output_tokens": 3851,
+        "attempt_count": 3
+      },
+      "Q040": {
+        "input_tokens": 34879,
+        "output_tokens": 4999,
+        "attempt_count": 3
+      },
+      "Q041": {
+        "input_tokens": 34007,
+        "output_tokens": 3854,
+        "attempt_count": 3
+      },
+      "Q042": {
+        "input_tokens": 33346,
+        "output_tokens": 4178,
+        "attempt_count": 3
+      },
+      "Q043": {
+        "input_tokens": 33402,
+        "output_tokens": 3384,
+        "attempt_count": 3
+      },
+      "Q044": {
+        "input_tokens": 33589,
+        "output_tokens": 2841,
+        "attempt_count": 3
+      },
+      "Q045": {
+        "input_tokens": 33920,
+        "output_tokens": 2546,
+        "attempt_count": 3
+      },
+      "Q046": {
+        "input_tokens": 34966,
+        "output_tokens": 3913,
+        "attempt_count": 3
+      },
+      "Q047": {
+        "input_tokens": 34641,
+        "output_tokens": 4433,
+        "attempt_count": 3
+      },
+      "Q048": {
+        "input_tokens": 33788,
+        "output_tokens": 2864,
+        "attempt_count": 3
+      },
+      "Q049": {
+        "input_tokens": 34204,
+        "output_tokens": 2707,
+        "attempt_count": 3
+      },
+      "Q050": {
+        "input_tokens": 34481,
+        "output_tokens": 4191,
+        "attempt_count": 3
+      },
+      "Q051": {
+        "input_tokens": 33351,
+        "output_tokens": 2744,
+        "attempt_count": 3
+      },
+      "Q052": {
+        "input_tokens": 33837,
+        "output_tokens": 3020,
+        "attempt_count": 3
+      },
+      "Q053": {
+        "input_tokens": 34059,
+        "output_tokens": 4251,
+        "attempt_count": 3
+      },
+      "Q054": {
+        "input_tokens": 33788,
+        "output_tokens": 3697,
+        "attempt_count": 3
+      },
+      "Q055": {
+        "input_tokens": 33734,
+        "output_tokens": 3455,
+        "attempt_count": 3
+      },
+      "Q056": {
+        "input_tokens": 34140,
+        "output_tokens": 5066,
+        "attempt_count": 3
+      },
+      "Q057": {
+        "input_tokens": 33167,
+        "output_tokens": 2346,
+        "attempt_count": 3
+      },
+      "Q058": {
+        "input_tokens": 33368,
+        "output_tokens": 4232,
+        "attempt_count": 3
+      },
+      "Q059": {
+        "input_tokens": 34367,
+        "output_tokens": 4254,
+        "attempt_count": 3
+      },
+      "Q060": {
+        "input_tokens": 35675,
+        "output_tokens": 4924,
+        "attempt_count": 3
+      },
+      "Q061": {
+        "input_tokens": 33311,
+        "output_tokens": 2128,
+        "attempt_count": 3
+      },
+      "Q062": {
+        "input_tokens": 34846,
+        "output_tokens": 5065,
+        "attempt_count": 3
+      },
+      "Q063": {
+        "input_tokens": 34336,
+        "output_tokens": 3164,
+        "attempt_count": 3
+      },
+      "Q064": {
+        "input_tokens": 33435,
+        "output_tokens": 3927,
+        "attempt_count": 3
+      },
+      "Q065": {
+        "input_tokens": 35322,
+        "output_tokens": 4786,
+        "attempt_count": 3
+      },
+      "Q066": {
+        "input_tokens": 33280,
+        "output_tokens": 2623,
+        "attempt_count": 3
+      },
+      "Q067": {
+        "input_tokens": 36187,
+        "output_tokens": 5114,
+        "attempt_count": 3
+      },
+      "Q068": {
+        "input_tokens": 35122,
+        "output_tokens": 5271,
+        "attempt_count": 3
+      },
+      "Q069": {
+        "input_tokens": 33612,
+        "output_tokens": 2023,
+        "attempt_count": 3
+      },
+      "Q070": {
+        "input_tokens": 33836,
+        "output_tokens": 3925,
+        "attempt_count": 3
+      },
+      "Q071": {
+        "input_tokens": 34455,
+        "output_tokens": 3967,
+        "attempt_count": 3
+      },
+      "Q072": {
+        "input_tokens": 34800,
+        "output_tokens": 4670,
+        "attempt_count": 3
+      },
+      "Q073": {
+        "input_tokens": 34982,
+        "output_tokens": 5583,
+        "attempt_count": 3
+      },
+      "Q074": {
+        "input_tokens": 34130,
+        "output_tokens": 4295,
+        "attempt_count": 3
+      },
+      "Q075": {
+        "input_tokens": 35108,
+        "output_tokens": 4992,
+        "attempt_count": 3
+      },
+      "Q076": {
+        "input_tokens": 33511,
+        "output_tokens": 3158,
+        "attempt_count": 3
+      },
+      "Q077": {
+        "input_tokens": 36972,
+        "output_tokens": 5029,
+        "attempt_count": 3
+      },
+      "Q078": {
+        "input_tokens": 35114,
+        "output_tokens": 5652,
+        "attempt_count": 3
+      },
+      "Q079": {
+        "input_tokens": 33722,
+        "output_tokens": 4520,
+        "attempt_count": 3
+      },
+      "Q080": {
+        "input_tokens": 35611,
+        "output_tokens": 5860,
+        "attempt_count": 3
+      },
+      "Q081": {
+        "input_tokens": 33876,
+        "output_tokens": 3020,
+        "attempt_count": 3
+      },
+      "Q082": {
+        "input_tokens": 33987,
+        "output_tokens": 4868,
+        "attempt_count": 3
+      },
+      "Q083": {
+        "input_tokens": 35189,
+        "output_tokens": 5826,
+        "attempt_count": 3
+      },
+      "Q084": {
+        "input_tokens": 36080,
+        "output_tokens": 5718,
+        "attempt_count": 3
+      },
+      "Q085": {
+        "input_tokens": 34056,
+        "output_tokens": 3578,
+        "attempt_count": 3
+      },
+      "Q086": {
+        "input_tokens": 34289,
+        "output_tokens": 3255,
+        "attempt_count": 3
+      },
+      "Q087": {
+        "input_tokens": 33761,
+        "output_tokens": 2011,
+        "attempt_count": 3
+      },
+      "Q088": {
+        "input_tokens": 32819,
+        "output_tokens": 6144,
+        "attempt_count": 3
+      },
+      "Q089": {
+        "input_tokens": 33935,
+        "output_tokens": 2980,
+        "attempt_count": 3
+      },
+      "Q090": {
+        "input_tokens": 33625,
+        "output_tokens": 3173,
+        "attempt_count": 3
+      },
+      "Q091": {
+        "input_tokens": 34035,
+        "output_tokens": 3860,
+        "attempt_count": 3
+      },
+      "Q092": {
+        "input_tokens": 33190,
+        "output_tokens": 2985,
+        "attempt_count": 3
+      },
+      "Q093": {
+        "input_tokens": 34444,
+        "output_tokens": 5406,
+        "attempt_count": 3
+      },
+      "Q094": {
+        "input_tokens": 33377,
+        "output_tokens": 2442,
+        "attempt_count": 3
+      },
+      "Q095": {
+        "input_tokens": 34431,
+        "output_tokens": 4048,
+        "attempt_count": 3
+      },
+      "Q096": {
+        "input_tokens": 33673,
+        "output_tokens": 5175,
+        "attempt_count": 3
+      },
+      "Q097": {
+        "input_tokens": 34365,
+        "output_tokens": 5013,
+        "attempt_count": 3
+      },
+      "Q098": {
+        "input_tokens": 33543,
+        "output_tokens": 3115,
+        "attempt_count": 3
+      },
+      "Q099": {
+        "input_tokens": 34041,
+        "output_tokens": 3528,
+        "attempt_count": 3
+      },
+      "Q100": {
+        "input_tokens": 34025,
+        "output_tokens": 4053,
+        "attempt_count": 3
+      }
+    }
+  },
+  "summary": {
+    "EXEC_ERROR": 94,
+    "INVALID_QUERY": 5,
+    "WRONG_RESULT": 1
+  },
+  "pipeline_summary": {
+    "questions_with_nonempty_gold": 100,
+    "invalid_generations": 99,
+    "invalid_queries_without_nonempty_result": 99,
+    "invalid_queries_with_nonempty_result": 0,
+    "generation_errors": 0,
+    "validated_queries": 1,
+    "validated_query_outcomes": {
+      "execution_error": 0,
+      "no_result": 0,
+      "wrong_result": 1,
+      "correct": 0,
+      "missing_answer": 0
+    },
+    "invalid_query_nonempty_outcomes": {
+      "wrong_result": 0,
+      "correct": 0
+    }
+  },
+  "row_major_metrics": {
+    "evaluated_questions": 100,
+    "macro_f1": 0.0,
+    "em": 0.0
+  },
+  "results": [
+    {
+      "query_id": "Q001",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q002",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q003",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"union\" \"UNION \"\" at line 48, column 3.\nWas expecting one of:\n    \"(\" ...\n    \"{\" ...\n    \"}\" ...\n    \"[\" ...\n    \".\" ...\n    <NIL> ...\n    <ANON> ...\n    \"optional\" ...\n    \"graph\" ...\n    \"minus\" ...\n    \"filter\" ...\n    \"true\" ...\n    \"false\" ...\n    \"bind\" ...\n    \"service\" ...\n    \"values\" ...\n    <Q_IRI_REF> ...\n    <PNAME_NS> ...\n    <PNAME_LN> ...\n    <BLANK_NODE_LABEL> ...\n    <VAR1> ...\n    <VAR2> ...\n    <INTEGER> ...\n    <INTEGER_POSITIVE> ...\n    <INTE",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q004",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q005",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q006",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 12, column 9.  Encountered: '32' (32), after prefix \"CASE\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q007",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q008",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q009",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q010",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q011",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 53.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q012",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q013",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q014",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 53.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q015",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q016",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q017",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q018",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q019",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"(\" \"( \"\" at line 8, column 18.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q020",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q021",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q022",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q023",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q024",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q025",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q026",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q027",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q028",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q029",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q030",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q031",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 46, column 37.  Encountered: '41' (41), after prefix \"null\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q032",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q033",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 53.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q034",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q035",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q036",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNBOUND_VARIABLE] ?listingIRI is projected but not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q037",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q038",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q039",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q040",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q041",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q042",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q043",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q044",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q045",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q046",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 42.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q047",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q048",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q049",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q050",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q051",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 52.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q052",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q053",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q054",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q055",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://www.w3.org/2000/01/rdfs-schema/label>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://www.w3.org/2000/01/rdfs-schema/subClassOf>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#value>', '[UNBOUND_VARIABLE] ?surfaceType is projected but not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q056",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q057",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 42.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q058",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q059",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q060",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q061",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q062",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q063",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q064",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"||\" \"|| \"\" at line 12, column 41.\nWas expecting one of:\n    \"{\" ...\n    \"}\" ...\n    \";\" ...\n    \",\" ...\n    \".\" ...\n    \"optional\" ...\n    \"graph\" ...\n    \"minus\" ...\n    \"filter\" ...\n    \"bind\" ...\n    \"service\" ...\n    \"values\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q065",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q066",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 53.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q067",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q068",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q069",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"(\" \"( \"\" at line 7, column 18.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q070",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"<http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires>\\\" \"\" at line 9, column 5.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q071",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q072",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q073",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 11, column 42.  Encountered: '41' (41), after prefix \"NULL\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q074",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 27, column 59.  Encountered: '41' (41), after prefix \"NULL\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q075",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['The output must contain only one SPARQL SELECT query and start directly with SELECT or PREFIX.']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q076",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q077",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q078",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q079",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q080",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q081",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 53.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q082",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q083",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q084",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q085",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q086",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q087",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientoplus.org/pronto#RealEstateListing>', '[UNBOUND_VARIABLE] ?location is projected but not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q088",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['The output must contain only one SPARQL SELECT query and start directly with SELECT or PREFIX.']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q089",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q090",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \">\" \"> \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q091",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 59.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q092",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q093",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q094",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 53.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q095",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q096",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q097",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q098",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 42.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q099",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q100",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \".\" \". \"\" at line 1, column 47.\nWas expecting one of:\n    \"base\" ...\n    \"prefix\" ...\n    \"select\" ...\n    \"construct\" ...\n    \"describe\" ...\n    \"ask\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    }
+  ]
+}

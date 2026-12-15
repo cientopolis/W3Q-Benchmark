@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q056",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: BIND clause alias 'locality' was previously used",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

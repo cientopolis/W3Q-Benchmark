@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q006",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Lexical error at line 12, column 9.  Encountered: '32' (32), after prefix \"CASE\"",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'S'  (at char 435), (line:11, col:3)"
+  ]
+}

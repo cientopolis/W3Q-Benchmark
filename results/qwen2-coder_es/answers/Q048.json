@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q048",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Encountered \" \")\" \") \"\" at line 33, column 182.\nWas expecting one of:\n    \"(\" ...\n    \"{\" ...\n    \"}\" ...\n    \"[\" ...\n    \".\" ...\n    <NIL> ...\n    <ANON> ...\n    \"optional\" ...\n    \"graph\" ...\n    \"minus\" ...\n    \"filter\" ...\n    \"true\" ...\n    \"false\" ...\n    \"bind\" ...\n    \"service\" ...\n    \"values\" ...\n    <Q_IRI_REF> ...\n    <PNAME_NS> ...\n    <PNAME_LN> ...\n    <BLANK_NODE_LABEL> ...\n    <VAR1> ...\n    <VAR2> ...\n    <INTEGER> ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NE",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found ')'  (at char 1583), (line:33, col:182)"
+  ]
+}

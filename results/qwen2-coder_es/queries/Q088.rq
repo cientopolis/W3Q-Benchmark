@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?property (COUNT(?obs) AS ?reappearances)
+WHERE {
+  ?property a rec:RealEstate ;
+             io:hasTime ?time .
+  FILTER (?time >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?time <= "2026-08-01T23:59:59-03:00"^^xsd:dateTime)
+  OPTIONAL {
+    ?property io:hasTime ?obs .
+    FILTER (?obs < ?time)
+  }
+}
+GROUP BY ?property
+HAVING (COUNT(?obs) > 0)

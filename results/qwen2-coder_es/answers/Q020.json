@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q020",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"POLYGON ((-57.973481 -34.949876, -57.966465 -34.954888, -57.965499 -34.954114, -57.972408 -34.948996, -57.973481 -34.949876))\\\" \"\" at line 8, column 23.\nWas expecting:\n    \"{\" ...\n    ",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'V'  (at char 293), (line:8, col:3)"
+  ]
+}

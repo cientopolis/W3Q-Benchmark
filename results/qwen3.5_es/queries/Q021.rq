@@ -1,0 +1,50 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT DISTINCT ?localityName (GROUP_CONCAT(?curator; SEPARATOR=", ") AS inmobiliarias) WHERE {
+  # Find active listings in the activity window (P3M before reference date 2026-05-01)
+  {
+    SELECT ?listing ?townNode ?curator
+    WHERE {
+      ?listing a pronto:RealEstateListing .
+      
+      # Get curator from listing directly or via feature curatedBy relationship
+      OPTIONAL { 
+        ?feature io:hasFeature ?listing ;
+                  time:inXSDDateTimeStamp ?timeVal .
+        FILTER (xsd:date(?timeVal) >= "2026-02-01"^^xsd:date && xsd:date(?timeVal) <= "2026-04-30"^^xsd:date)
+      }
+      
+      # Get curator from feature if available via curatedBy property
+      OPTIONAL { ?feature io:curatedBy ?curator . FILTER (?curator a sioc:UserAccount) }
+      
+      # Alternative: get creator directly from listing
+      OPTIONAL { ?listing sioc:has_creator ?creator . BIND(?creator AS ?curator) }
+      
+      # Get locality from address components of the real estate entity linked to listing via features
+      OPTIONAL { 
+        ?feature io:addressValue ?postalAddress .
+        ?postalAddress io:town ?townNode .
+        FILTER (?townNode a ter:Locality && STR(?townNode) CONTAINS "La_Plata")
+      }
+    }
+  }
+  
+  # Filter for listings with curator and locality in La Plata municipality, count per inmobiliaria-locality combination
+  GROUP BY ?curator ?townNode
+  
+}
+
+HAVING (COUNT(?listing) >= 10)

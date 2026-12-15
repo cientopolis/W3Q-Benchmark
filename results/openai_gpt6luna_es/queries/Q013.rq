@@ -1,0 +1,51 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?pricePerM2) AS ?averagePriceUSDPerM2)
+WHERE {
+  VALUES ?laPlata {
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+    <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>
+    <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>
+  }
+
+  ?property a io:Land ;
+            rec:locatedIn ?gatedNeighborhood ;
+            io:hasRealEstateFeature ?totalSurface .
+  ?gatedNeighborhood a ter:GatedNeighborhood ;
+                     ter:locatedIn* ?laPlata .
+  ?totalSurface a io:TotalSurface ;
+                io:hasSurfaceValue ?areaSpec .
+  ?areaSpec gr:hasValue ?area .
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?price .
+
+  FILTER(?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+         ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+  FILTER(?area > 0)
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?laterPriceFeature .
+    ?laterPriceFeature a io:BasePrice ;
+                       io:hasPriceValue ?laterPriceSpec ;
+                       io:hasTime/time:inXSDDateTimeStamp ?laterPriceDate .
+    ?laterPriceSpec gr:hasCurrency "USD" .
+    FILTER(?laterPriceDate > ?priceDate &&
+           ?laterPriceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+  }
+
+  BIND(?price / ?area AS ?pricePerM2)
+}

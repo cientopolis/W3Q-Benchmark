@@ -1,0 +1,25 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?averagePriceBerisso ?averagePriceLaPlata
+WHERE {
+  VALUES ?city { io:municipality_Berisso_province_Buenos_Aires io:municipality_La_Plata_province_Buenos_Aires }
+  
+  ?listing a io:RealEstateListing ;
+           io:hasRealEstateFeature ?realEstateFeature .
+  ?realEstateFeature a io:Apartment ;
+                    io:hasPriceValue ?priceValue .
+  ?priceValue gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?price ;
+              gr:hasUnitOfMeasurement uom:metre .
+  
+  FILTER EXISTS {
+    ?listing io:hasRealEstateFeature ?realEstateFeature2 .
+    ?realEstateFeature2 a io:Apartment ;
+                        io:municipality ?city .
+  }
+  
+  BIND (AVG(?price) AS ?averagePrice)
+  GROUP BY ?city
+}

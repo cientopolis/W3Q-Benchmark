@@ -1,0 +1,24 @@
+{
+  "head": {
+    "vars": [
+      "city",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q023",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>",
+    "[DOMAIN_VIOLATION] ?addressFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Address'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateFeature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?addressFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Address'] while <http://sw.cientopolis.org/inmontology#town> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)",
+    "[UNBOUND_VARIABLE] ?city is used in GROUP BY but is not in scope",
+    "[UNBOUND_VARIABLE] ?city is used in aggregate but is not in scope"
+  ]
+}

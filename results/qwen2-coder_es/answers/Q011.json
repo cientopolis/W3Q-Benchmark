@@ -1,0 +1,21 @@
+{
+  "head": {
+    "vars": [
+      "departmentName"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {},
+      {},
+      {}
+    ]
+  },
+  "query_id": "Q011",
+  "category": "ok",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNBOUND_VARIABLE] ?departmentName is projected but not in scope"
+  ]
+}

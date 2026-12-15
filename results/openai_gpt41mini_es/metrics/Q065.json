@@ -1,0 +1,43 @@
+{
+  "query_id": "Q065",
+  "status": "INVALID",
+  "input_tokens": 31683,
+  "output_tokens": 701,
+  "attempt_count": 3,
+  "attempts": [
+    {
+      "input_tokens": 10278,
+      "output_tokens": 257,
+      "finish_reason": "stop"
+    },
+    {
+      "input_tokens": 10793,
+      "output_tokens": 230,
+      "finish_reason": "stop"
+    },
+    {
+      "input_tokens": 10612,
+      "output_tokens": 214,
+      "finish_reason": "stop"
+    }
+  ],
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#has_value_numeric>"
+  ],
+  "run_config": {
+    "language": "es",
+    "context_mode": "full_ontology",
+    "reference_now": "2026-05-01T00:00:00",
+    "activity_window": "P3M",
+    "price_currency": "USD",
+    "context_policy_version": "real-estate-text2sparql-v2",
+    "context_chars": 35557,
+    "context_sha256": "58c6e2fdf97b3b62612c142a8f903bb4efe90e627260518218f060120624a0b9",
+    "system_prompt_sha256": "cd87e64122e3ef917af2a39808cacf2a07c01cf81164ae8f1d2b6e9fdda5e0ce",
+    "ontology_sha256": "298d056c989dec0bf73201ddd7c85d2e8daaa99002a6addc3fdfc797a0cc7dc7",
+    "model_name": "gpt-4.1-mini",
+    "reasoning_effort": null,
+    "ollama_num_ctx": null,
+    "max_output_tokens": 2048
+  }
+}

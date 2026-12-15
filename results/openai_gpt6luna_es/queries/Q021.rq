@@ -1,0 +1,43 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?inmobiliaria ?localidad (COUNT(DISTINCT ?aviso) AS ?avisosActivos)
+WHERE {
+  VALUES ?partido { <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata> }
+
+  ?aviso a pronto:RealEstateListing ;
+         sioc:has_creator ?inmobiliaria ;
+         sioc:about ?inmueble .
+
+  FILTER EXISTS {
+    ?inmueble io:hasRealEstateFeature ?direccion .
+    ?direccion a io:Address ;
+               io:hasAddressValue ?valorDireccion .
+    ?valorDireccion io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                     io:town ?localidad .
+    ?localidad a io:Town .
+  }
+
+  ?inmueble io:hasRealEstateFeature ?direccion .
+  ?direccion a io:Address ;
+             io:hasAddressValue ?valorDireccion .
+  ?valorDireccion io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                  io:town ?localidad .
+  ?localidad a io:Town .
+
+  FILTER EXISTS {
+    ?aviso io:hasListingFeature ?caracteristica .
+    ?caracteristica io:hasTime ?instante .
+    ?instante time:inXSDDateTimeStamp ?fecha .
+    FILTER(?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+           ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+  }
+}
+GROUP BY ?inmobiliaria ?localidad
+HAVING (COUNT(DISTINCT ?aviso) >= 10)
+ORDER BY ?inmobiliaria DESC(?avisosActivos) ?localidad

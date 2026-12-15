@@ -1,0 +1,34 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT DISTINCT ?realEstate WHERE {
+  ?realEstate a rec:RealEstate .
+  ?realEstate io:hasFeature ?priceFeature1, ?priceFeature2 .
+  ?priceFeature1 a io:BasePrice .
+  ?priceFeature2 a io:BasePrice .
+  FILTER(?priceFeature1 != ?priceFeature2) .
+  ?priceFeature1 io:hasPriceValue ?priceSpec1 .
+  ?priceFeature2 io:hasPriceValue ?priceSpec2 .
+  ?priceSpec1 gr:hasCurrency "USD" .
+  ?priceSpec2 gr:hasCurrency "USD" .
+  ?priceSpec1 gr:hasCurrencyValue ?value1 .
+  ?priceSpec2 gr:hasCurrencyValue ?value2 .
+  FILTER(?value1 != ?value2) .
+  ?priceFeature1 io:hasTime/time:inXSDDateTimeStamp ?time1 .
+  ?priceFeature2 io:hasTime/time:inXSDDateTimeStamp ?time2 .
+  FILTER(
+    ?time1 >= "2025-11-01T00:00:00-03:00"^^xsd:dateTime &&
+    ?time1 <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime &&
+    ?time2 >= "2025-11-01T00:00:00-03:00"^^xsd:dateTime &&
+    ?time2 <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime
+  ) .
+  FILTER(?time1 != ?time2) .
+  FILTER(
+    (?time1 < ?time2 && ?value1 != ?value2) ||
+    (?time2 < ?time1 && ?value2 != ?value1)
+  )
+}

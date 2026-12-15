@@ -1,0 +1,71 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/TR/vocab/dcterm#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?pricePerM2) AS ?avgPricePerM2) WHERE {
+  SELECT DISTINCT ?listing ?areaValue ?currencyValue ?priceValue
+    WHERE {
+      # Find land listings in La Plata municipality that are active within the activity window
+      ?listing a pronto:RealEstateListing ;
+               io:hasFeature ?landProperty .
+
+      FILTER (?landProperty/io:class = <http://sw.cientopolis.org/inmontology#Land>)
+
+      # Filter for listings with USD price and total area in La Plata municipality
+      OPTIONAL {
+        ?priceFeature io:hasPriceValue ?grPriceSpec ;
+                      rdfs:subClassOf gr:BasePrice .
+
+        ?grPriceSpec gr:hasCurrency "USD"^^xsd:string ;
+                     gr:hasCurrencyValue ?currencyValue .
+        ?grPriceSpec gr:hasUnitOfMeasurement uom:meterSquare .
+        ?grPriceSpec gr:hasValue ?priceValue .
+      }
+
+      OPTIONAL {
+        ?surfaceFeature io:hasSurfaceValue ?sizeSpec ;
+                        rdfs:subClassOf io:TotalSurface .
+
+        FILTER (?sizeSpec/gr:quantitativeProductOrServiceProperty = "totalArea")
+        ?sizeSpec gr:value ?areaValue .
+      }
+
+      # Filter for listings in La Plata municipality (using named entity IRI)
+      OPTIONAL {
+        ?listing a pronto:RealEstateListing ;
+                 io:hasFeature ?addressFeature .
+        
+        FILTER EXISTS {
+          ?landProperty/io:class = <http://sw.cientopolis.org/inmontology#Land> .
+          
+          # Check if the property is in La Plata municipality by checking address features
+          OPTIONAL {
+            ?listing a pronto:RealEstateListing ;
+                     io:hasFeature ?addressFeature .
+            
+            FILTER EXISTS {
+              ?addressFeature/io:class = <http://sw.cientopolis.org/inmontology#Address> .
+              
+              # Get municipality from address feature
+              OPTIONAL {
+                ?postalAddress a io:PostalAddress ;
+                               io:municipality ?municipality .
+                
+                FILTER (?municipality = <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>)
+              }
+            }
+          }
+        }
+      }
+    }
+}

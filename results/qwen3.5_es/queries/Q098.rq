@@ -1,0 +1,30 @@
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT DISTINCT ?property ?currentPriceVal ?currentTime ?historicalPriceVal ?historicalTime WHERE {
+  ?rec a rec:RealEstate ;
+       io:hasFeature ?priceFeature .
+  
+  OPTIONAL {
+    ?priceFeature rdf:type/io:BasePrice ;
+                   time:hasTime ?currentTime ;
+                   gr:hasCurrencyValue ?currentPriceVal .
+                  }
+
+  FILTER EXISTS {
+    ?rec a rec:RealEstate ;
+         io:hasFeature ?historicalPriceFeature .
+    
+    OPTIONAL {
+      ?historicalPriceFeature rdf:type/io:BasePrice ;
+                             time:hasTime ?historicalTime ;
+                             gr:hasCurrencyValue ?historicalPriceVal .
+      
+      FILTER (?currentPriceVal != ?historicalPriceVal)
+    }
+  }
+
+}

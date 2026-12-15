@@ -1,0 +1,28 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?pricePerSquareMeter) AS ?averagePricePerSquareMeter)
+WHERE {
+  VALUES ?townUri <http://sw.cientopolis.org/inmontology/town_Parque_Sicardi_municipality_La_Plata_province_Buenos_Aires>
+  VALUES ?referencePoint "POINT(-57.856544 -34.9916103)"^^geo:wktLiteral
+  VALUES ?minArea 300
+  VALUES ?maxArea 500
+  VALUES ?radius 500
+
+  ?land io:hasAddressValue ?address .
+  ?address io:municipality ?townUri .
+
+  ?land io:TotalSurface/io:hasSurfaceValue ?surface .
+  FILTER(?surface >= ?minArea && ?surface <= ?maxArea)
+
+  ?land io:hasGeometry ?geom .
+  BIND(geof:distance(?geom, ?referencePoint, uom:metre) AS ?distance)
+  FILTER(?distance <= ?radius)
+
+  ?land io:BasePrice/io:hasCurrencyValue ?price .
+  ?land io:BasePrice/io:hasUnitOfMeasurement "USD" .
+
+  BIND(?price / ?surface AS ?pricePerSquareMeter)
+}

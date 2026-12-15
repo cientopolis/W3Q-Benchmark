@@ -1,0 +1,34 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?year (COUNT(DISTINCT ?listing) AS ?offeringCount)
+WHERE {
+  VALUES ?polygonCoords { "POLYGON ((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))"^^geo:wktLiteral }
+  
+  { ?listing a pronto:RealEstateListing .
+    OPTIONAL { 
+      ?feature io:hasTime ?timeEntity .
+      ?timeEntity time:inXSDDateTimeStamp ?dateTime .
+      BIND(YEAR(?dateTime) AS ?year)
+    }
+    
+    OPTIONAL { ?listing geo:hasGeometry ?geom . FILTER(geof:within(?polygonCoords, ?geom) = "true") }
+  }
+  
+  FILTER (?year >= 2014 && ?year <= 2026)
+}
+GROUP BY ?year

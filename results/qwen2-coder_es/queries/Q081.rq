@@ -1,0 +1,12 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT AVG(?age) AS ?averageAge
+WHERE {
+  ?listing a io:Apartment ;
+           io:hasRealEstateFeature ?feature .
+  ?feature a io:PropertyAge ;
+            io:hasLiteralValue ?age .
+  ?listing io:hasAddressValue ?address .
+  ?address io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+}

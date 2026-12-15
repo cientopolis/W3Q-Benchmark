@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+SELECT ?location ?wkt
+WHERE {
+  VALUES ?locality { 
+    <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires>
+    <http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell>
+  }
+  ?locality a ter:Region .
+  OPTIONAL {
+    ?locality geo:hasGeometry ?geom .
+    ?geom geo:asWKT ?wkt .
+  }
+  BIND(STR(?locality) AS ?location)
+} LIMIT 2

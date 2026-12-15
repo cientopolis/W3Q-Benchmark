@@ -1,0 +1,27 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?realEstate WHERE {
+  ?realEstate a rec:RealEstate ;
+              io:hasFeature ?priceFeature1, ?priceFeature2 .
+  ?priceFeature1 a io:BasePrice ;
+                 io:hasPriceValue ?priceValue1Feature ;
+                 time:hasTime ?time1 .
+  ?priceFeature2 a io:BasePrice ;
+                 io:hasPriceValue ?priceValue2Feature ;
+                 time:hasTime ?time2 .
+  ?priceValue1Feature gr:hasCurrency "USD" ;
+                      gr:hasCurrencyValue ?priceValue1 .
+  ?priceValue2Feature gr:hasCurrency "USD" ;
+                      gr:hasCurrencyValue ?priceValue2 .
+  ?time1 a time:Instant ;
+         time:inXSDDateTimeStamp ?date1 .
+  ?time2 a time:Instant ;
+         time:inXSDDateTimeStamp ?date2 .
+  
+  FILTER(?date1 >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?date1 <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  FILTER(?date2 >= "2025-02-01T00:00:00-03:00"^^xsd:dateTime && ?date2 <= "2025-05-01T00:00:00-03:00"^^xsd:dateTime)
+  FILTER(?priceValue1 != ?priceValue2)
+}

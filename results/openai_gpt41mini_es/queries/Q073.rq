@@ -1,0 +1,46 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?zone (AVG(?pricePerM2) AS ?avgPricePerM2USD) WHERE {
+  VALUES (?zone ?minDist ?maxDist) {
+    ("up_to_300m" 0 300)
+    ("300m_to_1km" 300 1000)
+    ("1km_to_3km" 1000 3000)
+  }
+  
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature ;
+           io:includes ?re .
+  ?re a io:Apartment ;
+      io:hasRealEstateFeature ?surfaceFeature ;
+      geo:hasGeometry ?geom .
+  ?surfaceFeature a io:TotalSurface ;
+      io:hasSurfaceValue ?surfaceValue .
+  ?surfaceValue a pronto:SizeSpecification ;
+      gr:hasValue ?surfaceArea .
+  
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?time .
+  ?priceSpec a gr:PriceSpecification ;
+             gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceUSD .
+  ?time a time:Instant ;
+        time:inXSDDateTimeStamp ?obsDate .
+  
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  
+  ?geom geo:asWKT ?wkt .
+  BIND(geof:distance(?wkt, "POINT(-57.9566035 -34.9228932)"^^geo:wktLiteral, uom:metre) AS ?dist)
+  FILTER(?dist > ?minDist && ?dist <= ?maxDist)
+  
+  BIND((?priceUSD / ?surfaceArea) AS ?pricePerM2)
+}
+GROUP BY ?zone
+ORDER BY ?zone

@@ -1,0 +1,20 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdfs-schema/>
+
+SELECT ?propertyType ?surfaceType ?value 
+WHERE {
+  # Get real estate entities with their property type from subclass chain
+  ?recRealEstate a rec:RealEstate .
+  
+  OPTIONAL {
+    ?recRealEstate rdfs:subClassOf* [a owl:Class; rdfs:label ?propertyType] .
+  }
+  
+  # Get surface features and their values for each property type
+  ?surfFeature io:hasSurfaceValue ?sizeSpec .
+  ?sizeSpec gr:value ?value .
+}

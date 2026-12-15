@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?barrio
+WHERE {
+  ?barrio a ter:PopularNeighborhood ;
+          geo:hasGeometry ?geometria .
+  ?geometria geo:asWKT ?wkt .
+  FILTER NOT EXISTS {
+    ?barrio geo:hasGeometry ?geometriaAnterior .
+    ?geometriaAnterior geo:asWKT ?wktAnterior .
+    FILTER(?geometriaAnterior != ?geometria)
+  }
+}

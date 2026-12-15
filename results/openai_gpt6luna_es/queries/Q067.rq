@@ -1,0 +1,101 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?averageHousePoolPriceUSD ?averageApartmentPriceUSD
+       (?averageHousePoolPriceUSD > ?averageApartmentPriceUSD AS ?housesWithPoolAreMoreExpensive)
+WHERE {
+  {
+    SELECT (AVG(?latestHousePrice) AS ?averageHousePoolPriceUSD)
+    WHERE {
+      {
+        SELECT ?listing (SAMPLE(?priceUSD) AS ?latestHousePrice)
+        WHERE {
+          {
+            SELECT ?listing ?priceDate ?priceUSD
+            WHERE {
+              ?listing a pronto:RealEstateListing ;
+                       sioc:about ?house ;
+                       io:hasListingFeature ?priceFeature .
+              ?house a io:House ;
+                     io:hasRealEstateFeature ?poolFeature, ?addressFeature .
+              ?poolFeature a io:SwimmingPool ;
+                           io:hasLiteralValue ?poolValue .
+              FILTER(?poolValue = true || LCASE(STR(?poolValue)) IN ("true", "sí", "si", "yes", "1"))
+              ?addressFeature a io:Address ;
+                              io:hasAddressValue ?postalAddress .
+              ?postalAddress io:town ?town .
+              VALUES ?town {
+                <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires>
+              }
+              ?priceFeature a io:BasePrice ;
+                            io:hasPriceValue ?priceSpec ;
+                            io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+              ?priceSpec gr:hasCurrency "USD" ;
+                         gr:hasCurrencyValue ?priceUSD .
+              FILTER(?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                     ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+              FILTER NOT EXISTS {
+                ?listing io:hasListingFeature ?laterPriceFeature .
+                ?laterPriceFeature a io:BasePrice ;
+                                   io:hasPriceValue ?laterPriceSpec ;
+                                   io:hasTime/time:inXSDDateTimeStamp ?laterPriceDate .
+                ?laterPriceSpec gr:hasCurrency "USD" .
+                FILTER(?laterPriceDate > ?priceDate &&
+                       ?laterPriceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+              }
+            }
+          }
+        }
+        GROUP BY ?listing
+      }
+    }
+  }
+  {
+    SELECT (AVG(?latestApartmentPrice) AS ?averageApartmentPriceUSD)
+    WHERE {
+      {
+        SELECT ?listing (SAMPLE(?priceUSD) AS ?latestApartmentPrice)
+        WHERE {
+          {
+            SELECT ?listing ?priceDate ?priceUSD
+            WHERE {
+              ?listing a pronto:RealEstateListing ;
+                       sioc:about ?apartment ;
+                       io:hasListingFeature ?priceFeature .
+              ?apartment a io:Apartment ;
+                         geo:hasGeometry/geo:asWKT ?apartmentWKT .
+              BIND(STRDT(STR(?apartmentWKT), geo:wktLiteral) AS ?apartmentGeom)
+              BIND(STRDT("<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932)", geo:wktLiteral) AS ?cathedralGeom)
+              FILTER(geof:distance(?apartmentGeom, ?cathedralGeom, uom:metre) <= 500)
+              ?priceFeature a io:BasePrice ;
+                            io:hasPriceValue ?priceSpec ;
+                            io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+              ?priceSpec gr:hasCurrency "USD" ;
+                         gr:hasCurrencyValue ?priceUSD .
+              FILTER(?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                     ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+              FILTER NOT EXISTS {
+                ?listing io:hasListingFeature ?laterPriceFeature .
+                ?laterPriceFeature a io:BasePrice ;
+                                   io:hasPriceValue ?laterPriceSpec ;
+                                   io:hasTime/time:inXSDDateTimeStamp ?laterPriceDate .
+                ?laterPriceSpec gr:hasCurrency "USD" .
+                FILTER(?laterPriceDate > ?priceDate &&
+                       ?laterPriceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+              }
+            }
+          }
+        }
+        GROUP BY ?listing
+      }
+    }
+  }
+}

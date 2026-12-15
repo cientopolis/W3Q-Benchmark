@@ -1,0 +1,12 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?inmueble WHERE {
+  ?inmueble a rec:RealEstate .
+  ?inmueble io:hasRealEstateFeature ?priceFeature .
+  ?priceFeature a io:BasePrice .
+  ?priceFeature io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?date .
+  FILTER(?date >= "2026-04-01T00:00:00-03:00"^^xsd:dateTime && ?date < "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}

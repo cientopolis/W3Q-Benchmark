@@ -1,0 +1,13 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+SELECT DISTINCT ?inmueble ?locationWKT WHERE {
+  ?inmueble a rec:RealEstate ;
+            io:hasRealEstateFeature ?feature .
+  ?feature a io:SwimmingPool ;
+           io:hasLiteralValue ?hasPool .
+  FILTER(?hasPool = true || ?hasPool = "true"^^xsd:boolean)
+  ?inmueble geo:hasGeometry ?geom .
+  ?geom geo:asWKT ?locationWKT .
+}

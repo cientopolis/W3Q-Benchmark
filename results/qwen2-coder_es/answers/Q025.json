@@ -1,0 +1,20 @@
+{
+  "head": {
+    "vars": [
+      "realEstate",
+      "numPriceChanges"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q025",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?newListingFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Price'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?realEstate is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listingFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Price'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (closed-world heuristic)"
+  ]
+}

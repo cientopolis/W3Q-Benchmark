@@ -1,0 +1,42 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?tipo (AVG(?precio) AS ?precioPromedioUSD)
+WHERE {
+  VALUES (?tipo ?clase) {
+    ("departamentos" io:Apartment)
+    ("casas" io:House)
+  }
+  ?inmueble a ?clase ;
+            io:hasRealEstateFeature ?direccion ;
+            io:hasRealEstateFeature ?ambientes .
+  ?direccion a io:Address ;
+             io:hasAddressValue ?valorDireccion .
+  ?valorDireccion io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  ?ambientes a io:RealEstateFeature ;
+             pronto:has_number_of_rooms 2 .
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble ;
+         io:hasListingFeature ?precioFeature .
+  ?precioFeature a io:BasePrice ;
+                 io:hasPriceValue ?especificacion ;
+                 io:hasTime ?instante .
+  ?instante time:inXSDDateTimeStamp ?fecha .
+  FILTER(?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+         ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+  ?especificacion gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?precio .
+  FILTER NOT EXISTS {
+    ?aviso io:hasListingFeature ?precioMasNuevo .
+    ?precioMasNuevo a io:BasePrice ;
+                    io:hasTime ?instanteMasNuevo .
+    ?instanteMasNuevo time:inXSDDateTimeStamp ?fechaMasNuevo .
+    FILTER(?fechaMasNuevo > ?fecha &&
+           ?fechaMasNuevo <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+  }
+}
+GROUP BY ?tipo

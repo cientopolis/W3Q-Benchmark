@@ -1,0 +1,37 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT (AVG(?priceUSD) AS ?averagePriceUSD)
+WHERE {
+  VALUES ?laPlata {
+    io:municipality_La_Plata_province_Buenos_Aires
+  }
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasListingFeature ?presale, ?priceFeature ;
+           sioc:about ?property .
+
+  ?presale a io:PreSale ;
+           io:hasLiteralValue ?presaleValue .
+  FILTER(?presaleValue = true || LCASE(STR(?presaleValue)) = "true")
+
+  ?property a io:Apartment ;
+            io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?address .
+  ?address io:municipality ?laPlata .
+
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?priceInstant .
+  ?priceInstant time:inXSDDateTimeStamp ?priceDate .
+  FILTER(?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+         ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceUSD .
+}

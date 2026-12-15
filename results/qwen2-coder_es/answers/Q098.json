@@ -1,0 +1,21 @@
+{
+  "head": {
+    "vars": [
+      "property",
+      "currentPrice",
+      "previousPrice"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q098",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#hasTime>",
+    "[DOMAIN_VIOLATION] ?property is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?property is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

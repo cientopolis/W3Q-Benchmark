@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?town (COUNT(?property) AS ?count)
+WHERE {
+  ?property a io:RealEstate ;
+             io:municipality <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> ;
+             io:hasTime [ time:inXSDDateTimeStamp ?timestamp ] .
+  FILTER (YEAR(?timestamp) = 2026)
+  ?property io:hasRealEstateFeature ?feature .
+  ?feature a io:Neighborhood ;
+            io:town ?town .
+}
+GROUP BY ?town
+HAVING (?count > 5)

@@ -1,0 +1,29 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?punto ?cantidad
+WHERE {
+  {
+    SELECT ?punto (COUNT(DISTINCT ?inmueble) AS ?cantidad)
+    WHERE {
+      ?inmueble a rec:RealEstate ;
+                rec:locatedIn <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                geo:hasGeometry/geo:asWKT ?geom .
+      BIND(?geom AS ?punto)
+      FILTER EXISTS {
+        ?otro a rec:RealEstate ;
+              rec:locatedIn <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+              geo:hasGeometry/geo:asWKT ?geomOtro .
+        FILTER(?otro != ?inmueble)
+        FILTER(geof:distance(?geom, ?geomOtro, uom:metre) <= 50)
+      }
+    }
+    GROUP BY ?punto
+    ORDER BY DESC(?cantidad)
+    LIMIT 1
+  }
+}

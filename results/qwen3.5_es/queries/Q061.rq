@@ -1,0 +1,21 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+
+SELECT ?listing ?agencyName ?addressValue WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:has_creator ?creator .
+  
+  OPTIONAL {
+    ?creator foaf:name ?agencyName .
+  }
+  
+  OPTIONAL {
+    ?listing io:hasFeature ?addrFeat .
+    FILTER (rdf:type(?addrFeat) = io:Address || rdf:type(?addrFeat) = io:RealEstateFeature) .
+    ?addrFeat io:addressValue ?addressValue .
+  }
+}

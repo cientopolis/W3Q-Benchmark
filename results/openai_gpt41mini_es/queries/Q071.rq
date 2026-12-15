@@ -1,0 +1,36 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT ?town (AVG(?priceValue) AS ?avgPriceUSD) (AVG(?surfaceValue) AS ?avgSurfaceM2) (COUNT(DISTINCT ?realEstate) AS ?numProperties)
+WHERE {
+  ?realEstate a io:Land .
+  ?realEstate io:hasRealEstateFeature ?surfaceFeature .
+  ?surfaceFeature a io:LandSurface .
+  ?surfaceFeature io:hasSurfaceValue ?surfaceSizeSpec .
+  ?surfaceSizeSpec gr:hasValue ?surfaceValue .
+  
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?postalAddress .
+  ?postalAddress io:town ?town .
+  ?town a io:Town .
+  
+  ?listing a pronto:RealEstateListing ;
+           pronto:includes ?realEstate ;
+           io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice .
+  ?priceFeature io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  
+  ?priceFeature io:hasTime ?timeInstant .
+  ?timeInstant a time:Instant ;
+               time:inXSDDateTimeStamp ?timeStamp .
+  FILTER (?timeStamp >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?timeStamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}
+GROUP BY ?town
+HAVING (COUNT(DISTINCT ?realEstate) < 50)

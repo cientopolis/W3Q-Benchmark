@@ -1,0 +1,24 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT DISTINCT ?listing ?realEstate ?reportedCity ?geomCity ?geomRealEstate
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           gr:includes ?realEstate .
+  ?realEstate a rec:RealEstate ;
+              geo:hasGeometry ?geomRealEstateNode .
+  ?geomRealEstateNode geo:asWKT ?geomRealEstate .
+
+  ?listing io:hasFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:town ?reportedCity .
+  ?reportedCity geo:hasGeometry ?geomCityNode .
+  ?geomCityNode geo:asWKT ?geomCity .
+
+  FILTER NOT EXISTS {
+    ?geomRealEstateNode geo:sfWithin ?geomCityNode .
+  }
+}

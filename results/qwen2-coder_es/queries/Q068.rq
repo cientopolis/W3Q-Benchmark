@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType (AVG(?timeOnMarket) AS ?averageTimeOnMarket)
+WHERE {
+  ?listing a io:RealEstateListing ;
+            gr:endDate ?endDate .
+  FILTER (?endDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  OPTIONAL { ?listing io:hasRealEstateFeature ?feature ; io:hasTime ?time . }
+  BIND (if(?time, xsd:duration(?endDate - ?time), "P0D") AS ?timeOnMarket)
+  FILTER (?timeOnMarket >= "P1Y"^^xsd:duration)
+  ?listing io:hasRealEstateFeature ?propertyType .
+}
+GROUP BY ?propertyType
+HAVING (AVG(?timeOnMarket) > "P1Y"^^xsd:duration)

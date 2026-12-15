@@ -1,0 +1,27 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?period (AVG(?priceValue) AS ?avgPriceUSD)
+WHERE {
+  VALUES ?period { "2024-10-01T00:00:00-03:00"^^xsd:dateTime "2025-10-01T00:00:00-03:00"^^xsd:dateTime }
+  
+  ?listing a pronto:RealEstateListing .
+  ?listing io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice .
+  ?priceFeature io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" .
+  ?priceSpec gr:hasCurrencyValue ?priceValue .
+  ?priceFeature io:hasTime ?timeInstant .
+  ?timeInstant time:inXSDDateTimeStamp ?obsDate .
+  
+  FILTER (
+    (?period = "2024-10-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate >= "2024-09-16T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2024-11-30T23:59:59-03:00"^^xsd:dateTime)
+    ||
+    (?period = "2025-10-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate >= "2025-09-16T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2025-11-30T23:59:59-03:00"^^xsd:dateTime)
+  )
+}
+GROUP BY ?period
+ORDER BY ?period

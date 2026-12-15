@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT (COUNT(?realEstate) AS ?count) ?municipality
+WHERE {
+  VALUES ?municipality (<http://sw.cientopolis.org/inmontology/municipality_Berisso_province_Buenos_Aires> <http://sw.cientopolis.org/inmontology/ter#Departamento_06245_Ensenada>)
+  ?realEstate a rec:RealEstate ;
+    io:hasRealEstateFeature ?feature ;
+    io:locatedIn ?municipality .
+  ?feature a io:RealEstateFeature ;
+    io:hasTime ?timePoint ;
+    io:hasValue ?value .
+  FILTER (time:inXSDDateTimeStamp(?timePoint) >= "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp)
+}
+GROUP BY ?municipality
+ORDER BY DESC(?count)

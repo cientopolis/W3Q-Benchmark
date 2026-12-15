@@ -1,0 +1,60 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?propertyType
+       (AVG(IF(?durationGroup = "more than one year", ?latestPrice, 1/0)) AS ?averagePriceMoreThanOneYearUSD)
+       (AVG(IF(?durationGroup = "less than one year", ?latestPrice, 1/0)) AS ?averagePriceLessThanOneYearUSD)
+       (AVG(IF(?durationGroup = "more than one year", ?latestPrice, 1/0)) >
+        AVG(IF(?durationGroup = "less than one year", ?latestPrice, 1/0)) AS ?moreThanOneYearIsMoreExpensive)
+WHERE {
+  VALUES ?laPlata {
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+    <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>
+    <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>
+  }
+
+  ?property a ?propertyType ;
+            io:hasRealEstateFeature ?addressFeature .
+  ?propertyType rdfs:subClassOf* rec:RealEstate .
+
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?address .
+  { ?address io:municipality ?laPlata }
+  UNION
+  { ?address io:town ?laPlata }
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?latestPrice .
+
+  ?listing io:hasListingFeature ?entryFeature, ?exitFeature .
+  ?entryFeature io:hasTime/time:inXSDDateTimeStamp ?entryDate .
+  ?exitFeature io:hasTime/time:inXSDDateTimeStamp ?exitDate .
+
+  FILTER(?exitDate >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+         ?exitDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+  BIND((?exitDate - ?entryDate) AS ?timeOnMarket)
+  FILTER(?timeOnMarket > "P1Y"^^xsd:duration || ?timeOnMarket < "P1Y"^^xsd:duration)
+  BIND(IF(?timeOnMarket > "P1Y"^^xsd:duration, "more than one year", "less than one year") AS ?durationGroup)
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?newerPriceFeature .
+    ?newerPriceFeature a io:BasePrice ;
+                       io:hasTime/time:inXSDDateTimeStamp ?newerPriceDate .
+    FILTER(?newerPriceDate > ?priceDate)
+  }
+}
+GROUP BY ?propertyType
+ORDER BY ?propertyType

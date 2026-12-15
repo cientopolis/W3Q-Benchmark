@@ -1,0 +1,116 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX rail: <http://sw.cientopolis.org/inmontology/rail#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?partido
+       (AVG(?nearPricePerM2) AS ?avgPricePerM2NearRailway)
+       (AVG(?otherPricePerM2) AS ?avgPricePerM2Other)
+       (AVG(?nearPricePerM2) > AVG(?otherPricePerM2) AS ?nearLandIsMoreExpensive)
+WHERE {
+  {
+    SELECT ?partido ?land ?nearPricePerM2
+    WHERE {
+      ?land a io:Land ;
+            io:hasRealEstateFeature ?addressFeature, ?surfaceFeature ;
+            rec:locatedIn ?landSpace .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?address .
+      ?address io:municipality ?partido .
+      ?surfaceFeature a io:TotalSurface ;
+                      io:hasSurfaceValue ?areaSpec .
+      ?areaSpec gr:hasValue ?area ;
+                gr:hasUnitOfMeasurement ?areaUnit .
+      FILTER(LCASE(STR(?areaUnit)) IN ("m2", "m²", "sqm", "square metre", "square meter"))
+      FILTER(?area > 0)
+
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?land ;
+               io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime ?priceInstant .
+      ?priceInstant time:inXSDDateTimeStamp ?priceDate .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?price .
+      FILTER(?priceDate >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+             ?priceDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+      FILTER NOT EXISTS {
+        ?listing sioc:about ?land ;
+                 io:hasListingFeature ?newerPriceFeature .
+        ?newerPriceFeature a io:BasePrice ;
+                           io:hasTime ?newerPriceInstant .
+        ?newerPriceInstant time:inXSDDateTimeStamp ?newerPriceDate .
+        FILTER(?newerPriceDate > ?priceDate &&
+               ?newerPriceDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+      }
+
+      ?landSpace geo:hasGeometry ?landGeometry .
+      ?landGeometry geo:asWKT ?landWKT .
+      ?railway a rail:RailwayFeature ;
+               geo:hasGeometry ?railGeometry .
+      ?railGeometry geo:asWKT ?railWKT .
+      FILTER(geof:distance(?landWKT, ?railWKT, uom:metre) <= 1000)
+      BIND(?price / ?area AS ?nearPricePerM2)
+    }
+  }
+  UNION
+  {
+    SELECT ?partido ?land ?otherPricePerM2
+    WHERE {
+      ?land a io:Land ;
+            io:hasRealEstateFeature ?addressFeature, ?surfaceFeature .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?address .
+      ?address io:municipality ?partido .
+      ?surfaceFeature a io:TotalSurface ;
+                      io:hasSurfaceValue ?areaSpec .
+      ?areaSpec gr:hasValue ?area ;
+                gr:hasUnitOfMeasurement ?areaUnit .
+      FILTER(LCASE(STR(?areaUnit)) IN ("m2", "m²", "sqm", "square metre", "square meter"))
+      FILTER(?area > 0)
+
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?land ;
+               io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime ?priceInstant .
+      ?priceInstant time:inXSDDateTimeStamp ?priceDate .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?price .
+      FILTER(?priceDate >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+             ?priceDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+      FILTER NOT EXISTS {
+        ?listing sioc:about ?land ;
+                 io:hasListingFeature ?newerPriceFeature .
+        ?newerPriceFeature a io:BasePrice ;
+                           io:hasTime ?newerPriceInstant .
+        ?newerPriceInstant time:inXSDDateTimeStamp ?newerPriceDate .
+        FILTER(?newerPriceDate > ?priceDate &&
+               ?newerPriceDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+      }
+
+      FILTER NOT EXISTS {
+        ?land rec:locatedIn ?landSpace .
+        ?landSpace geo:hasGeometry ?landGeometry .
+        ?landGeometry geo:asWKT ?landWKT .
+        ?railway a rail:RailwayFeature ;
+                 geo:hasGeometry ?railGeometry .
+        ?railGeometry geo:asWKT ?railWKT .
+        FILTER(geof:distance(?landWKT, ?railWKT, uom:metre) <= 1000)
+      }
+      BIND(?price / ?area AS ?otherPricePerM2)
+    }
+  }
+}
+GROUP BY ?partido

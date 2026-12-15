@@ -1,0 +1,38 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?locality (COUNT(DISTINCT ?estateCurrent) AS ?currentCount) (COUNT(DISTINCT ?estatePrevious) AS ?previousCount) ((COUNT(DISTINCT ?estateCurrent) - COUNT(DISTINCT ?estatePrevious)) AS ?increase)
+WHERE {
+  BIND("2026-02-01T00:00:00-03:00"^^xsd:dateTime AS ?currentStart)
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?currentEnd)
+  BIND("2025-02-01T00:00:00-03:00"^^xsd:dateTime AS ?previousStart)
+  BIND("2025-05-01T00:00:00-03:00"^^xsd:dateTime AS ?previousEnd)
+
+  ?estateCurrent a rec:RealEstate .
+  ?estateCurrent io:hasRealEstateFeature ?addressFeatureCurrent .
+  ?addressFeatureCurrent a io:Address ;
+                         io:hasAddressValue ?postalAddressCurrent .
+  ?postalAddressCurrent io:town ?locality .
+
+  ?estateCurrent io:hasFeature ?featureCurrent .
+  ?featureCurrent io:hasTime ?timeCurrent .
+  ?timeCurrent time:inXSDDateTimeStamp ?obsDateCurrent .
+  FILTER(?obsDateCurrent >= ?currentStart && ?obsDateCurrent <= ?currentEnd)
+
+  ?estatePrevious a rec:RealEstate .
+  ?estatePrevious io:hasRealEstateFeature ?addressFeaturePrevious .
+  ?addressFeaturePrevious a io:Address ;
+                          io:hasAddressValue ?postalAddressPrevious .
+  ?postalAddressPrevious io:town ?locality .
+
+  ?estatePrevious io:hasFeature ?featurePrevious .
+  ?featurePrevious io:hasTime ?timePrevious .
+  ?timePrevious time:inXSDDateTimeStamp ?obsDatePrevious .
+  FILTER(?obsDatePrevious >= ?previousStart && ?obsDatePrevious <= ?previousEnd)
+}
+GROUP BY ?locality
+ORDER BY DESC(?increase)
+LIMIT 10

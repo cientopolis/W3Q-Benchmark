@@ -1,0 +1,26 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?newPricePerM2 ?usedPricePerM2
+WHERE {
+  VALUES ?neighborhoodURI <http://sw.cientopolis.org/inmontology#barrio_MeridianoV_municipality_La_Plata_province_Buenos_Aires>
+  
+  ?listing io:hasRealEstateFeature ?realEstateFeature .
+  ?realEstateFeature io:hasRealEstateFeature ?neighborhood ;
+                     io:hasPriceValue ?price .
+  FILTER(?neighborhood = ?neighborhoodURI)
+  
+  ?price gr:hasCurrency "USD" ;
+         gr:hasCurrencyValue ?priceValue ;
+         gr:hasUnitOfMeasurement "m2" .
+  BIND(?priceValue / ?realEstateFeature/io:TotalSurface/io:hasSurfaceValue AS ?pricePerM2)
+  
+  FILTER(?realEstateFeature/io:PropertyAge = 0)  # New properties
+  OPTIONAL { ?listing io:hasTime ?newListingTime }
+  BIND(IF(BOUND(?newListingTime), ?pricePerM2, "N/A") AS ?newPricePerM2)
+  
+  FILTER(?realEstateFeature/io:PropertyAge > 0)  # Used properties
+  OPTIONAL { ?listing io:hasTime ?usedListingTime }
+  BIND(IF(BOUND(?usedListingTime), ?pricePerM2, "N/A") AS ?usedPricePerM2)
+}

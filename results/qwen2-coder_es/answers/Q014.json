@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "geom"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q014",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?lot is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)"
+  ]
+}

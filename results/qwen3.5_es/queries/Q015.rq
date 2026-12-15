@@ -1,0 +1,83 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2006/time#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?month (AVG(?pricePerM2) AS ?avgPricePerM2) (COUNT(DISTINCT ?listingId) AS ?propertyCount)
+WHERE {
+  SELECT DISTINCT ?listingId ?surfaceValue ?timeInstant ?currencyValue
+  WHERE {
+    # Find land properties in gated neighborhoods near La Plata within the time window
+    ?listing a pronto:RealEstateListing ;
+              io:hasFeature ?priceFeature .
+
+    ?priceFeature a io:BasePrice ;
+                   gr:hasCurrency "USD"^^xsd:string ;
+                   gr:hasCurrencyValue ?currencyValue .
+                   
+    # Get the latest price observation within February 2025 - February 2026 window
+    OPTIONAL { 
+      ?listing time:hasTime ?timeInstant 
+    }
+
+    FILTER (
+      BIND("2024-11" AS ?monthPrefix) || 
+      (?timeInstant >= "2024-11-01T00:00:00Z"^^xsd:dateTime && ?timeInstant <= "2026-03-01T00:00:00Z"^^xsd:dateTime)
+    )
+
+    # Get surface area (land surface for land properties)
+    OPTIONAL { 
+      ?listing io:hasFeature ?surfaceFeature .
+      ?surfaceFeature a io:LandSurface ;
+                      pronto:SizeSpecification ?sizeSpec .
+      ?sizeSpec gr:hasValue ?surfaceValue .
+      FILTER (?surfaceValue > 0 && STR(?surfaceUnit) = "m2") 
+    }
+
+    # Check if listing is in or near La Plata area (within ~30m tolerance for same position/place)
+    OPTIONAL {
+      <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata> geo:hasGeometry ?laPlataGeom .
+      
+      # Get property geometry for distance check if available
+      OPTIONAL { 
+        ?listing io:hasFeature ?addressFeature .
+        ?addressFeature a io:Address ;
+                        io:hasAddressValue ?postalAddr .
+        
+        # Check proximity to La Plata locality (within 30m tolerance)
+        BIND(geof:distance(?laPlataGeom, geo:wktLiteral("POINT(-57.9486 -34.9200)")^^geo:wktLiteral, uom:metre) AS ?distToLaPlata)
+        
+        FILTER (?distToLaPlata <= 30) 
+      }
+
+    }
+
+    # Check if property is in a gated neighborhood (club de campo/barrio cerrado)
+    OPTIONAL {
+      <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata> io:hasFeature ?neighborhoodFeature .
+      ?neighborhoodFeature a ter:GatedNeighborhood ;
+                          geo:asWKT ?gwkLiteral .
+
+    }
+  }
+  
+  BIND(STR(?currencyValue) AS ?priceUSD)
+}
+
+GROUP BY (YEAR(MONTH(?timeInstant)) - MONTH("2024-11") + 1, 
+          STR(YEAR(?timeInstant)), 
+          STR(MONTH(?timeInstant)))

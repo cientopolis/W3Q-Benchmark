@@ -1,0 +1,46 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/time#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+
+SELECT ?month (AVG(?priceUSD) AS ?avgPriceUSD) WHERE {
+  # Find listings in La Plata municipality via address chain
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature [ 
+             io:hasAddressValue ?postalAddress .
+          ] .
+
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  # Get price observations for these listings with USD currency and time information
+  OPTIONAL {
+    ?listing io:hasFeature [ 
+      a io:BasePrice ;
+           io:hasTime ?priceInstant .
+          ] .
+    
+    ?basePrice io:hasValue ?grPriceSpec .
+    ?grPriceSpec gr:hasCurrency "USD"^^xsd:string .
+    ?grPriceSpec gr:hasCurrencyValue ?priceUSD .
+  }
+
+  # Extract year and month from price time if available
+  OPTIONAL {
+    FILTER EXISTS {
+      BIND(STRDT(?priceInstant, "http://www.w3.org/2001/XMLSchema#dateTime") AS ?timeStr)
+      
+      BIND(REPLACE(?timeStr, "^.*-(\\d{4})-([0-9]{2}).*", "\\1", "xsd:integer") AS ?year)
+      BIND(REPLACE(?timeStr, "^.*-[\\d]+-([0-9]{2}).*", "\\1", "xsd:integer") AS ?monthNum)
+    }
+
+  # Filter for the last two years (approximately 2024-2026 given reference date May 1, 2026)
+  FILTER (?year >= 2024 && ?year <= 2026)
+  
+} GROUP BY CONCAT(?year, "-", IF(STRLEN(?monthNum) = 1, "0", ""), "?monthNum") AS ?month ORDER BY DESC(?avgPriceUSD) LIMIT 1

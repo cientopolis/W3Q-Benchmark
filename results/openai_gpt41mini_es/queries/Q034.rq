@@ -1,0 +1,21 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+SELECT ?geomWKT ?addressGeomWKT WHERE {
+  io:real_estate_site2_A1245132811 io:hasRealEstateFeature ?feature .
+  ?feature a io:Feature .
+  OPTIONAL {
+    ?feature geo:hasGeometry ?geom .
+    ?geom geo:asWKT ?geomWKT .
+  }
+  OPTIONAL {
+    ?feature a io:Address .
+    ?feature io:hasAddressValue ?postalAddress .
+    ?postalAddress geo:hasGeometry ?addressGeom .
+    ?addressGeom geo:asWKT ?addressGeomWKT .
+  }
+  FILTER(
+    ?geomWKT = "POINT(-57.9364690 -34.9227906)"^^geo:wktLiteral ||
+    ?addressGeomWKT = "POINT(-57.9364690 -34.9227906)"^^geo:wktLiteral
+  )
+}

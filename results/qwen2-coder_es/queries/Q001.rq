@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?priceValue
+WHERE {
+  ?listing a io:RealEstateListing ;
+           io:hasRealEstateFeature ?property .
+  ?property a io:House ;
+             io:municipality <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires> ;
+             io:hasPriceValue ?price .
+  ?price a gr:UnitPriceSpecification ;
+          gr:hasCurrency "USD" ;
+          gr:hasCurrencyValue ?priceValue ;
+          gr:hasTime ?time .
+  FILTER(?time <= xsd:dateTime("2025-05-01T00:00:00-03:00") && ?time >= xsd:dateTime("2024-05-01T00:00:00-03:00"))
+}

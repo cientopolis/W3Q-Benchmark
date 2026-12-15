@@ -1,0 +1,15 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?listing ?reportedGeometry ?geocodedGeometry ?distanceMetres
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about <http://sw.cientopolis.org/pronto#real_estate_site2_A1245132811> ;
+           geo:hasGeometry/geo:asWKT ?reportedGeometry .
+  BIND("POINT(-57.9364690 -34.9227906)"^^geo:wktLiteral AS ?geocodedGeometry)
+  BIND(geof:distance(?reportedGeometry, ?geocodedGeometry, uom:metre) AS ?distanceMetres)
+  FILTER(?distanceMetres <= 30)
+}

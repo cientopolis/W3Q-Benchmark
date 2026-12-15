@@ -1,0 +1,14 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+
+SELECT ?year (COUNT(DISTINCT ?listing) AS ?count) WHERE {
+  ?listing a pronto:RealEstateListing ;
+           time:hasTime [time:inXSDDateTimeStamp ?timestamp] .
+  
+  FILTER (?timestamp >= "2023-01-01T00:00:00"^^xsd:dateTime && 
+          ?timestamp <= "2025-12-31T23:59:59"^^xsd:dateTime)
+} GROUP BY YEAR(?timestamp) AS ?year ORDER BY DESC(?count), ASC(?year)

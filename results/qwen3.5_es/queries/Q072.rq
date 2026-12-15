@@ -1,0 +1,66 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/dct#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <http://purl.org/vocab/recs#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?propertyTypeLabel (AVG(?timeOnMarket) AS ?avgTimeOnMarket) (COUNT(DISTINCT ?listingId) AS ?countProperties) WHERE {
+  # Reference date is fixed at 2026-05-01T00:00:00-03:00
+  BIND("2026-05-01T00:00:00"^^xsd:dateTime AS ?referenceDate)
+
+  # La Plata locality for spatial filtering using named entity
+  <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata> a ter:Locality .
+
+  {
+    SELECT DISTINCT ?listingId ?propertyTypeLabel ?timeOnMarket WHERE {
+      # Find real estate listings in La Plata locality through address chain
+      ?realEstate a rec:RealEstate ;
+                  io:hasFeature ?addressFeature .
+      
+      ?addressFeature io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+      # Get property type from RealEstate subclasses through hasRealEstateFeature chain
+      OPTIONAL {
+        ?realEstate io:hasRealEstateFeature ?typeFeature ;
+                    rdfs:label ?propertyTypeLabel .
+        
+        FILTER (?typeFeature IN (io:Apartment, io:CondominiumUnit, io:House, io:Land, io:Farm, io:ParkingLot, io:Store, io:Warehouse))
+      }
+
+      # Get listing ID from the real estate entity through its listings
+      ?listingId a pronto:RealEstateListing ;
+                  io:hasFeature ?priceFeature .
+      
+      # Filter for La Plata area - use locality connection through address or direct region link
+      OPTIONAL {
+        ?address2 io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                  rdfs:label "La Plata" .
+        
+        FILTER (?realEstate/io:hasFeature/?:io:Address = ?address2)
+      }
+
+      # Get time on market from temporal observations - calculate duration between entry and exit
+      OPTIONAL {
+        ?feature1 a io:ListingFeature ;
+                  io:hasTime ?timeEntry .
+        
+        BIND(?timeEntry AS ?entryTime)
+      
+        FILTER (?listingId = ?realEstate/pronto:RealEstateListing)
+      }
+
+    }
+  }
+
+}

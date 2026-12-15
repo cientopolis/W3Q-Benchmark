@@ -1,0 +1,16 @@
+{
+  "head": {
+    "vars": [
+      "gatedNeighborhood",
+      "numProperties"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q049",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

@@ -1,0 +1,120 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?aviso ?tipoInmueble ?precioUSD ?mediaTipo ?desviacionEstandar
+WHERE {
+  {
+    SELECT ?aviso ?tipoInmueble ?precioUSD
+    WHERE {
+      ?aviso a pronto:RealEstateListing ;
+             rec:includes ?inmueble ;
+             io:hasListingFeature ?precio .
+      ?inmueble a ?tipoInmueble .
+      FILTER(?tipoInmueble IN (
+        io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm,
+        io:House, io:Hotel, io:Land, io:ParkingLot, io:Store, io:Warehouse
+      ))
+
+      ?precio a io:BasePrice ;
+              io:hasPriceValue ?especificacion ;
+              io:hasTime ?instante .
+      ?instante time:inXSDDateTimeStamp ?fecha .
+      ?especificacion gr:hasCurrency "USD" ;
+                      gr:hasCurrencyValue ?precioUSD .
+      FILTER(?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+             ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+      FILTER NOT EXISTS {
+        ?aviso io:hasListingFeature ?precioPosterior .
+        ?precioPosterior a io:BasePrice ;
+                         io:hasPriceValue ?especificacionPosterior ;
+                         io:hasTime ?instantePosterior .
+        ?instantePosterior time:inXSDDateTimeStamp ?fechaPosterior .
+        ?especificacionPosterior gr:hasCurrency "USD" .
+        FILTER(?fechaPosterior > ?fecha &&
+               ?fechaPosterior <= "2026-05-01T00:00:00"^^xsd:dateTime)
+      }
+    }
+  }
+
+  {
+    SELECT ?tipoInmueble (AVG(?precioGrupo) AS ?mediaTipo)
+           (SQRT(AVG(?desvioCuadrado)) AS ?desviacionEstandar)
+    WHERE {
+      {
+        SELECT ?avisoGrupo ?tipoInmueble ?precioGrupo
+        WHERE {
+          ?avisoGrupo a pronto:RealEstateListing ;
+                      rec:includes ?inmuebleGrupo ;
+                      io:hasListingFeature ?precioGrupoFeature .
+          ?inmuebleGrupo a ?tipoInmueble .
+          FILTER(?tipoInmueble IN (
+            io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm,
+            io:House, io:Hotel, io:Land, io:ParkingLot, io:Store, io:Warehouse
+          ))
+
+          ?precioGrupoFeature a io:BasePrice ;
+                              io:hasPriceValue ?especificacionGrupo ;
+                              io:hasTime ?instanteGrupo .
+          ?instanteGrupo time:inXSDDateTimeStamp ?fechaGrupo .
+          ?especificacionGrupo gr:hasCurrency "USD" ;
+                               gr:hasCurrencyValue ?precioGrupo .
+          FILTER(?fechaGrupo >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+                 ?fechaGrupo <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+          FILTER NOT EXISTS {
+            ?avisoGrupo io:hasListingFeature ?precioGrupoPosterior .
+            ?precioGrupoPosterior a io:BasePrice ;
+                                  io:hasPriceValue ?especificacionGrupoPosterior ;
+                                  io:hasTime ?instanteGrupoPosterior .
+            ?instanteGrupoPosterior time:inXSDDateTimeStamp ?fechaGrupoPosterior .
+            ?especificacionGrupoPosterior gr:hasCurrency "USD" .
+            FILTER(?fechaGrupoPosterior > ?fechaGrupo &&
+                   ?fechaGrupoPosterior <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          }
+        }
+      }
+      {
+        SELECT ?tipoInmueble (AVG(?precioParaMedia) AS ?mediaParaDesvio)
+        WHERE {
+          ?avisoMedia a pronto:RealEstateListing ;
+                      rec:includes ?inmuebleMedia ;
+                      io:hasListingFeature ?precioMediaFeature .
+          ?inmuebleMedia a ?tipoInmueble .
+          FILTER(?tipoInmueble IN (
+            io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm,
+            io:House, io:Hotel, io:Land, io:ParkingLot, io:Store, io:Warehouse
+          ))
+          ?precioMediaFeature a io:BasePrice ;
+                              io:hasPriceValue ?especificacionMedia ;
+                              io:hasTime ?instanteMedia .
+          ?instanteMedia time:inXSDDateTimeStamp ?fechaMedia .
+          ?especificacionMedia gr:hasCurrency "USD" ;
+                               gr:hasCurrencyValue ?precioParaMedia .
+          FILTER(?fechaMedia >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+                 ?fechaMedia <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          FILTER NOT EXISTS {
+            ?avisoMedia io:hasListingFeature ?precioMediaPosterior .
+            ?precioMediaPosterior a io:BasePrice ;
+                                  io:hasPriceValue ?especificacionMediaPosterior ;
+                                  io:hasTime ?instanteMediaPosterior .
+            ?instanteMediaPosterior time:inXSDDateTimeStamp ?fechaMediaPosterior .
+            ?especificacionMediaPosterior gr:hasCurrency "USD" .
+            FILTER(?fechaMediaPosterior > ?fechaMedia &&
+                   ?fechaMediaPosterior <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          }
+        }
+        GROUP BY ?tipoInmueble
+      }
+      BIND(?precioGrupo - ?mediaParaDesvio AS ?desvio)
+      BIND(?desvio * ?desvio AS ?desvioCuadrado)
+    }
+    GROUP BY ?tipoInmueble
+  }
+
+  FILTER(ABS(?precioUSD - ?mediaTipo) > ?desviacionEstandar)
+}

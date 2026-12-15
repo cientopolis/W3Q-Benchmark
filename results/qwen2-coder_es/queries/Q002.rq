@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?pricePerSquareMeter
+WHERE {
+  ?land a io:Land ;
+         io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+         io:hasPriceValue ?price .
+  ?price a gr:UnitPriceSpecification ;
+          gr:hasCurrency "USD" ;
+          gr:hasCurrencyValue ?currencyValue ;
+          gr:hasUnitOfMeasurement "sqm" .
+  BIND(?currencyValue / ?landTotalSurface AS ?pricePerSquareMeter)
+}

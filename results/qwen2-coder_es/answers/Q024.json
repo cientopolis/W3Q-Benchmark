@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q024",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"POINT(-57.935726 -34.923507)\\\" \"\" at line 8, column 17.\nWas expecting:\n    \"{\" ...\n    ",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'V'  (at char 244), (line:8, col:3)"
+  ]
+}

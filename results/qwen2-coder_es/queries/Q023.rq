@@ -1,0 +1,18 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?city (COUNT(?property) AS ?count)
+WHERE {
+  ?listing a io:RealEstateListing ;
+             io:hasRealEstateFeature ?feature .
+  ?feature a io:RealEstateFeature ;
+            io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:municipality <http://sw.cientopolis.org/inmontology/ter#Buenos_Aires> ;
+                  io:town ?town .
+  ?property a rec:RealEstate ;
+             rec:includes ?listing .
+}
+GROUP BY ?city
+ORDER BY DESC(?count)

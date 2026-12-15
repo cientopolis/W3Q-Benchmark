@@ -1,0 +1,22 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?neighborhood (COUNT(?listing) AS ?growth)
+WHERE {
+  ?listing a io:RealEstateListing ;
+           dcterms:issued ?issueDate ;
+           rec:includes ?realEstate .
+  ?realEstate a rec:RealEstate ;
+              io:hasRealEstateFeature ?propertyAge .
+  ?propertyAge a io:PropertyAge ;
+                io:hasLiteralValue ?age .
+  FILTER(?age <= 3)
+  ?listing io:hasListingFeature ?popularNeighborhood .
+  ?popularNeighborhood a ter:PopularNeighborhood ;
+                         io:neighborhood ?neighborhood .
+}
+GROUP BY ?neighborhood
+ORDER BY DESC(?growth)

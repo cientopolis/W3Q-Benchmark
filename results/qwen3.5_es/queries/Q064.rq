@@ -1,0 +1,36 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+
+SELECT ?propertyType (COUNT(?listing) AS ?count) WHERE {
+  ?listing a pronto:RealEstateListing .
+  
+  # Link listing to real estate entity through features or direct association
+  OPTIONAL {
+    ?listing io:hasFeature ?feature .
+    ?feature rdfs:domain rec:RealEspace || 
+      EXISTS { ?listing io:hasFeature ?feat ;
+                   ?feat rdfs:domain ?re && ?re = ?realEstate } )
+    
+    # Get property type from real estate entity
+    OPTIONAL {
+      ?propertyType a [rdfs:subClassOf rec:RealEspace] .
+    }
+  }
+  
+  # Filter for popular neighborhoods through address or direct link
+  FILTER EXISTS {
+    ?listing io:hasFeature ?addressFeat ;
+             ?addressFeat rdfs:domain io:Address .
+    
+    OPTIONAL {
+      ?addressFeat io:hasValue ?postalAddr .
+      ?postalAddr io:municipality ?muni ;
+                  io:neighborhood ?neigh .
+      
+      FILTER (?neigh IN (ter:PopularNeighborhood, ter:GatedNeighborhood))
+    }
+  }
+
+} GROUP BY ?propertyType ORDER BY DESC(?count) LIMIT 1

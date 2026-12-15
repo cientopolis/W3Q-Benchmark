@@ -1,0 +1,20 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?inmobiliaria ?localidad ?tipoInmueble (COUNT(DISTINCT ?aviso) AS ?cantidadAvisos)
+WHERE {
+  ?aviso a pronto:RealEstateListing ;
+         sioc:has_creator ?inmobiliaria ;
+         sioc:about ?inmueble .
+  ?inmueble a ?tipoInmueble ;
+            io:hasRealEstateFeature ?caracteristicaDireccion .
+  ?caracteristicaDireccion a io:Address ;
+                           io:hasAddressValue ?direccion .
+  ?direccion io:town ?localidad .
+  ?tipoInmueble rdfs:subClassOf* rec:RealEstate .
+}
+GROUP BY ?inmobiliaria ?localidad ?tipoInmueble
+ORDER BY ?inmobiliaria ?localidad ?tipoInmueble

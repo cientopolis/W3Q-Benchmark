@@ -1,0 +1,32 @@
+{
+  "head": {
+    "vars": [
+      "currentListings",
+      "listings2023"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "currentListings": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        },
+        "listings2023": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q079",
+  "category": "ok",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?listing2023 is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

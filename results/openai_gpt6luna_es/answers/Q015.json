@@ -1,0 +1,16 @@
+{
+  "head": {
+    "vars": [
+      "period",
+      "averagePricePerM2USD"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q015",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 3,
+  "validation_errors": []
+}

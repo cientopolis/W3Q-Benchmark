@@ -1,0 +1,54 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?neighborhood WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refDate)
+  BIND("P3M"^^xsd:duration AS ?period)
+
+  BIND(xsd:dateTime(?refDate) AS ?period3End)
+  BIND(xsd:dateTime(?refDate) - xsd:duration("P3M") AS ?period3Start)
+  BIND(?period3Start AS ?period2End)
+  BIND(?period3Start - xsd:duration("P3M") AS ?period2Start)
+  BIND(?period2Start AS ?period1End)
+  BIND(?period2Start - xsd:duration("P3M") AS ?period1Start)
+
+  {
+    SELECT ?neighborhood
+           (AVG(?price1) AS ?avgPrice1)
+           (AVG(?price2) AS ?avgPrice2)
+           (AVG(?price3) AS ?avgPrice3)
+    WHERE {
+      ?re a rec:RealEstate .
+      ?re io:hasRealEstateFeature ?addressFeature .
+      ?addressFeature a io:Address .
+      ?addressFeature io:hasAddressValue ?postalAddress .
+      ?postalAddress io:neighborhood ?neighborhood .
+
+      ?listing a pronto:RealEstateListing ;
+               pronto:realEstate ?re ;
+               io:hasPriceValue ?priceFeature .
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?priceValue .
+      ?priceFeature io:hasTime ?timeInstant .
+      ?timeInstant time:inXSDDateTimeStamp ?obsDate .
+
+      FILTER(
+        (?obsDate >= ?period1Start && ?obsDate < ?period1End) ||
+        (?obsDate >= ?period2Start && ?obsDate < ?period2End) ||
+        (?obsDate >= ?period3Start && ?obsDate < ?period3End)
+      )
+
+      BIND(IF(?obsDate >= ?period1Start && ?obsDate < ?period1End, ?priceValue, UNDEF) AS ?price1)
+      BIND(IF(?obsDate >= ?period2Start && ?obsDate < ?period2End, ?priceValue, UNDEF) AS ?price2)
+      BIND(IF(?obsDate >= ?period3Start && ?obsDate < ?period3End, ?priceValue, UNDEF) AS ?price3)
+    }
+    GROUP BY ?neighborhood
+  }
+
+  FILTER(?avgPrice1 > ?avgPrice2 && ?avgPrice2 < ?avgPrice3)
+}

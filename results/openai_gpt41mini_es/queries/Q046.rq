@@ -1,0 +1,41 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT ?holeCenter (COUNT(DISTINCT ?re) AS ?countProperties)
+WHERE {
+  BIND(<http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> AS ?laPlata)
+
+  ?re a rec:RealEstate ;
+      io:hasRealEstateFeature ?geomFeature .
+  ?geomFeature a geo:Geometry ;
+      geo:asWKT ?wkt .
+
+  ?re io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+      io:hasAddressValue ?addr .
+  ?addr io:municipality ?laPlata .
+
+  BIND(STRAFTER(STR(?wkt), "POINT(") AS ?pointStr)
+  BIND(STRBEFORE(?pointStr, ")") AS ?coordsStr)
+  BIND(STRDT(CONCAT("POINT(", ?coordsStr, ")"), geo:wktLiteral) AS ?geom)
+
+  BIND(xsd:float(STRBEFORE(?coordsStr, " ")) AS ?lon)
+  BIND(xsd:float(STRAFTER(?coordsStr, " ")) AS ?lat)
+
+  BIND(ROUND(?lon * 10000) / 10000 AS ?lonRounded)
+  BIND(ROUND(?lat * 10000) / 10000 AS ?latRounded)
+
+  BIND(STRDT(CONCAT("POINT(", STR(?lonRounded), " ", STR(?latRounded), ")"), geo:wktLiteral) AS ?holeCenter)
+
+  FILTER(geof:distance(?geom, ?holeCenter, uom:metre) <= 50)
+}
+GROUP BY ?holeCenter
+ORDER BY DESC(?countProperties)
+LIMIT 1

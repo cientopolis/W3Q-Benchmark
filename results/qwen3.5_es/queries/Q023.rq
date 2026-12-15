@@ -1,0 +1,18 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+
+SELECT ?town (COUNT(DISTINCT ?listing) AS ?propertyCount) WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feat .
+  
+  OPTIONAL {
+    ?feat a io:Address ;
+          io:hasAddressValue ?postalAddr .
+    ?postalAddr io:town ?town .
+  }
+} GROUP BY ?town ORDER BY DESC(?propertyCount) LIMIT 1

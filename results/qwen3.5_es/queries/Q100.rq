@@ -1,0 +1,55 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/time#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <http://purl.org/vocab/recs#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?duration) AS ?avgTimeOnMarket)
+WHERE {
+  # Find land properties and their listings with time information within the two-year window before reference date
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature .
+  
+  # Link listing to product/service through offering relationship
+  OPTIONAL {
+    ?listing gr:isAbout ?productOrService .
+    
+    # Filter for Land type real estate features linked to property
+    FILTER EXISTS {
+      ?realEstate a io:Land ;
+                  rec:includes ?space .
+      
+      # Link listing to the land property through feature relationships
+      OPTIONAL {
+        ?feature time:hasTime ?timeEntry ;
+                 io:hasLiteralValue ?valueEntry .
+        
+        FILTER (?valueEntry = "active" || 
+                BIND(?valueEntry AS ?status))
+      }
+      
+      # Get exit time (when property is no longer active)
+      OPTIONAL {
+        ?feature2 time:hasTime ?timeExit ;
+                  io:hasLiteralValue ?valueExit .
+        
+        FILTER (?valueExit != "active")
+      }
+    }
+  }
+  
+  # Calculate duration between entry and exit times (in days) - only if both exist
+  OPTIONAL {
+    BIND(OFN:DURATION(?timeEntry, ?timeExit, uom:day) AS ?duration)
+    
+    FILTER (?duration > 0 && ?duration <= 730)
+  }
+}

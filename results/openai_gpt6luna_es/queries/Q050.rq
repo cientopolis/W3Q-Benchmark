@@ -1,0 +1,35 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?lugar (COUNT(DISTINCT ?inmueble) AS ?cantidadInmuebles)
+WHERE {
+  VALUES (?lugar ?region) {
+    ("Berisso" <http://sw.cientopolis.org/inmontology/ter#Departamento_06098_Berisso>)
+    ("Ensenada" <http://sw.cientopolis.org/inmontology/ter#Departamento_06245_Ensenada>)
+  }
+
+  ?inmueble a rec:RealEstate ;
+            rec:locatedIn ?region .
+
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble ;
+         io:hasListingFeature ?precio .
+
+  ?precio a io:BasePrice ;
+          io:hasPriceValue ?especificacion ;
+          io:hasTime/time:inXSDDateTimeStamp ?fecha .
+
+  ?especificacion gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?valor .
+
+  FILTER(?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+         ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime)
+}
+GROUP BY ?lugar
+ORDER BY DESC(?cantidadInmuebles)

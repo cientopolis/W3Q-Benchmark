@@ -1,0 +1,34 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property
+WHERE {
+  ?listing1 a pronto:RealEstateListing ;
+            sioc:about ?property ;
+            io:hasFeature ?price1 .
+  ?price1 a io:Price ;
+          io:hasTime ?instant1 .
+  ?instant1 time:inXSDDateTimeStamp ?date1 .
+
+  ?listing2 a pronto:RealEstateListing ;
+            sioc:about ?property ;
+            io:hasFeature ?price2 .
+  ?price2 a io:Price ;
+          io:hasTime ?instant2 .
+  ?instant2 time:inXSDDateTimeStamp ?date2 .
+
+  FILTER (?date2 > ?date1)
+
+  FILTER EXISTS {
+    ?listing3 a pronto:RealEstateListing ;
+              sioc:about ?property ;
+              io:hasFeature ?price3 .
+    ?price3 a io:Price ;
+            io:hasTime ?instant3 .
+    ?instant3 time:inXSDDateTimeStamp ?date3 .
+    FILTER (?date3 > ?date1 && ?date3 < ?date2)
+  }
+}

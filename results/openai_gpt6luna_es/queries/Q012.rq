@@ -1,0 +1,59 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?diferenciaPrecioPorM2
+WHERE {
+  {
+    SELECT
+      (AVG(?precioEstrenarPorM2) AS ?promedioEstrenar)
+      (AVG(?precioUsadoPorM2) AS ?promedioUsado)
+    WHERE {
+      {
+        SELECT ?listing (MAX(?fechaPrecio) AS ?ultimaFechaPrecio)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   io:hasFeature ?precioFeature .
+          ?precioFeature a io:BasePrice ;
+                         io:hasPriceValue ?precioSpec ;
+                         io:hasTime/time:inXSDDateTimeStamp ?fechaPrecio .
+          ?precioSpec gr:hasCurrency "USD" .
+          FILTER(?fechaPrecio >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                 ?fechaPrecio <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+        }
+        GROUP BY ?listing
+      }
+      ?listing sioc:about ?property ;
+               io:hasFeature ?latestPriceFeature .
+      ?latestPriceFeature a io:BasePrice ;
+                          io:hasPriceValue ?latestPriceSpec ;
+                          io:hasTime/time:inXSDDateTimeStamp ?ultimaFechaPrecio .
+      ?latestPriceSpec gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?latestPrice .
+      ?property a io:Apartment ;
+                io:hasRealEstateFeature ?addressFeature, ?surfaceFeature, ?ageFeature ;
+                geo:hasGeometry/geo:asWKT ?propertyWKT .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue/io:neighborhood <http://sw.cientopolis.org/inmontology#barrio_MeridianoV_municipality_La_Plata_province_Buenos_Aires> .
+      ?surfaceFeature a io:TotalSurface ;
+                      io:hasSurfaceValue ?surfaceSpec .
+      ?surfaceSpec gr:hasValue ?area .
+      ?ageFeature a io:PropertyAge ;
+                  io:hasLiteralValue ?age .
+      FILTER(?area > 0)
+      FILTER(geof:sfWithin(
+        ?propertyWKT,
+        "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941809 -34.932351, -57.950563 -34.93988, -57.942967 -34.94579, -57.933226 -34.936995, -57.938461 -34.933195, -57.939491 -34.934145, -57.941809 -34.932351))"^^geo:wktLiteral
+      ))
+      BIND(xsd:decimal(?latestPrice) / xsd:decimal(?area) AS ?precioPorM2)
+      BIND(IF(xsd:decimal(?age) = 0, ?precioPorM2, 0) AS ?precioEstrenarPorM2)
+      BIND(IF(xsd:decimal(?age) > 0, ?precioPorM2, 0) AS ?precioUsadoPorM2)
+    }
+  }
+  BIND(?promedioEstrenar - ?promedioUsado AS ?diferenciaPrecioPorM2)
+}

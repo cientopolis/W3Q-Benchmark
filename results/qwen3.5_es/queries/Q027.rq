@@ -1,0 +1,33 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/time#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?propertyType (AVG(?priceLong) AS ?avgPriceMoreThanYear) (AVG(?priceShort) AS ?avgPriceLessThanYear) WHERE {
+  VALUES ?laPlataLocality <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata> .
+
+  # Group A: Properties that left the flow in last 3 months (active > 1 year ago, no recent observation)
+  {
+    SELECT DISTINCT ?propertyType ?priceValue AS ?priceLong WHERE {
+      ?listing a pronto:RealEstateListing ;
+                io:hasFeature [ 
+                  rdfs:subClassOf rec:RealEstate .
+                ] .
+
+      ?recRealEstate a rec:RealEstate ;
+                     io:addressValue ?postalAddress .
+
+      ?postalAddress ter:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+      OPTIONAL {
+        ?recRealEstate io:hasFeature [ 
+          a io:BasePrice ;
+            gr:hasCurrencyValue ?priceValueUSD ;
+            dcterms:issued ?obsDateLong .

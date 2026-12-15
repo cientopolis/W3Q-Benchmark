@@ -1,0 +1,57 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT ?propertyType ?areaRange ?roomsRange ?ageRange (COUNT(DISTINCT ?property) AS ?count)
+WHERE {
+  ?property a rec:RealEstate ;
+            io:hasRealEstateFeature ?areaFeature, ?roomsFeature, ?ageFeature ;
+            a ?propertyType ;
+            rec:locatedIn ?loc .
+  ?loc (ter:locatedIn)* <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  FILTER(?propertyType IN (io:Apartment, io:House, io:Condominium, io:CondominiumUnit, io:Land, io:Store, io:Warehouse, io:Hotel, io:Farm, io:ParkingLot))
+
+  ?areaFeature a io:TotalSurface ;
+               io:hasSurfaceValue ?areaValueFeature .
+  ?areaValueFeature a pronto:SizeSpecification ;
+                    gr:hasUnitOfMeasurement ?unit ;
+                    gr:hasCurrencyValue ?areaValue .
+  FILTER(?unit = "m2"^^xsd:string || ?unit = "mt2"^^xsd:string || ?unit = "sqm"^^xsd:string)
+
+  ?roomsFeature a io:Feature ;
+                pronto:has_number_of_rooms ?roomsValue .
+
+  ?ageFeature a io:PropertyAge ;
+              io:hasLiteralValue ?ageValue .
+
+  BIND(
+    IF(?areaValue < 50, "<50",
+      IF(?areaValue < 100, "50-99",
+        IF(?areaValue < 150, "100-149",
+          IF(?areaValue < 200, "150-199", "200+")
+        )
+      )
+    ) AS ?areaRange
+  )
+
+  BIND(
+    IF(?roomsValue = 1, "1 room",
+      IF(?roomsValue = 2, "2 rooms", "3+ rooms")
+    ) AS ?roomsRange
+  )
+
+  BIND(
+    IF(?ageValue <= 5, "0-5 years",
+      IF(?ageValue <= 10, "6-10 years",
+        IF(?ageValue <= 20, "11-20 years", ">20 years")
+      )
+    ) AS ?ageRange
+  )
+}
+GROUP BY ?propertyType ?areaRange ?roomsRange ?ageRange
+ORDER BY DESC(?count)
+LIMIT 1

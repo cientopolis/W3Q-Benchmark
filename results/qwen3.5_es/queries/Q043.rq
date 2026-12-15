@@ -1,0 +1,20 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+
+SELECT ?month (COUNT(DISTINCT ?listing) AS ?propertyCount) WHERE { 
+  ?listing a pronto:RealEstateListing ;
+           io:hasTime ?timeObs .
+  
+  OPTIONAL { 
+    ?timeObs time:inXSDDateTimeStamp ?dateTime .
+  }
+  
+  FILTER (BOUND(?dateTime))
+  
+  BIND(STRDT(?dateTime, "http://www.w3.org/2001/XMLSchema#date") AS ?dt)
+  BIND(REPLACE(?dt, "^..-", "") AS ?monthStr)
+} GROUP BY ?monthStr ORDER BY DESC(?propertyCount)

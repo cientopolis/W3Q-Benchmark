@@ -1,0 +1,20 @@
+{
+  "head": {
+    "vars": [
+      "realEstate",
+      "numListings"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q052",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://purl.org/goodrelations/v1#Offering'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://purl.org/goodrelations/v1#Offering'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)",
+    "[UNBOUND_VARIABLE] ?numListings is used in aggregate but is not in scope"
+  ]
+}

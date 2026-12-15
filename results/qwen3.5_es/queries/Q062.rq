@@ -1,0 +1,49 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/time#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <http://purl.org/vocab/recs#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?duration) AS ?avgTimeOnMarket)
+WHERE {
+  # Find real estate listings in La Plata municipality or locality
+  OPTIONAL {
+    ?listing a pronto:RealEstateListing ;
+              io:hasFeature ?feature .
+    
+    # Get time information from features (entry/exit observations)
+    ?feature time:inXSDDateTimeStamp ?timeEntry .
+    FILTER EXISTS {
+      ?feature time:inXSDDateTimeStamp ?timeExit .
+      
+      BIND(STRDT(?timeEntry, "http://www.w3.org/2001/XMLSchema#dateTime") AS ?dateStart)
+      BIND(STRDT(?timeExit, "http://www.w3.org/2001/XMLSchema#dateTime") AS ?dateEnd)
+
+      # Calculate duration in days between entry and exit timestamps
+      FILTER (?dateEntry != ?dateExit || true)  # Ensure we have at least one observation
+      
+      BIND(STRDT(?timeEntry, "http://www.w3.org/2001/XMLSchema#dateTime") AS ?entryTime)
+
+    }
+    
+    # Filter for La Plata location - use municipality or locality identifiers
+    OPTIONAL {
+      ?listing rec:includes ?property ;
+                io:hasFeature ?addressFeature .
+
+      ?addressFeature io:hasAddressValue ?postalAddress .
+      ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+    }
+
+    # Alternative

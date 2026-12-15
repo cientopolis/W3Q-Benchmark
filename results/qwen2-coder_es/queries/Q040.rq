@@ -1,0 +1,29 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?property (AVG(?firstPrice) AS ?avgFirstPrice) (AVG(?lastPrice) AS ?avgLastPrice)
+WHERE {
+  ?listing io:hasRealEstateFeature ?property ;
+            io:hasTime ?time .
+  FILTER (?time >= xsd:dateTime("2026-02-01T00:00:00-03:00") && ?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  OPTIONAL {
+    ?listing io:hasPriceValue ?price .
+    FILTER (?price gr:hasCurrency "USD")
+    ?price gr:hasCurrencyValue ?currencyValue ;
+            gr:hasUnitOfMeasurement "USD" ;
+            io:hasTime ?priceTime .
+    FILTER (?priceTime = (SELECT MIN(?t) WHERE { ?listing io:hasPriceValue ?p ; io:hasTime ?t . }))
+    BIND (?currencyValue AS ?firstPrice)
+  }
+  OPTIONAL {
+    ?listing io:hasPriceValue ?price .
+    FILTER (?price gr:hasCurrency "USD")
+    ?price gr:hasCurrencyValue ?currencyValue ;
+            gr:hasUnitOfMeasurement "USD" ;
+            io:hasTime ?priceTime .
+    FILTER (?priceTime = (SELECT MAX(?t) WHERE { ?listing io:hasPriceValue ?p ; io:hasTime ?t . }))
+    BIND (?currencyValue AS ?lastPrice)
+  }
+}
+GROUP BY ?property

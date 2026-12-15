@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "holeCenter",
+      "countProperties"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q046",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[RANGE_VIOLATION] ?geomFeature is explicitly typed as ['http://www.opengis.net/ont/geosparql#Geometry'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?geomFeature is explicitly typed as ['http://www.opengis.net/ont/geosparql#Geometry'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

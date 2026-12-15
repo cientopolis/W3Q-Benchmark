@@ -1,0 +1,35 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT DISTINCT ?property (COUNT(DISTINCT ?listing) AS ?listingCount) WHERE {
+  ?rec a rec:RealEstate ;
+       io:hasFeature ?feature .
+  
+  OPTIONAL {
+    ?feature pronto:RealEstateListing ?listing .
+    
+    FILTER EXISTS {
+      ?listing time:hasTime ?timeVal .
+      
+      BIND (STRDT(?timeVal, "http://www.w3.org/2001/XMLSchema#dateTime") AS ?dt)
+      FILTER (?dt >= "2026-02-01T00:00:00"^^xsd:dateTime && 
+               ?dt <= "2026-04-30T23:59:59"^^xsd:dateTime)
+    }
+  }
+  
+  GROUP BY ?rec
+  
+  HAVING (COUNT(DISTINCT ?listing) > 1)
+}

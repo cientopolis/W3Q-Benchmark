@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "averagePublicationTimeDays"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "averagePublicationTimeDays": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q100",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

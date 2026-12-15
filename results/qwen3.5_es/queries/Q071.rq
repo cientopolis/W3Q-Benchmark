@@ -1,0 +1,68 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?town (AVG(?priceUSD) AS ?avgPriceUSD) (AVG(?areaM2) AS ?avgAreaM2) (COUNT(DISTINCT ?propertyIRI) AS ?landCount)
+WHERE {
+  # Find land properties with their surface area and price information
+  ?property a io:Land ;
+            rec:includes ?space .
+
+  OPTIONAL {
+    ?surfaceFeature a io:TotalSurface ;
+                    io:hasRealEstateFeature ?property ;
+                    io:hasSurfaceValue ?sizeSpec .
+    ?sizeSpec pronto:value ?areaM2Literal .
+    FILTER (?areaM2Literal > "0"^^xsd:decimal)
+  }
+
+  OPTIONAL {
+    ?priceFeature a io:BasePrice ;
+                  io:hasRealEstateFeature ?property ;
+                  io:hasPriceValue ?grPriceSpec .
+    ?grPriceSpec gr:hasCurrency "USD"^^xsd:string ;
+                 gr:hasCurrencyValue ?priceUSDLiteral .
+  }
+
+  # Get the town (delegation) from address if available
+  OPTIONAL {
+    ?addressFeature a io:Address ;
+                    io:hasRealEstateFeature ?property2 ;
+                    io:hasAddressValue ?postalAddr .
+    ?postalAddr io:municipality ?municipalityIRI .
+    
+    # Check for town/delegation within municipality
+    OPTIONAL {
+      ?townCandidate a io:Town ;
+                     rec:locatedIn ?municipalityIRI .
+      
+      FILTER EXISTS {
+        ?addressFeature2 a io:Address ;
+                         io:hasRealEstateFeature ?property3 ;
+                         io:hasAddressValue ?postalAddr2 .
+        ?postalAddr2 io:municipality ?municipalityIRI2 .
+        
+        OPTIONAL {
+          VALUES ?townCandidate {?municipalityIRI}
+          
+          FILTER (?candidateTown = ?delegation)
+        }
+      }
+    }
+  }
+
+  # Filter for delegations with fewer than 50 properties (land only)
+  GROUP BY ?property ?areaM2Literal ?priceUSDLiteral
+  
+}

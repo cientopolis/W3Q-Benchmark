@@ -1,0 +1,72 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?propertyType (AVG(?surfaceValue) AS ?avgSurfaceArea) 
+       (COUNT(DISTINCT ?listing) AS ?countListings)
+WHERE {
+  # Find real estate entities active during the activity window (3 months before reference date: Feb-April-May 2026)
+  OPTIONAL {
+    ?realEstate a rec:RealEstate ;
+                io:hasFeature ?feature .
+    
+    # Get property type from RealEstate subclass or direct class
+    ?realEstoneType (a | rdfs:subClassOf*|io:Apartment, io:Condominium, io:Farm, io:House, io:Land, io:ParkingLot, io:Store, io:Warehouse) .
+    
+    # Get surface area from Surface features via hasSurfaceValue -> SizeSpecification -> QuantitativeValue
+    OPTIONAL {
+      ?surfaceFeat a io:TotalSurface ;
+                   io:hasSurfaceValue ?sizeSpec .
+      ?sizeSpec gr:hasUnitOfMeasurement uom:metre^^xsd:string ;
+                gr:hasValue ?surfaceValue .
+    }
+    
+    # Get room count from listing features (via RealEstateListing)
+    OPTIONAL {
+      ?listing a pronto:RealEstateListing ;
+               io:hasFeature ?roomCountFeat .
+      ?roomCountFeat pronto:has_number_of_rooms ?numRooms .
+    }
+    
+    # Get property age if available via PropertyAge feature
+    OPTIONAL {
+      ?ageFeat a io:PropertyAge ;
+               io:hasLiteralValue ?propertyAge .
+    }
+  }
+  
+  # Filter by La Plata municipality (using the named entity) - check through address features or direct link
+  FILTER EXISTS {
+    OPTIONAL {
+      ?addressFeat a io:Municipality ;
+                   rdfs:label "La Plata"^^xsd:string .
+      
+      # Link real estate to this feature via hasFeature or similar path
+      ?realEstate rec:includes ?addressFeat .
+    }
+  }
+  
+  # Filter by activity window (3 months before 2026-05-01) - use time filtering on features with observations in the period
+  FILTER EXISTS {
+    OPTIONAL {
+      ?listing io:hasTime ?timeInstant .
+      BIND("2026-04-01T00:00:00"^^xsd:dateTime AS ?windowStart)
+      BIND("2026-05-01T00:00:00"^^xsd:dateTime AS ?referenceDate)
+    }
+  }
+}

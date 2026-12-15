@@ -1,0 +1,39 @@
+{
+  "head": {
+    "vars": [
+      "municipality",
+      "averagePriceUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "municipality": {
+          "type": "literal",
+          "value": "Berisso"
+        },
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "69500.0"
+        }
+      },
+      {
+        "municipality": {
+          "type": "literal",
+          "value": "La Plata"
+        },
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55558.332"
+        }
+      }
+    ]
+  },
+  "query_id": "Q010",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

@@ -1,0 +1,52 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?zona (AVG(?precioUSD) AS ?precioPromedioUSD) (COUNT(DISTINCT ?listing) AS ?cantidadAvisos)
+WHERE {
+  VALUES (?zona ?distMin ?distMax) {
+    ("hasta 300 m" 0 300)
+    ("de 300 m a 1 km" 300 1000)
+    ("de 1 a 3 km" 1000 3000)
+  }
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?departamento ;
+           io:hasFeature ?precio .
+  ?departamento a io:Apartment ;
+                geo:hasGeometry/geo:asWKT ?geom .
+  ?precio a io:BasePrice ;
+          io:hasPriceValue ?priceSpec ;
+          io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?precioUSD .
+
+  FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+         ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  BIND(geof:distance(
+    ?geom,
+    "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932)"^^geo:wktLiteral,
+    uom:metre
+  ) AS ?distancia)
+  FILTER(?distancia >= ?distMin && ?distancia <= ?distMax)
+
+  FILTER NOT EXISTS {
+    ?listing io:hasFeature ?precioMasNuevo .
+    ?precioMasNuevo a io:BasePrice ;
+                    io:hasPriceValue ?specMasNuevo ;
+                    io:hasTime/time:inXSDDateTimeStamp ?fechaMasNueva .
+    ?specMasNuevo gr:hasCurrency "USD" .
+    FILTER(?fechaMasNueva > ?observedAt &&
+           ?fechaMasNueva <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  }
+}
+GROUP BY ?zona ?distMin
+ORDER BY ?distMin

@@ -1,0 +1,58 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rail: <http://sw.cientopolis.org/inmontology/rail#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?municipality
+       (AVG(?pricePerSqmNear) AS ?avgPricePerSqmNear)
+       (AVG(?pricePerSqmOther) AS ?avgPricePerSqmOther)
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refDate)
+  BIND("P3M"^^xsd:duration AS ?activityWindow)
+
+  ?land a io:Land ;
+        io:hasRealEstateFeature ?surfaceFeature ;
+        io:hasRealEstateFeature ?priceFeature ;
+        io:hasRealEstateFeature ?addressFeature ;
+        geo:hasGeometry ?landGeom .
+  ?landGeom geo:asWKT ?landWKT .
+
+  ?surfaceFeature a io:Surface ;
+                  io:hasSurfaceValue ?surfaceSize .
+  ?surfaceSize a pronto:SizeSpecification ;
+               gr:hasUnitOfMeasurement ?unitSurface ;
+               gr:hasValue ?surfaceValue .
+  FILTER(?unitSurface = "m2" || ?unitSurface = "sqm" || ?unitSurface = "square meter" || ?unitSurface = "square metre")
+
+  ?priceFeature a io:Price ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?time .
+  ?priceSpec a gr:PriceSpecification ;
+             gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  ?time time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= xsd:dateTime(?refDate) - xsd:duration(?activityWindow) && ?obsDate <= ?refDate)
+
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality ?municipality .
+
+  BIND((?priceValue / ?surfaceValue) AS ?pricePerSqm)
+
+  ?railwayLine a rail:RailwayLine ;
+               geo:hasGeometry ?railGeom .
+  ?railGeom geo:asWKT ?railWKT .
+
+  BIND(geof:distance(?landWKT, ?railWKT, uom:metre) AS ?distanceToRail)
+
+  BIND(IF(?distanceToRail <= 1000, ?pricePerSqm, UNDEF) AS ?pricePerSqmNear)
+  BIND(IF(?distanceToRail > 1000, ?pricePerSqm, UNDEF) AS ?pricePerSqmOther)
+}
+GROUP BY ?municipality
+HAVING (COUNT(?pricePerSqmNear) > 0 && COUNT(?pricePerSqmOther) > 0)

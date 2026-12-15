@@ -1,0 +1,22 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?town (COUNT(?property) AS ?numProperties) (AVG(?priceValue) AS ?avgPrice) (AVG(?surfaceValue) AS ?avgSurface)
+WHERE {
+  ?property a io:Land ;
+             io:hasRealEstateFeature ?realEstateFeature .
+  ?realEstateFeature io:hasSurfaceValue ?surfaceFeature ;
+                      io:hasPriceValue ?priceFeature .
+  ?surfaceFeature io:hasSurfaceValue ?surfaceValue ;
+                  io:hasUnitOfMeasurement uom:metre .
+  ?priceFeature io:hasCurrency "USD" ;
+               io:hasCurrencyValue ?priceValue .
+  ?property rec:locatedIn ?town ;
+             io:address ?address .
+  ?address io:municipality ?municipality ;
+            io:neighborhood ?neighborhood ;
+            io:town ?town .
+  FILTER(?surfaceValue < 50)
+}
+GROUP BY ?town
+HAVING (COUNT(?property) < 50)

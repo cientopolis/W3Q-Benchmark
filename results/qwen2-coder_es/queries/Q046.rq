@@ -1,0 +1,18 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?geom (COUNT(?property) AS ?count)
+WHERE {
+  VALUES ?municipalityUri <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+  
+  ?property io:hasRealEstateFeature ?realEstateFeature .
+  ?realEstateFeature io:hasGeometry ?geom .
+  ?geom geo:srsName "EPSG:4326" ;
+         geo:wktLiteral ?wkt .
+  
+  FILTER (geof:within(?wkt, geof:circle(?municipalityUri, 50, 'kilometres')))
+}
+GROUP BY ?geom
+ORDER BY DESC(?count)

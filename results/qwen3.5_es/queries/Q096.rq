@@ -1,0 +1,88 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?propertyType (AVG(?pricePerM2) AS ?avgPricePerM2) (COUNT(DISTINCT ?listingId) AS ?countProperties)
+WHERE {
+  {
+    SELECT DISTINCT ?recRealEstate ?ioPropertyType ?areaValue ?roomsCount ?ageYears WHERE {
+      ?recRealEstate a rec:RealEstate .
+      OPTIONAL { ?recRealEstate io:hasFeature ?feature . }
+      
+      # Get property type from subclass of RealEstate or direct class
+      FILTER EXISTS { 
+        ?recRealEstate rdf:type ?ioPropertyTypeClass .
+        FILTER (?ioPropertyTypeClass IN (io:Apartment, io:House, io:CondominiumUnit))
+      }
+      
+      # Get surface area if available
+      OPTIONAL {
+        ?feature a io:Surface ;
+                 io:hasSurfaceValue ?surfaceSpec .
+        ?surfaceSpec gr:hasQuantity ?areaVal .
+        BIND(?areaVal AS ?areaValue)
+      }
+      
+      # Count rooms from property features or listing data
+      OPTIONAL {
+        SELECT (COUNT(DISTINCT ?roomFeature) AS ?roomsCount) WHERE {
+          ?recRealEstate io:hasFeature ?feature2 .
+          FILTER (?feature2 rdf:type pronto:SizeSpecification || ?feature2 a io:ListingFeature)
+        }
+      }
+      
+      # Get property age if available
+      OPTIONAL {
+        SELECT (MAX(?ageVal) AS ?ageYears) WHERE {
+          ?recRealEstate io:hasFeature ?ageFeature .
+          FILTER (?ageFeature rdf:type io:PropertyAge || ?ageFeature a io:ListingFeature)
+          BIND(STR(AFTER(SUBSTR(?ageFeature, 1), "years"))^^xsd:int AS ?ageVal)
+        }
+      }
+    }
+    
+    # Get price per m2 from listings in the activity window (3 months before reference date)
+    OPTIONAL {
+      SELECT DISTINCT ?listingId WHERE {
+        ?recRealEstate io:hasFeature ?priceFeature .
+        FILTER (?priceFeature rdf:type io:Price || ?priceFeature a io:ListingFeature)
+        
+        # Get price specification with USD currency and value in activity window
+        ?priceFeature io:hasPriceValue ?priceSpec .
+        ?priceSpec gr:hasCurrency "USD"^^xsd:string ;
+                   gr:hasCurrencyValue ?usdAmount .
+        
+        OPTIONAL {
+          SELECT (AVG(?areaVal) AS ?avgArea) WHERE {
+            ?recRealEstate io:hasFeature ?surfaceFeat .
+            FILTER (?surfaceFeat rdf:type io:Surface || ?surfaceFeat a io:CoveredSurface || 
+                     ?surfaceFeat a io:TotalSurface || ?surfaceFeat a io:LandSurface)
+            ?surfaceFeat io:hasSurfaceValue ?surfSpec .
+            ?surfSpec gr:hasQuantity ?areaVal2 ;
+                      gr:hasUnitOfMeasurement uom:metre .
+          }
+        }
+        
+        BIND(?usdAmount / COALESCE(?avgArea, 1) AS ?pricePerM2)
+      }
+    }
+    
+  }
+  
+  GROUP BY ?recRealEstate ?ioPropertyType ?areaValue ?roomsCount ?ageYears
+  
+}

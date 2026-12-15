@@ -1,0 +1,21 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?apartmentPrice
+WHERE {
+  VALUES ?referencePoint "POINT(-57.953439 -34.920528)"^^geo:wktLiteral
+  VALUES ?neighborhoods (<http://sw.cientopolis.org/inmontology/ter#BarrioPopular_372_Centro> <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>)
+  
+  ?apartment io:hasRealEstateFeature ?address ;
+             io:hasPriceValue ?price .
+  ?address io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                 io:neighborhood ?neighborhood .
+  
+  FILTER (geof:sfWithin(?address, geof:wktLiteral(?referencePoint, "urn:ogc:def:crs:EPSG::4326"), "km") <= 1)
+  FILTER (?neighborhood IN (?neighborhoods))
+  
+  BIND (xsd:float(?price) AS ?apartmentPrice)
+}

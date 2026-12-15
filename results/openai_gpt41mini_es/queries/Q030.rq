@@ -1,0 +1,45 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT ?yearMonth (AVG(?priceValue) AS ?avgPrice)
+WHERE {
+  ?realEstate a rec:RealEstate .
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?postalAddress .
+  {
+    ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  }
+  UNION
+  {
+    ?postalAddress io:municipality ?municipality .
+    ?municipality a io:Municipality .
+    FILTER(?municipality = <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>)
+  }
+  UNION
+  {
+    ?postalAddress io:town ?locality .
+    FILTER(?locality = <http://sw.cientopolis.org/inmontology/ter#Locality_771_La_Plata>)
+  }
+  ?listing a pronto:RealEstateListing .
+  ?listing rec:includes ?realEstate .
+  ?listing io:hasFeature ?priceFeature .
+  ?priceFeature a io:BasePrice .
+  ?priceFeature io:hasPriceValue ?priceSpec .
+  ?priceSpec a gr:PriceSpecification .
+  ?priceSpec gr:hasCurrency "USD" .
+  ?priceSpec gr:hasCurrencyValue ?priceValue .
+  ?priceFeature io:hasTime ?timeInstant .
+  ?timeInstant a time:Instant .
+  ?timeInstant time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= "2024-05-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate < "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  BIND(CONCAT(STR(YEAR(?obsDate)), "-", IF(MONTH(?obsDate) < 10, CONCAT("0", STR(MONTH(?obsDate))), STR(MONTH(?obsDate)))) AS ?yearMonth)
+}
+GROUP BY ?yearMonth
+ORDER BY DESC(?avgPrice)
+LIMIT 1

@@ -1,0 +1,11 @@
+{
+  "status": "error",
+  "stage": "generation",
+  "query_id": "Q088",
+  "error": "La generacion no produjo un archivo de consulta SPARQL.",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "The output must contain only one SPARQL SELECT query and start directly with SELECT or PREFIX."
+  ]
+}

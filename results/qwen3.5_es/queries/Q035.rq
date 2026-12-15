@@ -1,0 +1,33 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?listing ?propertyTypeLabel ?price (AVG(?prices) AS ?meanPrice) 
+       (STDDEV_SAMP(?prices) AS ?stdDev)
+WHERE {
+  # Find active listings with price observations in the activity window (3 months before reference date)
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeat .
+  
+  # Get latest USD price for each listing via PriceSpecification chain
+  OPTIONAL {
+    ?priceSpec a gr:PriceSpecification ;
+               gr:hasCurrencyValue "USD"^^xsd:string ;
+               gr:hasUnitOfMeasurement uom:meterSquare ;
+               io:hasTime ?timeObs .
+    
+    FILTER (STRDT(?timeObs, xsd:date) <= "2026-05-01")
+  }
+
+SELECT DISTINCT ?listing ?propertyTypeLabel ?price

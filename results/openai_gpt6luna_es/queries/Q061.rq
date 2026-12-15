@@ -1,0 +1,15 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+
+SELECT DISTINCT ?agencia ?aviso ?direccion
+WHERE {
+  ?aviso a pronto:RealEstateListing ;
+         sioc:has_creator ?agencia ;
+         sioc:about ?inmueble .
+  ?inmueble io:hasRealEstateFeature ?caracteristica .
+  ?caracteristica a io:Address ;
+                  io:hasAddressValue ?direccionPostal .
+  ?direccionPostal io:address ?direccion .
+}
+ORDER BY ?agencia ?aviso

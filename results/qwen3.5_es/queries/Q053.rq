@@ -1,0 +1,76 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?propertyTypeLabel (AVG(?pricePerM2_2023) AS ?avgPricePerM2_2023) (AVG(?pricePerM2_2024) AS ?avgPricePerM2_2024) ((?avgPricePerM2_2024 - ?avgPricePerM2_2023) / ?avgPricePerM2_2023 * 100.0 AS ?percentageChange)
+WHERE {
+    # Find property type labels from real estate classes
+    OPTIONAL {
+        ?propertyType a owl:Class ;
+                      rdfs:label ?propertyTypeLabel .
+        FILTER (?propertyType subClassOf rec:RealEstate || 
+                ?propertyType = io:Apartment || 
+                ?propertyType = io:Condominium || 
+                ?propertyType = io:House || 
+                ?propertyType = io:Farm || 
+                ?propertyType = io:Land || 
+                ?propertyType = io:ParkingLot || 
+                ?propertyType = io:Store || 
+                ?propertyType = io:Warehouse)
+    }
+
+    # Find listings with price observations in both periods for this property type
+    {
+        SELECT DISTINCT (STR(?propertyTypeLabel)) AS ?propertyTypeLabel
+        WHERE {
+            ?listing a pronto:RealEstateListing ;
+                     io:hasFeature ?priceFeature .
+            
+            OPTIONAL { 
+                ?priceFeature rdfs:subClassOf gr:PriceSpecification ||
+                              ?priceFeature = io:BasePrice .
+                
+                # Period 2023 (September 10 to December 9)
+                FILTER EXISTS {
+                    ?listing io:hasRealEstateFeature ?typeFeature ;
+                             rdfs:subClassOf rec:RealEstate || 
+                             ?typeFeature a owl:Class ;
+                                         rdfs:label ?propertyTypeLabel .
+                    
+                    OPTIONAL { 
+                        ?priceFeature io:hasTime ?t2023 .
+                        FILTER (time:inXSDDateTimeStamp(?t2023) >= "2023-09-10T00:00:00"^^xsd:dateTime && 
+                                time:inXSDDateTimeStamp(?t2023) <= "2023-12-09T23:59:59"^^xsd:dateTime)
+                        ?priceFeature io:hasPriceValue ?ps2023 .
+                    }
+
+                    # Period 2024 (same period)
+                    OPTIONAL { 
+                        FILTER EXISTS {
+                            ?listing io:hasRealEstateFeature ?typeFeature_2024 ;
+                                     rdfs:subClassOf rec:RealEstate || 
+                                     ?typeFeature_2024 a owl:Class ;
+                                                 rdfs:label ?propertyTypeLabel .
+
+                            OPTIONAL { 
+                                ?priceFeature io:hasTime ?t2024 .
+                                FILTER (time:inXSDDateTimeStamp(?t2024) >= "2024-09-10T00:00:00"^^xsd:dateTime && 
+                                        time:inXSDDateTimeStamp(?t2024) <= "2024-12-09T23:59:59"^^xsd:dateTime)
+                                ?priceFeature io:hasPriceValue ?ps2024 .
+                            }
+
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

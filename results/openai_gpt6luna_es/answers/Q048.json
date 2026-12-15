@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "aviso",
+      "inmueble",
+      "coordenadas",
+      "ciudad"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q048",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

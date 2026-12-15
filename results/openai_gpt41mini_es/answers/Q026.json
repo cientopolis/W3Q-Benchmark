@@ -1,0 +1,514 @@
+{
+  "head": {
+    "vars": [
+      "listing",
+      "priceValue",
+      "priceDate"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1330681289"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2023-10-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_10020755"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "46000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2023-12-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1547558598"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2023-12-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1637713102"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-01-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1104254670"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "120000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1112420858"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "72000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1287054352"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "740000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1288002399"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "52000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1330681289"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1389383093"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9999999"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1399775127"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1467741842"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1487525660"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "140000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1547558598"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1634139242"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "50000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1649874558"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "46000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1655265194"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_43420096"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "65000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_46639008"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "50000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_47186970"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "125000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_50280715"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_50363180"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_51537136"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "89000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52636900"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "46000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52746595"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "120000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_10020755"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "45000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-04T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_10094969"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-04T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_11158191"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "40000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-04T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_12554293"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-04T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_46639008"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "45000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-03-02T00:00:00-03:00"
+        }
+      },
+      {
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_10094969"
+        },
+        "priceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-03-04T00:00:00-03:00"
+        }
+      }
+    ]
+  },
+  "query_id": "Q026",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

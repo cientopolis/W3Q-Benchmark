@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q086",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: QName 'pronto:RealEstateListing' uses an undefined prefix",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PREFIX] Unknown namespace prefix : pronto"
+  ]
+}

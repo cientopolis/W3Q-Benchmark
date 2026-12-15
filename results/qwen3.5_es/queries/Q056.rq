@@ -1,0 +1,56 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/time#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <http://purl.org/vocab/recs#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.ontotext.com/sparql/functions/> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?locality (COUNT(?property) AS ?totalActiveProperties) 
+       (SUM(CASE WHEN STR(io:address(?postalAddress)) = "" || io:municipality(?postalAddress) IS NULL THEN 1 ELSE 0 END) AS ?incompleteCount)
+WHERE {
+    # Find active properties within the activity window (3 months before reference date ~2026-05-01, so Feb-April 2026)
+    ?property a rec:RealEstate .
+
+    OPTIONAL {
+        ?addressFeature io:hasAddressValue ?postalAddress .
+        BIND(io:municipality(?postalAddress) AS ?municipalityNode) .
+        BIND(io:town(?postalAddress) AS ?townNode) .
+        FILTER (?municipalityNode != null || ?townNode != null) .
+    }
+
+    OPTIONAL {
+        ?property rec:includes ?region .
+        BIND(?region AS ?localityNode) .
+        FILTER (?region a ter:Locality || ?region a io:Municipality || ?region a io:Town) .
+    }
+
+    # Get locality name or IRI for grouping - prefer address-based, fallback to region hierarchy
+    OPTIONAL {
+        BIND(STR(?municipalityNode) AS ?localityName) .
+        FILTER (?localityName != "") .
+        BIND(CONCAT("Muni:",?localityName) AS ?locality) .
+    }
+
+    OPTIONAL {
+        BIND(STR(?townNode) AS ?localityName2) .
+        FILTER (BOUND(?municipalityNode) = false && ?localityName2 != "") .
+        BIND(CONCAT("Town:",?localityName2) AS ?locality) .
+    }
+
+    OPTIONAL {
+        BIND(STR(?region) AS ?localityName3) .
+        FILTER (BOUND(?municipalityNode) = false && BOUND(?townNode) = false && ?localityName3 != "") .
+        BIND(CONCAT("Region:",?localityName3) AS ?locality) .
+    }
+
+    # Filter to only include local

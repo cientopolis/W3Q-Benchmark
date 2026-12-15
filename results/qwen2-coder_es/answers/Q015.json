@@ -1,0 +1,17 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q015",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: variable 'yearMonth' in projection not present in GROUP BY.",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#TotalSurface>",
+    "[DOMAIN_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#neighborhood> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)",
+    "[UNBOUND_VARIABLE] ?yearMonth is used in aggregate but is not in scope"
+  ]
+}

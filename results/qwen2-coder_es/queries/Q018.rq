@@ -1,0 +1,37 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+SELECT (AVG(?pricePerSquareMeter) AS ?averagePricePerSquareMeter)
+WHERE {
+  VALUES ?neighborhoodUri <http://sw.cientopolis.org/inmontology/ter#BarrioPopular_460_Las_Avenidas>
+  VALUES ?polygon "POLYGON ((-57.968545 -34.900609, -57.975368 -34.906276, -57.96833 -34.911273, -57.961807 -34.905572, -57.968545 -34.900609))"^^geo:wktLiteral
+  VALUES ?minAge 30
+  VALUES ?maxAge 40
+  VALUES ?minRooms 2
+  VALUES ?maxRooms 2
+
+  ?listing io:hasRealEstateFeature ?realEstateFeature .
+  ?realEstateFeature a io:Apartment ;
+                   io:hasPropertyAge ?propertyAge ;
+                   io:hasNumberOfRooms ?numberOfRooms .
+
+  FILTER(?propertyAge >= ?minAge && ?propertyAge <= ?maxAge)
+  FILTER(?numberOfRooms >= ?minRooms && ?numberOfRooms <= ?maxRooms)
+
+  ?listing io:hasPriceValue ?price .
+  ?price a gr:UnitPriceSpecification ;
+         gr:hasCurrency "USD" ;
+         gr:hasCurrencyValue ?priceValue ;
+         gr:hasUnitOfMeasurement uom:metre .
+
+  ?realEstateFeature io:hasSurfaceValue ?surface .
+  ?surface a io:TotalSurface ;
+            gr:hasUnitOfMeasurement uom:metre ;
+            gr:hasValue ?surfaceValue .
+
+  BIND(?priceValue / ?surfaceValue AS ?pricePerSquareMeter)
+
+  FILTER(geo:sfWithin(?realEstateFeature, ?polygon))
+}

@@ -1,0 +1,78 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?villaPricePerM2) AS ?villaAvgPricePerM2) 
+       (AVG(?cityBellPricePerM2) AS ?cityBellAvgPricePerM2)
+WHERE {
+  # Villa Elvira land properties with price and surface area in activity window
+  GRAPH <http://sw.cientopolis.org/inmontology#> {
+    ?listing1 a pronto:RealEstateListing ;
+              io:hasFeature ?feature1 .
+
+    OPTIONAL { 
+      ?feature1 io:hasPriceValue ?priceSpec1 .
+      ?priceSpec1 gr:hasCurrency "USD"^^xsd:string ;
+                   gr:hasCurrencyValue ?villaPrice .
+    }
+
+    FILTER EXISTS {
+      ?listing1 io:hasFeature ?surfaceFeature1 .
+      ?surfaceFeature1 a io:TotalSurface ;
+                       io:hasSurfaceValue ?sizeSpec1 .
+      ?sizeSpec1 pronto:value ?villaAreaM2 .
+      FILTER (?villaAreaM2 > 0)
+    }
+
+    OPTIONAL { 
+      ?feature1 io:hasRealEstateFeature ?addressFeature1 .
+      ?addressFeature1 a io:Address ;
+                       io:hasAddressValue ?postalAddr1 .
+      ?postalAddr1 io:municipality <http://sw.cientopolis.org/inmontology#town_Villa_Elvira_municipality_La_Plata_province_Buenos_Aires> .
+    }
+
+    BIND(?villaPrice / ?villaAreaM2 AS ?villaPricePerM2)
+  }
+
+  UNION
+  
+  # City Bell land properties with price and surface area in activity window
+  GRAPH <http://sw.cientopolis.org/inmontology#> {
+    ?listing2 a pronto:RealEstateListing ;
+              io:hasFeature ?feature2 .
+
+    OPTIONAL { 
+      ?feature2 io:hasPriceValue ?priceSpec2 .
+      ?priceSpec2 gr:hasCurrency "USD"^^xsd:string ;
+                   gr:hasCurrencyValue ?cityBellPrice .
+    }
+
+    FILTER EXISTS {
+      ?listing2 io:hasFeature ?surfaceFeature2 .
+      ?surfaceFeature2 a io:TotalSurface ;
+                       io:hasSurfaceValue ?sizeSpec2 .
+      ?sizeSpec2 pronto:value ?cityBellAreaM2 .
+      FILTER (?cityBellAreaM2 > 0)
+    }
+
+    OPTIONAL { 
+      ?feature2 io:hasRealEstateFeature ?addressFeature2 .
+      ?addressFeature2 a io:Address ;
+                       io:hasAddressValue ?postalAddr2 .
+      ?postalAddr2 io:municipality <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires> .
+    }
+
+    BIND(?cityBellPrice / ?cityBellAreaM2 AS ?cityBellPricePerM2)
+  }
+}

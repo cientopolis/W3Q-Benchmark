@@ -1,0 +1,31 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType ((MAX(?priceChange) - MIN(?priceChange)) / AVG(?priceChange)) AS ?maxPriceVariation
+WHERE {
+  VALUES ?startDate "2023-09-10T00:00:00Z"^^xsd:dateTime
+           ?endDate "2023-12-09T23:59:59Z"^^xsd:dateTime
+           ?nextYearStartDate "2024-09-10T00:00:00Z"^^xsd:dateTime
+           ?nextYearEndDate "2024-12-09T23:59:59Z"^^xsd:dateTime
+
+  ?listing io:hasRealEstateFeature ?property .
+  ?property a ?propertyType .
+
+  ?listing gr:hasCurrencyValue ?price .
+  FILTER(?price > 0)
+
+  ?listing io:hasTime ?time .
+  FILTER(?time >= ?startDate && ?time <= ?endDate || ?time >= ?nextYearStartDate && ?time <= ?nextYearEndDate)
+
+  OPTIONAL {
+    ?listing2 io:hasRealEstateFeature ?property ;
+               gr:hasCurrencyValue ?price2 ;
+               io:hasTime ?time2 .
+    FILTER(?time2 > ?time)
+    BIND((?price2 - ?price) / ?price AS ?priceChange)
+  }
+}
+GROUP BY ?propertyType
+ORDER BY DESC(?maxPriceVariation)
+LIMIT 1

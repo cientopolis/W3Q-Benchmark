@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT AVG(?landSurfaceValue) AS ?averageLandSurface
+WHERE {
+  ?neighborhood a io:PopularNeighborhood ;
+                io:locatedIn <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> .
+  ?realEstate io:hasRealEstateFeature ?landFeature ;
+              io:locatedIn ?neighborhood .
+  ?landFeature a io:LandSurface ;
+                io:hasSurfaceValue ?surfaceSpec .
+  ?surfaceSpec a pronto:SizeSpecification ;
+               gr:hasCurrencyValue ?landSurfaceValue ;
+               gr:hasUnitOfMeasurement "m2"^^xsd:string .
+}

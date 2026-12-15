@@ -1,0 +1,42 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ns1: <https://karlhammar.com/owl2oas/o2o.owl#>
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rail: <http://sw.cientopolis.org/inmontology/rail#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX vann: <http://purl.org/vocab/vann/> 
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?property ?currentPrice ?previousPrice
+WHERE {
+  ?property a rec:RealEstate ;
+             io:hasPriceValue ?price .
+  ?price gr:hasCurrency "USD" ;
+         gr:hasCurrencyValue ?currentPrice ;
+         gr:hasTime ?currentTime .
+  FILTER(?currentTime = xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  
+  OPTIONAL {
+    ?property io:hasPriceValue ?previousPrice .
+    ?previousPrice gr:hasCurrency "USD" ;
+                   gr:hasCurrencyValue ?previousPriceValue ;
+                   gr:hasTime ?previousTime .
+    FILTER(?previousTime = xsd:dateTime("2025-05-01T00:00:00-03:00"))
+  }
+  
+  FILTER(?currentPrice != ?previousPriceValue)
+}

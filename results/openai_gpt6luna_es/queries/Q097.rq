@@ -1,0 +1,107 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sameTypicalProduct
+       ?currentType ?currentAreaRange ?currentRoomsRange ?currentAgeRange
+       ?pastType ?pastAreaRange ?pastRoomsRange ?pastAgeRange
+WHERE {
+  {
+    SELECT ?currentType ?currentAreaRange ?currentRoomsRange ?currentAgeRange
+    WHERE {
+      {
+        SELECT ?currentType ?currentAreaRange ?currentRoomsRange ?currentAgeRange
+               (COUNT(DISTINCT ?property) AS ?currentCount)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?property .
+          ?property a rec:RealEstate ;
+                    io:hasRealEstateFeature ?surfaceFeature, ?ageFeature ;
+                    pronto:has_number_of_rooms ?rooms .
+          ?surfaceFeature a io:TotalSurface ;
+                          io:hasSurfaceValue ?surfaceSpec .
+          ?surfaceSpec gr:hasValue ?area .
+          ?ageFeature a io:PropertyAge ;
+                      io:hasLiteralValue ?age .
+          ?listing io:hasListingFeature ?priceFeature .
+          ?priceFeature a io:Price ;
+                        io:hasPriceValue ?priceSpec ;
+                        io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+          ?priceSpec gr:hasCurrency "USD" .
+          FILTER(?priceDate >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+                 ?priceDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          FILTER(?area >= 0)
+          BIND(IF(?area < 50, "menos de 50 m²",
+               IF(?area < 100, "50 a menos de 100 m²",
+               IF(?area < 150, "100 a menos de 150 m²",
+               IF(?area < 200, "150 a menos de 200 m²", "200 m² o más"))))
+               AS ?currentAreaRange)
+          BIND(IF(?rooms = 1, "1 ambiente",
+               IF(?rooms = 2, "2 ambientes", "3 o más ambientes"))
+               AS ?currentRoomsRange)
+          BIND(IF(?age <= 5, "0–5 años",
+               IF(?age <= 10, "6–10 años",
+               IF(?age <= 20, "11–20 años", "más de 20 años")))
+               AS ?currentAgeRange)
+          BIND(STR(?property) AS ?currentType)
+        }
+        GROUP BY ?currentType ?currentAreaRange ?currentRoomsRange ?currentAgeRange
+        ORDER BY DESC(?currentCount)
+        LIMIT 1
+      }
+    }
+  }
+  {
+    SELECT ?pastType ?pastAreaRange ?pastRoomsRange ?pastAgeRange
+    WHERE {
+      {
+        SELECT ?pastType ?pastAreaRange ?pastRoomsRange ?pastAgeRange
+               (COUNT(DISTINCT ?property) AS ?pastCount)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?property .
+          ?property a rec:RealEstate ;
+                    io:hasRealEstateFeature ?surfaceFeature, ?ageFeature ;
+                    pronto:has_number_of_rooms ?rooms .
+          ?surfaceFeature a io:TotalSurface ;
+                          io:hasSurfaceValue ?surfaceSpec .
+          ?surfaceSpec gr:hasValue ?area .
+          ?ageFeature a io:PropertyAge ;
+                      io:hasLiteralValue ?age .
+          ?listing io:hasListingFeature ?priceFeature .
+          ?priceFeature a io:Price ;
+                        io:hasPriceValue ?priceSpec ;
+                        io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+          ?priceSpec gr:hasCurrency "USD" .
+          FILTER(?priceDate >= "2024-10-15T00:00:00"^^xsd:dateTime &&
+                 ?priceDate <= "2025-01-15T00:00:00"^^xsd:dateTime)
+          FILTER(?area >= 0)
+          BIND(IF(?area < 50, "menos de 50 m²",
+               IF(?area < 100, "50 a menos de 100 m²",
+               IF(?area < 150, "100 a menos de 150 m²",
+               IF(?area < 200, "150 a menos de 200 m²", "200 m² o más"))))
+               AS ?pastAreaRange)
+          BIND(IF(?rooms = 1, "1 ambiente",
+               IF(?rooms = 2, "2 ambientes", "3 o más ambientes"))
+               AS ?pastRoomsRange)
+          BIND(IF(?age <= 5, "0–5 años",
+               IF(?age <= 10, "6–10 años",
+               IF(?age <= 20, "11–20 años", "más de 20 años")))
+               AS ?pastAgeRange)
+          BIND(STR(?property) AS ?pastType)
+        }
+        GROUP BY ?pastType ?pastAreaRange ?pastRoomsRange ?pastAgeRange
+        ORDER BY DESC(?pastCount)
+        LIMIT 1
+      }
+    }
+  }
+  BIND((?currentType = ?pastType &&
+        ?currentAreaRange = ?pastAreaRange &&
+        ?currentRoomsRange = ?pastRoomsRange &&
+        ?currentAgeRange = ?pastAgeRange) AS ?sameTypicalProduct)
+}

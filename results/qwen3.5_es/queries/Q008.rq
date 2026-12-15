@@ -1,0 +1,32 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://purl.org/dc/terms/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT DISTINCT ?listingId ?priceValue ?timeStamp WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature [ 
+             a io:Apartment ;
+               rdfs:type/io:Apartment .
+           ] .
+  
+  OPTIONAL { ?listing io:hasPriceValue ?priceSpec }
+  
+  FILTER EXISTS {
+    ( ?priceSpec gr:hasCurrency "USD"^^xsd:string ;
+                  gr:hasCurrencyValue ?priceValue ) ||
+    
+    (?address io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+      OPTIONAL { 
+        ?listing time:inXSDDateTimeStamp ?timeStamp .
+      } )
+  }
+
+}

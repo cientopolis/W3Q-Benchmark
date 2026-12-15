@@ -1,0 +1,32 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType (AVG(?durationSeconds) AS ?averageDurationSeconds)
+WHERE {
+  {
+    SELECT ?propertyType ?listing ?entryDate ?exitDate
+           ((xsd:dateTime(?exitDate) - xsd:dateTime(?entryDate)) AS ?durationSeconds)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               io:hasFeature ?entryFeature, ?exitFeature .
+      ?entryFeature io:hasTime/time:inXSDDateTimeStamp ?entryDate .
+      ?exitFeature io:hasTime/time:inXSDDateTimeStamp ?exitDate .
+      ?propertyType a owl:Class .
+      FILTER(?entryDate < ?exitDate)
+      FILTER NOT EXISTS {
+        ?listing io:hasFeature ?intermediateFeature .
+        ?intermediateFeature io:hasTime/time:inXSDDateTimeStamp ?intermediateDate .
+        FILTER(?intermediateDate > ?entryDate && ?intermediateDate < ?exitDate)
+      }
+      FILTER EXISTS {
+        ?listing io:hasFeature ?propertyTypeFeature .
+        ?propertyTypeFeature a ?propertyType .
+      }
+    }
+  }
+}
+GROUP BY ?propertyType
+HAVING(AVG(?durationSeconds) > "P6M"^^xsd:duration)

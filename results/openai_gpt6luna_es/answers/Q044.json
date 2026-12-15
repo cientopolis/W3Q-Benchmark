@@ -1,0 +1,28 @@
+{
+  "head": {
+    "vars": [
+      "propertyType",
+      "offerCount"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "propertyType": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "offerCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "14"
+        }
+      }
+    ]
+  },
+  "query_id": "Q044",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

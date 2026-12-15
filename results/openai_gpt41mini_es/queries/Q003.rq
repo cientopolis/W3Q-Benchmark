@@ -1,0 +1,51 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT (AVG(?pricePerM2_VE) - AVG(?pricePerM2_CB) AS ?priceDifferencePerM2)
+WHERE {
+  {
+    SELECT ?listing_VE ?surfaceValue_VE ((?latestPriceValue_VE / ?surfaceValue_VE) AS ?pricePerM2_VE)
+    WHERE {
+      ?listing_VE a pronto:RealEstateListing ;
+                  io:hasListingFeature ?featurePrice_VE, ?featureSurface_VE .
+      ?featurePrice_VE a io:BasePrice ;
+                       io:hasPriceValue ?priceSpec_VE ;
+                       time:hasTime ?timePrice_VE .
+      ?priceSpec_VE a gr:PriceSpecification ;
+                    gr:hasCurrency "USD" ;
+                    gr:hasCurrencyValue ?priceValue_VE .
+      ?featureSurface_VE a io:LandSurface ;
+                         io:hasSurfaceValue ?surfaceSpec_VE .
+      ?surfaceSpec_VE a pronto:SizeSpecification ;
+                      pronto:hasValue ?surfaceValue_VE .
+      ?listing_VE io:hasListingFeature/io:hasAddressValue/io:town <http://sw.cientopolis.org/inmontology#town_Villa_Elvira_municipality_La_Plata_province_Buenos_Aires> .
+      FILTER(?timePrice_VE >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?timePrice_VE <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+    }
+    GROUP BY ?listing_VE ?surfaceValue_VE
+    HAVING (MAX(?priceValue_VE) AS ?latestPriceValue_VE)
+  }
+  {
+    SELECT ?listing_CB ?surfaceValue_CB ((?latestPriceValue_CB / ?surfaceValue_CB) AS ?pricePerM2_CB)
+    WHERE {
+      ?listing_CB a pronto:RealEstateListing ;
+                  io:hasListingFeature ?featurePrice_CB, ?featureSurface_CB .
+      ?featurePrice_CB a io:BasePrice ;
+                       io:hasPriceValue ?priceSpec_CB ;
+                       time:hasTime ?timePrice_CB .
+      ?priceSpec_CB a gr:PriceSpecification ;
+                    gr:hasCurrency "USD" ;
+                    gr:hasCurrencyValue ?priceValue_CB .
+      ?featureSurface_CB a io:LandSurface ;
+                         io:hasSurfaceValue ?surfaceSpec_CB .
+      ?surfaceSpec_CB a pronto:SizeSpecification ;
+                      pronto:hasValue ?surfaceValue_CB .
+      ?listing_CB io:hasListingFeature/io:hasAddressValue/io:town <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires> .
+      FILTER(?timePrice_CB >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?timePrice_CB <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+    }
+    GROUP BY ?listing_CB ?surfaceValue_CB
+    HAVING (MAX(?priceValue_CB) AS ?latestPriceValue_CB)
+  }
+}

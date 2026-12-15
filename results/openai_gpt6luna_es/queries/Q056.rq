@@ -1,0 +1,38 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?localidad
+       (100.0 * COUNT(DISTINCT IF(?incompleta, ?inmueble, 1/0)) / COUNT(DISTINCT ?inmueble) AS ?porcentajeDireccionIncompleta)
+WHERE {
+  ?inmueble a rec:RealEstate ;
+            io:hasRealEstateFeature ?direccionFeature ;
+            io:hasRealEstateFeature ?localidadFeature .
+  ?direccionFeature a io:Address ;
+                    io:hasAddressValue ?direccion .
+  ?localidadFeature io:hasAddressValue ?direccion .
+  ?direccion io:town ?localidad .
+
+  FILTER EXISTS {
+    ?aviso a pronto:RealEstateListing ;
+           <http://rdfs.org/sioc/ns#about> ?inmueble ;
+           io:hasListingFeature ?precio .
+    ?precio a io:Price ;
+            io:hasTime ?instante .
+    ?instante <http://www.w3.org/2006/time#inXSDDateTimeStamp> ?fecha .
+    FILTER(?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+           ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime)
+  }
+
+  BIND(
+    !BOUND(?calle) || !BOUND(?numero) AS ?incompleta
+  )
+  OPTIONAL {
+    ?direccion io:address ?textoDireccion .
+    BIND(STR(?textoDireccion) AS ?calle)
+    BIND(STR(?textoDireccion) AS ?numero)
+  }
+}
+GROUP BY ?localidad
+HAVING(COUNT(DISTINCT ?inmueble) > 0)

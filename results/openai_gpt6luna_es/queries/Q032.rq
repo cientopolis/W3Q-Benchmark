@@ -1,0 +1,62 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?barrio
+WHERE {
+  {
+    SELECT ?barrio ?mes (AVG(?precio) AS ?precioPromedio)
+    WHERE {
+      ?inmueble io:hasRealEstateFeature ?direccion .
+      ?direccion a io:Address ;
+                 io:hasAddressValue ?valorDireccion .
+      ?valorDireccion io:neighborhood ?barrio .
+
+      ?aviso a pronto:RealEstateListing ;
+             sioc:about ?inmueble ;
+             io:hasListingFeature ?precioFeature .
+      ?precioFeature a io:BasePrice ;
+                     io:hasPriceValue ?especificacion ;
+                     io:hasTime ?instante .
+      ?especificacion gr:hasCurrency "USD" ;
+                      gr:hasCurrencyValue ?precio .
+      ?instante time:inXSDDateTimeStamp ?fecha .
+
+      FILTER(?fecha >= "2025-08-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?fecha < "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      BIND(SUBSTR(STR(?fecha), 1, 7) AS ?mes)
+    }
+    GROUP BY ?barrio ?mes
+  }
+  FILTER EXISTS {
+    {
+      SELECT ?barrio (COUNT(?mes) AS ?mesesConPrecio)
+      WHERE {
+        ?inmueble io:hasRealEstateFeature ?direccion .
+        ?direccion a io:Address ;
+                   io:hasAddressValue ?valorDireccion .
+        ?valorDireccion io:neighborhood ?barrio .
+        ?aviso a pronto:RealEstateListing ;
+               sioc:about ?inmueble ;
+               io:hasListingFeature ?precioFeature .
+        ?precioFeature a io:BasePrice ;
+                       io:hasPriceValue ?especificacion ;
+                       io:hasTime ?instante .
+        ?especificacion gr:hasCurrency "USD" ;
+                        gr:hasCurrencyValue ?precio .
+        ?instante time:inXSDDateTimeStamp ?fecha .
+        FILTER(?fecha >= "2025-08-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+               ?fecha < "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+        BIND(SUBSTR(STR(?fecha), 1, 7) AS ?mes)
+      }
+      GROUP BY ?barrio
+    }
+    FILTER(?mesesConPrecio >= 3)
+  }
+}
+GROUP BY ?barrio
+HAVING (COUNT(?mes) >= 3)
+ORDER BY ?barrio

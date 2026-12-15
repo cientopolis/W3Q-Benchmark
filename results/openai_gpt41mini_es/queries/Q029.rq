@@ -1,0 +1,47 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <https://karlhammar.com/owl2oas/o2o.owl#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?inmobiliaria WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:has_creator ?inmobiliaria ;
+           io:hasFeature ?priceFeature1, ?priceFeature2 .
+  ?priceFeature1 a io:BasePrice ;
+                 io:hasPriceValue ?priceSpec1 ;
+                 io:hasTime ?time1 .
+  ?priceFeature2 a io:BasePrice ;
+                 io:hasPriceValue ?priceSpec2 ;
+                 io:hasTime ?time2 .
+  ?priceSpec1 gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?priceValue1 .
+  ?priceSpec2 gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?priceValue2 .
+  ?time1 time:inXSDDateTimeStamp ?date1 .
+  ?time2 time:inXSDDateTimeStamp ?date2 .
+
+  FILTER(?date1 < ?date2)
+  FILTER NOT EXISTS {
+    ?priceFeature3 a io:BasePrice ;
+                   io:hasPriceValue ?priceSpec3 ;
+                   io:hasTime ?time3 .
+    ?priceSpec3 gr:hasCurrency "USD" .
+    ?time3 time:inXSDDateTimeStamp ?date3 .
+    FILTER(?date3 > ?date1 && ?date3 < ?date2)
+    FILTER(?priceFeature3 IN (?priceFeature1, ?priceFeature2))
+  }
+
+  FILTER(?priceValue2 < ?priceValue1)
+
+  FILTER EXISTS {
+    ?priceFeature a io:BasePrice ;
+                  io:hasTime ?timeActive .
+    ?timeActive time:inXSDDateTimeStamp ?dateActive .
+    FILTER(?dateActive >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?dateActive <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+    FILTER(?priceFeature IN (?priceFeature1, ?priceFeature2))
+  }
+}
+GROUP BY ?inmobiliaria
+HAVING (COUNT(DISTINCT ?listing) >= 5)

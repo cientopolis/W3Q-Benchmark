@@ -1,0 +1,100 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?precioPromedioPorM2Preventa ?precioPromedioPorM2Resto
+       (?precioPromedioPorM2Preventa < ?precioPromedioPorM2Resto AS ?preventaMasBarata)
+WHERE {
+  {
+    SELECT (AVG(?precioPorM2) AS ?precioPromedioPorM2Preventa)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature ;
+               io:hasListingFeature ?presaleFeature .
+      ?property a io:Apartment ;
+                io:hasRealEstateFeature ?addressFeature ;
+                io:hasRealEstateFeature ?surface ;
+                geo:hasGeometry/geo:asWKT ?propertyWKT .
+      FILTER(geof:sfWithin(?propertyWKT, "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.973481 -34.949876, -57.966465 -34.954888, -57.965499 -34.954114, -57.972408 -34.948996, -57.973481 -34.949876))"^^geo:wktLiteral))
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?postalAddress .
+      ?postalAddress io:neighborhood ?neighborhood .
+      ?neighborhood ter:locatedIn* <http://sw.cientopolis.org/inmontology/ter#Locality_776_Los_Hornos> .
+      ?surface a io:TotalSurface ;
+               io:hasSurfaceValue ?sizeSpec .
+      ?sizeSpec gr:hasValue ?area ;
+                gr:hasUnitOfMeasurement ?areaUnit .
+      FILTER(LCASE(STR(?areaUnit)) IN ("m2", "m²", "sqm", "square meter", "square metre"))
+      FILTER(?area > 0)
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?price .
+      FILTER(?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?newerPriceFeature .
+        ?newerPriceFeature a io:BasePrice ;
+                           io:hasTime/time:inXSDDateTimeStamp ?newerPriceDate .
+        FILTER(?newerPriceDate > ?priceDate &&
+               ?newerPriceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      }
+      ?presaleFeature a io:PreSale ;
+                      io:hasLiteralValue ?presaleValue .
+      FILTER(?presaleValue = true || LCASE(STR(?presaleValue)) IN ("true", "sí", "si"))
+      BIND(?price / ?area AS ?precioPorM2)
+    }
+  }
+  {
+    SELECT (AVG(?precioPorM2) AS ?precioPromedioPorM2Resto)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?property a io:Apartment ;
+                io:hasRealEstateFeature ?addressFeature ;
+                io:hasRealEstateFeature ?surface ;
+                geo:hasGeometry/geo:asWKT ?propertyWKT .
+      FILTER(geof:sfWithin(?propertyWKT, "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.973481 -34.949876, -57.966465 -34.954888, -57.965499 -34.954114, -57.972408 -34.948996, -57.973481 -34.949876))"^^geo:wktLiteral))
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?postalAddress .
+      ?postalAddress io:neighborhood ?neighborhood .
+      ?neighborhood ter:locatedIn* <http://sw.cientopolis.org/inmontology/ter#Locality_776_Los_Hornos> .
+      ?surface a io:TotalSurface ;
+               io:hasSurfaceValue ?sizeSpec .
+      ?sizeSpec gr:hasValue ?area ;
+                gr:hasUnitOfMeasurement ?areaUnit .
+      FILTER(LCASE(STR(?areaUnit)) IN ("m2", "m²", "sqm", "square meter", "square metre"))
+      FILTER(?area > 0)
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?price .
+      FILTER(?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?newerPriceFeature .
+        ?newerPriceFeature a io:BasePrice ;
+                           io:hasTime/time:inXSDDateTimeStamp ?newerPriceDate .
+        FILTER(?newerPriceDate > ?priceDate &&
+               ?newerPriceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      }
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?presaleFeature .
+        ?presaleFeature a io:PreSale ;
+                        io:hasLiteralValue ?presaleValue .
+        FILTER(?presaleValue = true || LCASE(STR(?presaleValue)) IN ("true", "sí", "si"))
+      }
+      BIND(?price / ?area AS ?precioPorM2)
+    }
+  }
+}

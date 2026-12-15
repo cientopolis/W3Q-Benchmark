@@ -1,0 +1,14 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?gatedNeighborhood (COUNT(DISTINCT ?realEstate) AS ?numProperties)
+WHERE {
+  ?gatedNeighborhood a ter:GatedNeighborhood ;
+                     rec:locatedIn* <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  ?realEstate a rec:RealEstate ;
+              rec:locatedIn ?gatedNeighborhood .
+}
+GROUP BY ?gatedNeighborhood
+ORDER BY DESC(?numProperties)

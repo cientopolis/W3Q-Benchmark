@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "averagePriceUSDPerM2"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "averagePriceUSDPerM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q013",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

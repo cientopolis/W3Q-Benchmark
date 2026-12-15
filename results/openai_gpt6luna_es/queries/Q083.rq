@@ -1,0 +1,92 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?precioPorM2Preventa ?precioPorM2Antiguedad10 ?diferencia
+WHERE {
+  {
+    SELECT (AVG(?ratio) AS ?precioPorM2Preventa)
+    WHERE {
+      {
+        SELECT ?listing (MAX(?fechaPrecio) AS ?ultimaFecha)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   io:hasListingFeature ?precio ;
+                   io:hasListingFeature ?preventa ;
+                   sioc:about ?property .
+          ?preventa a io:PreSale ;
+                    io:hasLiteralValue true .
+          ?precio a io:BasePrice ;
+                  io:hasTime/time:inXSDDateTimeStamp ?fechaPrecio .
+          ?property a io:Apartment ;
+                    io:hasRealEstateFeature ?rooms, ?surface .
+          ?rooms pronto:has_number_of_rooms 2 .
+          ?surface a io:TotalSurface ;
+                   io:hasSurfaceValue ?sizeSpec .
+          ?sizeSpec gr:hasValue ?area .
+          FILTER(?fechaPrecio >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+                 ?fechaPrecio <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          FILTER(?area > 0)
+        }
+        GROUP BY ?listing
+      }
+      ?listing io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime/time:inXSDDateTimeStamp ?ultimaFecha .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?precioUSD .
+      ?listing sioc:about ?property .
+      ?property io:hasRealEstateFeature ?surface .
+      ?surface a io:TotalSurface ;
+               io:hasSurfaceValue ?sizeSpec .
+      ?sizeSpec gr:hasValue ?area .
+      FILTER(?area > 0)
+      BIND(?precioUSD / ?area AS ?ratio)
+    }
+  }
+  {
+    SELECT (AVG(?ratio) AS ?precioPorM2Antiguedad10)
+    WHERE {
+      {
+        SELECT ?listing (MAX(?fechaPrecio) AS ?ultimaFecha)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   io:hasListingFeature ?precio ;
+                   sioc:about ?property .
+          ?precio a io:BasePrice ;
+                  io:hasTime/time:inXSDDateTimeStamp ?fechaPrecio .
+          ?property a io:Apartment ;
+                    io:hasRealEstateFeature ?rooms, ?age, ?surface .
+          ?rooms pronto:has_number_of_rooms 2 .
+          ?age a io:PropertyAge ;
+               io:hasLiteralValue 10 .
+          ?surface a io:TotalSurface ;
+                   io:hasSurfaceValue ?sizeSpec .
+          ?sizeSpec gr:hasValue ?area .
+          FILTER(?fechaPrecio >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+                 ?fechaPrecio <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          FILTER(?area > 0)
+        }
+        GROUP BY ?listing
+      }
+      ?listing io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime/time:inXSDDateTimeStamp ?ultimaFecha .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?precioUSD .
+      ?listing sioc:about ?property .
+      ?property io:hasRealEstateFeature ?surface .
+      ?surface a io:TotalSurface ;
+               io:hasSurfaceValue ?sizeSpec .
+      ?sizeSpec gr:hasValue ?area .
+      FILTER(?area > 0)
+      BIND(?precioUSD / ?area AS ?ratio)
+    }
+  }
+  BIND(ABS(?precioPorM2Preventa - ?precioPorM2Antiguedad10) AS ?diferencia)
+}

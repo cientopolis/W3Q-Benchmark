@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?address (COUNT(?listing) AS ?numListings)
+WHERE {
+  ?listing a io:RealEstateListing ;
+           io:hasTime [ time:inXSDDateTimeStamp ?timestamp ] ;
+           rec:locatedIn ?space .
+  ?space a rec:Space ;
+          io:hasAddressValue ?address .
+  FILTER(?timestamp >= "2026-01-01T00:00:00-03:00"^^xsd:dateTime && ?timestamp <= "2026-04-01T00:00:00-03:00"^^xsd:dateTime)
+  FILTER(?address = <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>)
+}
+GROUP BY ?address
+HAVING (COUNT(?listing) > 10)

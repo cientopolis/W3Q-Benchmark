@@ -1,0 +1,10 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?lugar
+WHERE {
+  ?lugar a ter:Region .
+  FILTER NOT EXISTS {
+    ?inmueble rec:locatedIn ?lugar .
+  }
+}

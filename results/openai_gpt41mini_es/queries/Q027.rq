@@ -1,0 +1,53 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT ?type (AVG(?priceLong) AS ?avgPriceLong) (AVG(?priceShort) AS ?avgPriceShort)
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refDate)
+  BIND("P3M"^^xsd:duration AS ?threeMonths)
+  BIND("P1Y"^^xsd:duration AS ?oneYear)
+  BIND(xsd:dateTime(?refDate) AS ?refDateTime)
+  BIND(ofn:subtractDateTime(?refDateTime, ?threeMonths) AS ?windowStart)
+
+  ?re a rec:RealEstate .
+  ?re io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?re a ?type .
+  FILTER(?type != rec:RealEstate)
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasRealEstateFeature ?re ;
+           io:hasFeature ?priceFeature, ?entryTimeFeature, ?exitTimeFeature .
+
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  BIND(xsd:decimal(?priceValue) AS ?price)
+
+  ?entryTimeFeature io:hasTime ?entryInstant .
+  ?entryInstant a time:Instant ;
+                time:inXSDDateTimeStamp ?entryTime .
+  BIND(xsd:dateTime(?entryTime) AS ?entryDateTime)
+
+  ?exitTimeFeature io:hasTime ?exitInstant .
+  ?exitInstant a time:Instant ;
+               time:inXSDDateTimeStamp ?exitTime .
+  BIND(xsd:dateTime(?exitTime) AS ?exitDateTime)
+
+  FILTER(?exitDateTime >= ?windowStart && ?exitDateTime <= ?refDateTime)
+
+  BIND(xsd:duration(?exitDateTime - ?entryDateTime) AS ?duration)
+  BIND(IF((?exitDateTime - ?entryDateTime) >= xsd:duration("P1Y"), "long", "short") AS ?durationCategory)
+
+  BIND(IF(?durationCategory = "long", ?price, 0) AS ?priceLong)
+  BIND(IF(?durationCategory = "short", ?price, 0) AS ?priceShort)
+}
+GROUP BY ?type
+ORDER BY ?type

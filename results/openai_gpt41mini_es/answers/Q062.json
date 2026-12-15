@@ -1,0 +1,25 @@
+{
+  "head": {
+    "vars": [
+      "averageTimeOnMarketDays"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "averageTimeOnMarketDays": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q062",
+  "category": "ok",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#realEstate>"
+  ]
+}

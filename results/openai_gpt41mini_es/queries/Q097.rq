@@ -1,0 +1,136 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?typicalNow ?typicalTwoYearsAgo WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refNow)
+  BIND("2024-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refTwoYearsAgo)
+  BIND("P3M"^^xsd:duration AS ?window)
+
+  {
+    SELECT ?typicalNowType ?typicalNowAreaRange ?typicalNowRoomsRange ?typicalNowAgeRange (COUNT(DISTINCT ?propertyNow) AS ?countNow) WHERE {
+      ?propertyNow a rec:RealEstate .
+      ?propertyNow io:hasRealEstateFeature ?addressFeatureNow .
+      ?addressFeatureNow a io:Address .
+      ?addressFeatureNow io:hasAddressValue ?postalAddressNow .
+      ?postalAddressNow io:neighborhood ?neighborhoodNow .
+      ?neighborhoodNow rdfs:label ?neighborhoodLabelNow .
+      FILTER(CONTAINS(LCASE(?neighborhoodLabelNow), "casco urbano platense"))
+
+      VALUES ?typicalNowType { io:Apartment io:House io:CondominiumUnit io:Store io:Warehouse io:Farm io:Hotel io:ParkingLot }
+      ?propertyNow a ?typicalNowType .
+
+      ?propertyNow io:hasRealEstateFeature ?totalSurfaceFeatureNow .
+      ?totalSurfaceFeatureNow a io:TotalSurface .
+      ?totalSurfaceFeatureNow io:hasSurfaceValue ?sizeSpecNow .
+      ?sizeSpecNow pronto:hasValue ?areaValueNow .
+
+      ?propertyNow io:hasFeature ?roomsFeatureNow .
+      ?roomsFeatureNow a io:Feature .
+      ?roomsFeatureNow pronto:has_number_of_rooms ?roomsNow .
+
+      ?propertyNow io:hasRealEstateFeature ?ageFeatureNow .
+      ?ageFeatureNow a io:PropertyAge .
+      ?ageFeatureNow io:hasLiteralValue ?ageValueNow .
+
+      ?propertyNow io:hasListingFeature ?priceFeatureNow .
+      ?priceFeatureNow a io:BasePrice .
+      ?priceFeatureNow io:hasTime ?timeNow .
+      ?timeNow time:inXSDDateTimeStamp ?timeStampNow .
+      FILTER(?timeStampNow >= (?refNow - ?window) && ?timeStampNow <= ?refNow)
+
+      BIND(
+        IF(?areaValueNow < 50, "less than 50",
+          IF(?areaValueNow < 100, "50 to less than 100",
+            IF(?areaValueNow < 150, "100 to less than 150",
+              IF(?areaValueNow < 200, "150 to less than 200", "200 or more")
+            )
+          )
+        ) AS ?typicalNowAreaRange
+      )
+
+      BIND(
+        IF(?roomsNow = 1, "1 room",
+          IF(?roomsNow = 2, "2 rooms", "3 or more rooms")
+        ) AS ?typicalNowRoomsRange
+      )
+
+      BIND(
+        IF(?ageValueNow <= 5, "0-5 years",
+          IF(?ageValueNow <= 10, "6-10 years",
+            IF(?ageValueNow <= 20, "11-20 years", "more than 20 years")
+          )
+        ) AS ?typicalNowAgeRange
+      )
+    }
+    GROUP BY ?typicalNowType ?typicalNowAreaRange ?typicalNowRoomsRange ?typicalNowAgeRange
+    ORDER BY DESC(?countNow)
+    LIMIT 1
+  }
+
+  {
+    SELECT ?typicalTwoYearsAgoType ?typicalTwoYearsAgoAreaRange ?typicalTwoYearsAgoRoomsRange ?typicalTwoYearsAgoAgeRange (COUNT(DISTINCT ?propertyTwoYearsAgo) AS ?countTwoYearsAgo) WHERE {
+      ?propertyTwoYearsAgo a rec:RealEstate .
+      ?propertyTwoYearsAgo io:hasRealEstateFeature ?addressFeatureTwoYearsAgo .
+      ?addressFeatureTwoYearsAgo a io:Address .
+      ?addressFeatureTwoYearsAgo io:hasAddressValue ?postalAddressTwoYearsAgo .
+      ?postalAddressTwoYearsAgo io:neighborhood ?neighborhoodTwoYearsAgo .
+      ?neighborhoodTwoYearsAgo rdfs:label ?neighborhoodLabelTwoYearsAgo .
+      FILTER(CONTAINS(LCASE(?neighborhoodLabelTwoYearsAgo), "casco urbano platense"))
+
+      VALUES ?typicalTwoYearsAgoType { io:Apartment io:House io:CondominiumUnit io:Store io:Warehouse io:Farm io:Hotel io:ParkingLot }
+      ?propertyTwoYearsAgo a ?typicalTwoYearsAgoType .
+
+      ?propertyTwoYearsAgo io:hasRealEstateFeature ?totalSurfaceFeatureTwoYearsAgo .
+      ?totalSurfaceFeatureTwoYearsAgo a io:TotalSurface .
+      ?totalSurfaceFeatureTwoYearsAgo io:hasSurfaceValue ?sizeSpecTwoYearsAgo .
+      ?sizeSpecTwoYearsAgo pronto:hasValue ?areaValueTwoYearsAgo .
+
+      ?propertyTwoYearsAgo io:hasFeature ?roomsFeatureTwoYearsAgo .
+      ?roomsFeatureTwoYearsAgo a io:Feature .
+      ?roomsFeatureTwoYearsAgo pronto:has_number_of_rooms ?roomsTwoYearsAgo .
+
+      ?propertyTwoYearsAgo io:hasRealEstateFeature ?ageFeatureTwoYearsAgo .
+      ?ageFeatureTwoYearsAgo a io:PropertyAge .
+      ?ageFeatureTwoYearsAgo io:hasLiteralValue ?ageValueTwoYearsAgo .
+
+      ?propertyTwoYearsAgo io:hasListingFeature ?priceFeatureTwoYearsAgo .
+      ?priceFeatureTwoYearsAgo a io:BasePrice .
+      ?priceFeatureTwoYearsAgo io:hasTime ?timeTwoYearsAgo .
+      ?timeTwoYearsAgo time:inXSDDateTimeStamp ?timeStampTwoYearsAgo .
+      FILTER(?timeStampTwoYearsAgo >= (?refTwoYearsAgo - ?window) && ?timeStampTwoYearsAgo <= ?refTwoYearsAgo)
+
+      BIND(
+        IF(?areaValueTwoYearsAgo < 50, "less than 50",
+          IF(?areaValueTwoYearsAgo < 100, "50 to less than 100",
+            IF(?areaValueTwoYearsAgo < 150, "100 to less than 150",
+              IF(?areaValueTwoYearsAgo < 200, "150 to less than 200", "200 or more")
+            )
+          )
+        ) AS ?typicalTwoYearsAgoAreaRange
+      )
+
+      BIND(
+        IF(?roomsTwoYearsAgo = 1, "1 room",
+          IF(?roomsTwoYearsAgo = 2, "2 rooms", "3 or more rooms")
+        ) AS ?typicalTwoYearsAgoRoomsRange
+      )
+
+      BIND(
+        IF(?ageValueTwoYearsAgo <= 5, "0-5 years",
+          IF(?ageValueTwoYearsAgo <= 10, "6-10 years",
+            IF(?ageValueTwoYearsAgo <= 20, "11-20 years", "more than 20 years")
+          )
+        ) AS ?typicalTwoYearsAgoAgeRange
+      )
+    }
+    GROUP BY ?typicalTwoYearsAgoType ?typicalTwoYearsAgoAreaRange ?typicalTwoYearsAgoRoomsRange ?typicalTwoYearsAgoAgeRange
+    ORDER BY DESC(?countTwoYearsAgo)
+    LIMIT 1
+  }
+
+  BIND(CONCAT(STR(?typicalNowType), " | ", ?typicalNowAreaRange, " | ", ?typicalNowRoomsRange, " | ", ?typicalNowAgeRange) AS ?typicalNow)
+  BIND(CONCAT(STR(?typicalTwoYearsAgoType), " | ", ?typicalTwoYearsAgoAreaRange, " | ", ?typicalTwoYearsAgoRoomsRange, " | ", ?typicalTwoYearsAgoAgeRange) AS ?typicalTwoYearsAgo)
+}

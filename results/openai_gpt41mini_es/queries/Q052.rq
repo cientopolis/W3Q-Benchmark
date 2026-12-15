@@ -1,0 +1,14 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?realEstate WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasListingFeature ?multiFeature ;
+           pronto:refersTo ?realEstate .
+  ?multiFeature a io:Multioffering .
+  ?listing io:hasTime/time:inXSDDateTimeStamp ?obsDate .
+  FILTER (?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+} GROUP BY ?realEstate
+HAVING (COUNT(DISTINCT ?listing) > 1)

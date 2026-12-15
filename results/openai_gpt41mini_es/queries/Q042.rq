@@ -1,0 +1,26 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?tipoInmueble ?semestre (COUNT(DISTINCT ?inmueble) AS ?cantidad)
+WHERE {
+  VALUES ?semestre { "2025-S1" "2025-S2" }
+  
+  ?inmueble a rec:RealEstate .
+  ?inmueble a ?tipoInmueble .
+  FILTER(?tipoInmueble IN (io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:House, io:Hotel, io:Land, io:ParkingLot, io:Store, io:Warehouse))
+  
+  ?inmueble io:hasFeature ?feature .
+  ?feature a io:Feature .
+  ?feature time:hasTime ?timeEntity .
+  ?timeEntity a time:Instant .
+  ?timeEntity time:inXSDDateTimeStamp ?fecha .
+  
+  FILTER(
+    (?semestre = "2025-S1" && ?fecha >= "2025-01-01T00:00:00"^^xsd:dateTime && ?fecha < "2025-07-01T00:00:00"^^xsd:dateTime) ||
+    (?semestre = "2025-S2" && ?fecha >= "2025-07-01T00:00:00"^^xsd:dateTime && ?fecha < "2026-01-01T00:00:00"^^xsd:dateTime)
+  )
+}
+GROUP BY ?tipoInmueble ?semestre
+ORDER BY ?tipoInmueble ?semestre

@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "averagePricePerSquareMetre"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "averagePricePerSquareMetre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "74.41274"
+        }
+      }
+    ]
+  },
+  "query_id": "Q002",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

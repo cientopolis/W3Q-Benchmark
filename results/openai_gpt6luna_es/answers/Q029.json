@@ -1,0 +1,22 @@
+{
+  "head": {
+    "vars": [
+      "inmobiliaria"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        }
+      }
+    ]
+  },
+  "query_id": "Q029",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

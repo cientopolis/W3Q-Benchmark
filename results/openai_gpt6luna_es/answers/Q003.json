@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "pricePerM2DifferenceUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "pricePerM2DifferenceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "-167.46096801757812"
+        }
+      }
+    ]
+  },
+  "query_id": "Q003",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

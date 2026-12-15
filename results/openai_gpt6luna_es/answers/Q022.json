@@ -1,0 +1,28 @@
+{
+  "head": {
+    "vars": [
+      "epoca",
+      "cantidadAvisos"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "epoca": {
+          "type": "literal",
+          "value": "verano"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "53"
+        }
+      }
+    ]
+  },
+  "query_id": "Q022",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

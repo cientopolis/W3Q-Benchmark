@@ -1,0 +1,43 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?realEstateType ( ( (?avgPrice2024 - ?avgPrice2023) / ?avgPrice2023 ) * 100 AS ?percentageChange )
+WHERE {
+  VALUES ?realEstateType { io:Apartment io:Condominium io:CondominiumUnit io:Farm io:House io:Hotel io:Land io:ParkingLot io:Store io:Warehouse }
+
+  {
+    SELECT ?realEstateType (AVG(?priceValue) AS ?avgPrice2023)
+    WHERE {
+      ?re a ?realEstateType .
+      ?re io:hasFeature ?priceFeature2023 .
+      ?priceFeature2023 a io:BasePrice .
+      ?priceFeature2023 io:hasPriceValue ?priceSpec2023 .
+      ?priceSpec2023 gr:hasCurrency "USD" .
+      ?priceSpec2023 gr:hasCurrencyValue ?priceValue .
+      ?priceFeature2023 io:hasTime ?time2023 .
+      ?time2023 time:inXSDDateTimeStamp ?date2023 .
+      FILTER ( ?date2023 >= "2023-09-10T00:00:00-03:00"^^xsd:dateTime && ?date2023 <= "2023-12-09T23:59:59-03:00"^^xsd:dateTime )
+    }
+    GROUP BY ?realEstateType
+  }
+
+  {
+    SELECT ?realEstateType (AVG(?priceValue) AS ?avgPrice2024)
+    WHERE {
+      ?re a ?realEstateType .
+      ?re io:hasFeature ?priceFeature2024 .
+      ?priceFeature2024 a io:BasePrice .
+      ?priceFeature2024 io:hasPriceValue ?priceSpec2024 .
+      ?priceSpec2024 gr:hasCurrency "USD" .
+      ?priceSpec2024 gr:hasCurrencyValue ?priceValue .
+      ?priceFeature2024 io:hasTime ?time2024 .
+      ?time2024 time:inXSDDateTimeStamp ?date2024 .
+      FILTER ( ?date2024 >= "2024-09-10T00:00:00-03:00"^^xsd:dateTime && ?date2024 <= "2024-12-09T23:59:59-03:00"^^xsd:dateTime )
+    }
+    GROUP BY ?realEstateType
+  }
+}
+ORDER BY DESC(?percentageChange)
+LIMIT 1

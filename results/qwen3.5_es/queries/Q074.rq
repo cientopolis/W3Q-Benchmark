@@ -1,0 +1,46 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?locality (AVG(?surfaceValue) AS ?avgSurface) (COUNT(DISTINCT ?landProperty) AS ?propertyCount)
+WHERE {
+  ?landProperty a io:Land .
+  
+  OPTIONAL {
+    ?landProperty io:hasFeature ?totalSurface .
+    ?totalSurface rdf:type io:TotalSurface ;
+                  io:hasSurfaceValue ?sizeSpec .
+    ?sizeSpec gr:value ?surfaceValueLiteral .
+    FILTER (?surfaceValueLiteral != "")
+    BIND(xsd:float(?surfaceValueLiteral) AS ?surfaceValue)
+  }
+  
+  OPTIONAL {
+    ?landProperty io:hasFeature ?addressFeature .
+    ?addressFeature io:hasAddressValue ?postalAddress .
+    ?postalAddress io:town ?townLocality .
+    
+    BIND(IF(BOUND(?townLocality), STR(?townLocality), NULL) AS ?localityNode1)
+  }
+  
+  OPTIONAL {
+    ?landProperty rec:includes ?region .
+    FILTER (?region rdf:type ter:Region && STRAFTER(STR(?region), "http://sw.cientopolis.org/inmontology/ter#Locality") != "")
+    
+    BIND(IF(BOUND(?region) && STRAFTER(STR(?region), "http://sw.cientopolis.org/inmontology/ter#Locality") != "", ?region, NULL) AS ?localityNode2)
+  }
+  
+  FILTER EXISTS {
+    OPTIONAL {
+      ?landProperty io:hasFeature ?totalSurface .
+      ?totalSurface rdf:type io:TotalSurface ;
+                    io:hasSurfaceValue ?sizeSpec .
+      ?sizeSpec gr:value ?surfaceValueLiteral .
+      BIND(xsd:float(?surfaceValueLiteral) AS ?surfaceValue)
+    }
+    
+    OPTIONAL

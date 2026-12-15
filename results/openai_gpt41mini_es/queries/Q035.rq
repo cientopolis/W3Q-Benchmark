@@ -1,0 +1,48 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <https://karlhammar.com/owl2oas/o2o.owl#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?listing ?priceValue ?type WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refDate)
+  BIND("P3M"^^xsd:duration AS ?activityWindow)
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature ;
+           io:hasFeature ?typeFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  ?typeFeature a io:RealEstateFeature ;
+               a ?type .
+  FILTER(?type != io:Feature && ?type != io:BasePrice && ?type != io:RealEstateFeature)
+
+  ?priceFeature io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= xsd:dateTime(?refDate) - xsd:duration(?activityWindow) && ?obsDate <= ?refDate)
+
+  {
+    SELECT ?type (AVG(?priceValue) AS ?meanPrice) (STDDEV(?priceValue) AS ?stdDevPrice) WHERE {
+      ?l a pronto:RealEstateListing ;
+         io:hasFeature ?pf ;
+         io:hasFeature ?tf .
+      ?pf a io:BasePrice ;
+          io:hasPriceValue ?ps .
+      ?ps gr:hasCurrency "USD" ;
+          gr:hasCurrencyValue ?priceValue .
+      ?tf a io:RealEstateFeature ;
+          a ?type .
+      FILTER(?type != io:Feature && ?type != io:BasePrice && ?type != io:RealEstateFeature)
+
+      ?pf io:hasTime ?t .
+      ?t time:inXSDDateTimeStamp ?d .
+      FILTER(?d >= xsd:dateTime(?refDate) - xsd:duration(?activityWindow) && ?d <= ?refDate)
+    }
+    GROUP BY ?type
+  }
+
+  FILTER(ABS(?priceValue - ?meanPrice) > ?stdDevPrice)
+}
+ORDER BY ?type ?listing

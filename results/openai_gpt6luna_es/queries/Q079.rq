@@ -1,0 +1,34 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?period ?listingCount
+WHERE {
+  {
+    SELECT ("ahora" AS ?period) (COUNT(DISTINCT ?listing) AS ?listingCount)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:Price ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?observedAt .
+      FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+    }
+  }
+  UNION
+  {
+    SELECT ("2023" AS ?period) (COUNT(DISTINCT ?listing) AS ?listingCount)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:Price ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?observedAt .
+      FILTER(?observedAt >= "2023-01-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?observedAt < "2024-01-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+    }
+  }
+}

@@ -1,0 +1,40 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT DISTINCT ?company WHERE {
+  {
+    SELECT (GROUP_CONCAT(DISTINCT ?companyId; separator=",") AS ?companies)
+      WHERE {
+        {
+          SELECT ?listing ?companyId ?firstPriceVal ?lastPriceVal
+            WHERE {
+              ?listing a pronto:RealEstateListing ;
+                       io:hasFeature ?price .
+              
+              # Get price observation with USD currency within activity window (Feb-May 2026)
+              ?price io:hasValue ?spec ;
+                     time:hasTime ?timeVal .
+              ?spec gr:hasCurrency "USD"^^xsd:string ;
+                    gr:hasCurrencyValue ?currPriceVal .
+              
+              # Filter for activity window (Feb-May 2026) and USD currency
+              FILTER (?currPriceVal != null && 
+                      time:inXSDDateTimeStamp(?timeVal) <= "2026-05-01T00:00:00"^^xsd:dateTimeStamp &&
+                      time:inXSDDateTimeStamp(?timeVal) >= "2026-02-01T00:00:00"^^xsd:dateTimeStamp) .
+              
+              # Get company from listing (via curator or creator if available)
+              OPTIONAL { ?listing sioc:has_creator ?company }
+            }
+          GROUP BY ?companyId
+        }
+      }
+  }
+}

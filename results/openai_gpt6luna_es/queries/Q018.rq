@@ -1,0 +1,56 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?pricePerSqm) AS ?meanUSDPerSqm)
+WHERE {
+  VALUES ?laPlata {
+    <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>
+    <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+  }
+  BIND("2026-02-01T00:00:00-03:00"^^xsd:dateTime AS ?windowStart)
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?windowEnd)
+  BIND("<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.968545 -34.900609, -57.975368 -34.906276, -57.96833 -34.911273, -57.961807 -34.905572, -57.968545 -34.900609))"^^geo:wktLiteral AS ?polygon)
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?priceFeature .
+  ?property a io:Apartment ;
+            io:hasRealEstateFeature ?ageFeature, ?surfaceFeature, ?addressFeature .
+  ?ageFeature a io:PropertyAge ;
+              io:hasLiteralValue ?age .
+  FILTER(xsd:decimal(?age) >= 30 && xsd:decimal(?age) <= 40)
+  ?property pronto:has_number_of_rooms ?rooms .
+  FILTER(xsd:integer(?rooms) = 2)
+  ?surfaceFeature a io:TotalSurface ;
+                  io:hasSurfaceValue ?surfaceSpec .
+  ?surfaceSpec gr:hasValue ?area .
+  FILTER(xsd:decimal(?area) > 0)
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality ?laPlata .
+  ?property geo:hasGeometry/geo:asWKT ?propertyWKT .
+  FILTER(geof:sfWithin(?propertyWKT, ?polygon))
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?price .
+  FILTER(?observedAt >= ?windowStart && ?observedAt <= ?windowEnd)
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?newerPriceFeature .
+    ?newerPriceFeature a io:BasePrice ;
+                       io:hasPriceValue ?newerPriceSpec ;
+                       io:hasTime/time:inXSDDateTimeStamp ?newerObservedAt .
+    FILTER(?newerObservedAt > ?observedAt && ?newerObservedAt <= ?windowEnd)
+  }
+  BIND(xsd:decimal(?price) / xsd:decimal(?area) AS ?pricePerSqm)
+}

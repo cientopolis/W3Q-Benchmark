@@ -1,0 +1,22 @@
+{
+  "head": {
+    "vars": [
+      "propertyType",
+      "areaRange",
+      "roomsRange",
+      "ageRange",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q080",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[RANGE_VIOLATION] ?roomsFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Feature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?areaValueFeature is explicitly typed as ['http://sw.cientopolis.org/pronto#SizeSpecification'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)"
+  ]
+}

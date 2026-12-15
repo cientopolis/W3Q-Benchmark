@@ -1,0 +1,29 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?period (AVG(?priceUSD) AS ?avgPriceUSD)
+WHERE {
+  VALUES ?period (?startYear) {
+    "October-December 2024" 2024
+    "October-December 2025" 2025
+  }
+
+  OPTIONAL {
+    SELECT (IF(?year = 2024, "October-December 2024", "October-December 2025") AS ?period) 
+           (AVG(?priceUSD) AS ?avgPriceUSD)
+    WHERE {
+      {
+        ?listing a io:BasePrice ;
+                 time:hasTime [time:inXSDDateTimeStamp ?date] .
+
+        FILTER (?year = 2024 && YEAR(?date) >= 10 && MONTH(?date) <= 12) || 
+               (?year = 2025 && YEAR(?date) >= 10 && MONTH(?date) <= 12)
+        
+        ?listing io:hasPriceValue [gr:hasCurrency "USD" ; gr:hasCurrencyValue ?priceUSD] .
+
+      }
+    }
+  }
+}

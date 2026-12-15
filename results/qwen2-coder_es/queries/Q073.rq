@@ -1,0 +1,29 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?zone (AVG(?price) AS ?avgPrice)
+WHERE {
+  VALUES ?zone {"hasta_300m" "de_300m_a_1km" "de_1km_a_3km"}
+  
+  ?listing io:hasRealEstateFeature ?realEstate .
+  ?realEstate a io:Apartment .
+  ?listing io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrencyValue ?price .
+  ?priceSpec gr:hasUnitOfMeasurement "USD" .
+  
+  ?listing io:hasRealEstateFeature ?location .
+  ?location a io:Address .
+  ?address io:hasAddressValue ?geoPoint .
+  ?geoPoint geo:wktLiteral ?wkt .
+  
+  BIND (geof:distance(?wkt, POINT(-57.9566035 -34.9228932), uom:metre) AS ?distance)
+  
+  FILTER (
+    (?zone = "hasta_300m" && ?distance <= 300) ||
+    (?zone = "de_300m_a_1km" && ?distance > 300 && ?distance <= 1000) ||
+    (?zone = "de_1km_a_3km" && ?distance > 1000 && ?distance <= 3000)
+  )
+}
+GROUP BY ?zone

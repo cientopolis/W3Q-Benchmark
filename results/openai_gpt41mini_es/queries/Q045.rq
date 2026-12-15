@@ -1,0 +1,16 @@
+PREFIX pronto: <https://karlhammar.com/owl2oas/o2o.owl#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?site (COUNT(DISTINCT ?realEstate) AS ?numProperties)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature ;
+           sioc:has_space ?site .
+  ?feature a io:RealEstateFeature ;
+           io:hasRealEstateFeature ?realEstate .
+  ?realEstate a rec:RealEstate ;
+              io:hasRealEstateFeature/io:hasAddressValue/io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+}
+GROUP BY ?site
+HAVING (COUNT(DISTINCT ?realEstate) > 10)

@@ -1,0 +1,14 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?listing ?price ?date
+WHERE {
+  ?listing a io:RealEstateListing ;
+            io:hasPriceValue ?priceSpec .
+  ?priceSpec a gr:UnitPriceSpecification ;
+              gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?price ;
+              gr:hasTime ?time .
+  FILTER(?time >= xsd:dateTime("2023-12-12T00:00:00Z") && ?time <= xsd:dateTime("2024-03-12T23:59:59Z"))
+}

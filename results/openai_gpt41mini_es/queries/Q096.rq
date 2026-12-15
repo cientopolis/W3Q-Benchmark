@@ -1,0 +1,57 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?type ?areaRange ?roomsRange ?ageRange (COUNT(DISTINCT ?property) AS ?count)
+WHERE {
+  ?property a rec:RealEstate ;
+            io:hasRealEstateFeature ?areaFeature, ?ageFeature ;
+            pronto:has_number_of_rooms ?rooms ;
+            a ?type ;
+            rec:locatedIn ?region .
+  
+  ?region a ter:Region ;
+          rdfs:label ?regionLabel .
+  FILTER(CONTAINS(LCASE(?regionLabel), "casco urbano platense"))
+  
+  FILTER(?type IN (io:Apartment, io:House, io:CondominiumUnit, io:Store, io:Warehouse, io:Land))
+  
+  ?areaFeature a io:TotalSurface ;
+               io:hasSurfaceValue ?areaValue .
+  ?areaValue gr:hasValue ?areaLiteral .
+  BIND(xsd:decimal(?areaLiteral) AS ?area)
+  
+  ?ageFeature a io:PropertyAge ;
+              io:hasLiteralValue ?ageLiteral .
+  BIND(xsd:integer(?ageLiteral) AS ?age)
+  
+  BIND(
+    IF(?area < 50, "<50",
+      IF(?area < 100, "50-99",
+        IF(?area < 150, "100-149",
+          IF(?area < 200, "150-199", "200+")
+        )
+      )
+    ) AS ?areaRange
+  )
+  
+  BIND(
+    IF(?rooms = 1, "1",
+      IF(?rooms = 2, "2", "3+")
+    ) AS ?roomsRange
+  )
+  
+  BIND(
+    IF(?age <= 5, "0-5",
+      IF(?age <= 10, "6-10",
+        IF(?age <= 20, "11-20", "20+")
+      )
+    ) AS ?ageRange
+  )
+}
+GROUP BY ?type ?areaRange ?roomsRange ?ageRange
+ORDER BY DESC(?count)
+LIMIT 1

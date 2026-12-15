@@ -1,0 +1,46 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+
+SELECT (AVG(?pricePerM2) AS ?avgPricePerM2USD)
+WHERE {
+  BIND("POINT(-57.856544 -34.9916103)"^^geo:wktLiteral AS ?refPoint)
+
+  ?realEstate a io:Land .
+
+  ?realEstate io:hasRealEstateFeature ?totalSurfaceFeature .
+  ?totalSurfaceFeature a io:TotalSurface .
+  ?totalSurfaceFeature io:hasSurfaceValue ?sizeSpec .
+  ?sizeSpec gr:hasValue ?surfaceValue .
+  ?sizeSpec gr:hasUnitOfMeasurement ?surfaceUnit .
+
+  FILTER(?surfaceValue >= 300 && ?surfaceValue <= 500)
+  FILTER(?surfaceUnit = "m2")
+
+  ?realEstate geo:hasGeometry ?geom .
+  ?geom geo:asWKT ?wkt .
+
+  FILTER(geof:distance(?wkt, ?refPoint, uom:metre) <= 500)
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature ;
+           io:hasFeature ?realEstateFeature .
+  ?realEstateFeature a io:RealEstateFeature ;
+                     io:hasValue ?realEstate .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+
+  ?priceFeature io:hasTime ?timeInstant .
+  ?timeInstant a time:Instant ;
+               time:inXSDDateTimeStamp ?obsTime .
+  FILTER(?obsTime >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsTime <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  BIND((?priceValue / ?surfaceValue) AS ?pricePerM2)
+}

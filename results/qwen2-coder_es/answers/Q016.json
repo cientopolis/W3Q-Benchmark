@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q016",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Encountered \" <Q_IRI_REF> \"<http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> \"\" at line 7, column 19.\nWas expecting:\n    \"{\" ...\n    ",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'V'  (at char 193), (line:7, col:3)"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "zone",
+      "avgPricePerM2USD"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q073",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#includes>"
+  ]
+}

@@ -1,0 +1,51 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT ?propertyType ?areaRange ?roomRange ?ageRange (COUNT(DISTINCT ?property) AS ?propertyCount)
+WHERE {
+  {
+    SELECT DISTINCT ?property ?propertyType ?areaRange ?roomRange ?ageRange
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property .
+      ?property a ?propertyType ;
+                io:hasRealEstateFeature ?totalSurfaceFeature, ?ageFeature ;
+                rec:locatedIn ?location .
+      VALUES ?propertyType {
+        io:Apartment io:Condominium io:CondominiumUnit io:Farm io:House
+        io:Hotel io:Land io:ParkingLot io:Store io:Warehouse
+      }
+      ?location (ter:locatedIn)* <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata> .
+      ?totalSurfaceFeature a io:TotalSurface ;
+                           io:hasSurfaceValue ?areaSpec .
+      ?areaSpec gr:hasValue ?area .
+      ?ageFeature a io:PropertyAge ;
+                  io:hasLiteralValue ?age .
+      ?property pronto:has_number_of_rooms ?rooms .
+      BIND(
+        IF(?area < 50, "less than 50 m²",
+          IF(?area < 100, "50 to less than 100 m²",
+            IF(?area < 150, "100 to less than 150 m²",
+              IF(?area < 200, "150 to less than 200 m²", "200 m² or more"))))
+        AS ?areaRange
+      )
+      BIND(
+        IF(?rooms = 1, "1 room",
+          IF(?rooms = 2, "2 rooms", "3 or more rooms"))
+        AS ?roomRange
+      )
+      BIND(
+        IF(?age <= 5, "0–5 years",
+          IF(?age <= 10, "6–10 years",
+            IF(?age <= 20, "11–20 years", "more than 20 years")))
+        AS ?ageRange
+      )
+    }
+  }
+}
+GROUP BY ?propertyType ?areaRange ?roomRange ?ageRange
+ORDER BY DESC(?propertyCount)
+LIMIT 1

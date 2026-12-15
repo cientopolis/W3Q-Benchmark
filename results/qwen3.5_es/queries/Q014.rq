@@ -1,0 +1,22 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT DISTINCT ?property ?addressValue WHERE {
+  ?property a rec:RealEstate ;
+            io:hasFeature ?undividedLotFeature .
+  
+  ?undividedLotFeature a io:UndividedLot .
+  
+  OPTIONAL {
+    ?property io:hasAddressValue ?postalAddress .
+    ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+    ?postalAddress io:address ?addressValue .
+  }
+  
+  OPTIONAL {
+    ?property rec:includes ?region .
+    ?region ter:locatedIn <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata> .
+  }
+}

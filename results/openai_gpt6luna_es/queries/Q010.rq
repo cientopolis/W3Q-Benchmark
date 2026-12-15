@@ -1,0 +1,58 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?municipality (AVG(?latestPrice) AS ?averagePriceUSD)
+WHERE {
+  VALUES (?municipality ?municipalityIRI) {
+    ("Berisso" <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires>)
+    ("La Plata" <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>)
+  }
+
+  {
+    SELECT ?municipality ?listing ?latestPrice
+    WHERE {
+      VALUES (?municipality ?municipalityIRI) {
+        ("Berisso" <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires>)
+        ("La Plata" <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>)
+      }
+
+      ?property a io:Apartment ;
+                io:hasRealEstateFeature ?addressFeature .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?address .
+      ?address io:municipality ?municipalityIRI .
+
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?observedAt .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?price .
+
+      FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+             ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?laterPriceFeature .
+        ?laterPriceFeature a io:BasePrice ;
+                           io:hasPriceValue ?laterPriceSpec ;
+                           io:hasTime ?laterInstant .
+        ?laterInstant time:inXSDDateTimeStamp ?laterObservedAt .
+        ?laterPriceSpec gr:hasCurrency "USD" .
+        FILTER(?laterObservedAt > ?observedAt &&
+               ?laterObservedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+      }
+
+      BIND(?price AS ?latestPrice)
+    }
+  }
+}
+GROUP BY ?municipality
+HAVING(COUNT(?latestPrice) > 0)

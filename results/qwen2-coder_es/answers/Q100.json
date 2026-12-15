@@ -1,0 +1,28 @@
+{
+  "head": {
+    "vars": [
+      "averageTimeOnMarket"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "averageTimeOnMarket": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q100",
+  "category": "ok",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

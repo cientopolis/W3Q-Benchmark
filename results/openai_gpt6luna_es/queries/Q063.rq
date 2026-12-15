@@ -1,0 +1,35 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?tipo (COUNT(DISTINCT ?inmueble) AS ?cantidad)
+WHERE {
+  VALUES (?tipo ?clase) {
+    ("casas" io:House)
+    ("departamentos" io:Apartment)
+  }
+  ?inmueble a ?clase ;
+            io:hasRealEstateFeature ?direccion .
+  ?direccion a io:Address ;
+             io:hasAddressValue ?valorDireccion .
+  ?valorDireccion io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble ;
+         io:hasListingFeature ?precio .
+  ?precio a io:BasePrice ;
+          io:hasPriceValue ?especificacion ;
+          io:hasTime ?instante .
+  ?instante time:inXSDDateTimeStamp ?fecha .
+  ?especificacion gr:hasCurrencyValue ?monto ;
+                  gr:hasCurrency "USD" .
+
+  FILTER(?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+         ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime)
+}
+GROUP BY ?tipo
+ORDER BY DESC(?cantidad) ?tipo

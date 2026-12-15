@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q096",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Encountered \" \"group\" \"GROUP \"\" at line 42, column 3.\nWas expecting one of:\n    \"{\" ...\n    \"}\" ...\n    \"optional\" ...\n    \"graph\" ...\n    \"minus\" ...\n    \"filter\" ...\n    \"bind\" ...\n    \"service\" ...\n    \"values\" ...\n    <VAR1> ...\n    <VAR2> ...\n    <Q_IRI_REF> ...\n    <PNAME_LN> ...\n    <PNAME_NS> ...\n    <STRING_LITERAL1> ...\n    <STRING_LITERAL2> ...\n    <STRING_LITERAL_LONG1> ...\n    <STRING_LITERAL_LONG2> ...\n    <INTEGER> ...\n    <DECIMAL> ...\n    <DOUBLE> ...\n    <INTEG",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'G'  (at char 1692), (line:42, col:3)"
+  ]
+}

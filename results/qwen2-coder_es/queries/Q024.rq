@@ -1,0 +1,13 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?realEstate
+WHERE {
+  VALUES ?point "POINT(-57.935726 -34.923507)"^^geo:wktLiteral
+  VALUES ?distance 150
+
+  ?realEstate io:hasGeometry ?geometry .
+  FILTER (geof:sfWithin(?geometry, ?point, ?distance))
+}

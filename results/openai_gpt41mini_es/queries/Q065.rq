@@ -1,0 +1,19 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT (AVG(?surfaceValue) AS ?averageLandSurface)
+WHERE {
+  ?realEstate a io:Land ;
+              io:hasRealEstateFeature ?landSurfaceFeature ;
+              io:hasRealEstateFeature ?addressFeature .
+  ?landSurfaceFeature a io:LandSurface ;
+                      io:hasSurfaceValue ?sizeSpec .
+  ?sizeSpec a pronto:SizeSpecification ;
+            pronto:has_value_numeric ?surfaceValue .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:neighborhood ?neighborhood .
+  ?neighborhood a io:PopularNeighborhood .
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+}

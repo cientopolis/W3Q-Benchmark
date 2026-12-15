@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "inmobiliaria"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q029",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_CLASS] Class not found in ontology: <https://karlhammar.com/owl2oas/o2o.owl#RealEstateListing>"
+  ]
+}

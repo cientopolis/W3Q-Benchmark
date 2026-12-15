@@ -1,0 +1,26 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?terreno ?esRegular
+WHERE {
+  ?terreno a io:Land ;
+           io:hasRealEstateFeature ?direccion .
+  ?direccion a io:Address ;
+             io:hasAddressValue ?valorDireccion .
+  ?valorDireccion io:neighborhood ?barrio .
+  ?barrio a io:Neighborhood .
+  FILTER EXISTS {
+    ?barrio a ter:PopularNeighborhood .
+  }
+  BIND(
+    IF(
+      EXISTS {
+        ?terreno io:hasRealEstateFeature ?forma .
+        ?forma a io:IrregularLot .
+      },
+      false,
+      true
+    ) AS ?esRegular
+  )
+}

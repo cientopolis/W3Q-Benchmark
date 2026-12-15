@@ -1,0 +1,29 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?listing ?priceValue ?currency ?observationDate WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?basePrice .
+  
+  OPTIONAL {
+    ?basePrice a io:BasePrice ;
+                gr:hasCurrency "USD"^^xsd:string ;
+                gr:hasCurrencyValue ?priceValue ;
+                time:inXSDDateTimeStamp ?observationDate .
+    
+    BIND(?priceValue AS ?value)
+  }
+  
+  FILTER (STRSTARTS(STR(?observationDate), "2023-10") || 
+          STRSTARTS(STR(?observationDate), "2024-01"))
+}

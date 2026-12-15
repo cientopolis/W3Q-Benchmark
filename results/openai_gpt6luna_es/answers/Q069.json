@@ -1,0 +1,46 @@
+{
+  "head": {
+    "vars": [
+      "region"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "region": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        }
+      },
+      {
+        "region": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        }
+      },
+      {
+        "region": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        }
+      },
+      {
+        "region": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "region": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      }
+    ]
+  },
+  "query_id": "Q069",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

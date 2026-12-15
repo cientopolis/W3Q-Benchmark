@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?date ?price
+WHERE {
+  ?listing a io:Apartment ;
+           io:hasRealEstateFeature ?address ;
+           io:hasPriceValue ?priceSpec .
+  ?address io:municipality <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> .
+  ?priceSpec a gr:UnitPriceSpecification ;
+             gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?price ;
+             gr:hasTime ?time .
+  FILTER(?time >= xsd:dateTime("2026-02-01T00:00:00-03:00") && ?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+}

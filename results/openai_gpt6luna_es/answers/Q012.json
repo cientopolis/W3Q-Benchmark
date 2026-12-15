@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "diferenciaPrecioPorM2"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "diferenciaPrecioPorM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q012",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 3,
+  "validation_errors": []
+}

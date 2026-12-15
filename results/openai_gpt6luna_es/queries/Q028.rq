@@ -1,0 +1,31 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?localidad (COUNT(DISTINCT ?inmueble) AS ?cantidad)
+WHERE {
+  ?inmueble a rec:RealEstate ;
+            io:hasRealEstateFeature ?antiguedad ;
+            io:hasRealEstateFeature ?direccion .
+  ?antiguedad a io:PropertyAge ;
+              io:hasLiteralValue ?edad .
+  FILTER(xsd:decimal(?edad) = 0)
+
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble ;
+         io:hasListingFeature ?precio .
+  ?precio a io:BasePrice ;
+          io:hasTime/time:inXSDDateTimeStamp ?fecha .
+  FILTER(?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+         ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+  ?direccion a io:Address ;
+             io:hasAddressValue ?valorDireccion .
+  ?valorDireccion io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                  io:town ?localidad .
+}
+GROUP BY ?localidad
+HAVING(COUNT(DISTINCT ?inmueble) >= 5)

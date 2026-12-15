@@ -1,0 +1,18 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+
+SELECT ?town (MAX(?landSurfaceValue) AS ?maxSurface)
+WHERE {
+  ?realEstate a io:Land .
+  ?realEstate io:hasRealEstateFeature ?surfaceFeature .
+  ?surfaceFeature a io:LandSurface .
+  ?surfaceFeature io:hasSurfaceValue ?sizeSpec .
+  ?sizeSpec gr:hasValue ?landSurfaceValue .
+  
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?postalAddress .
+  ?postalAddress io:town ?town .
+}
+GROUP BY ?town
+ORDER BY DESC(?maxSurface)
+LIMIT 1

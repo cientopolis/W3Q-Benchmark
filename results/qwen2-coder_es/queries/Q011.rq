@@ -1,0 +1,7 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?departmentName WHERE {
+  ?department a ter:Department ;
+    rdfs:label "La Plata"@es .
+}

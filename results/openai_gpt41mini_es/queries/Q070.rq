@@ -1,0 +1,28 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+
+SELECT ?delegacion (COUNT(DISTINCT ?inmueble) AS ?cantidadInmuebles)
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refDate)
+  BIND("2026-02-01T00:00:00-03:00"^^xsd:dateTime AS ?startDate)
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?endDate)
+
+  ?inmueble a rec:RealEstate .
+  ?inmueble rec:includes ?feature .
+  ?feature a io:Address .
+  ?feature io:hasAddressValue ?postalAddress .
+  ?postalAddress io:town ?delegacion .
+  ?postalAddress io:municipality ter:Departamento_06441_La_Plata .
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?listingFeature .
+  ?listingFeature io:hasTime ?timeEntity .
+  ?timeEntity time:inXSDDateTimeStamp ?listingDate .
+  ?listingFeature io:hasValue ?inmueble .
+  FILTER(?listingDate >= ?startDate && ?listingDate <= ?endDate)
+}
+GROUP BY ?delegacion
+HAVING (COUNT(DISTINCT ?inmueble) > 5)

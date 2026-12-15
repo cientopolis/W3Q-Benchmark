@@ -1,0 +1,28 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?age) AS ?averageAge) WHERE {
+  ?property a io:Apartment ;
+            rec:includes ?space .
+  
+  OPTIONAL {
+    ?feature io:hasRealEstateFeature ?property ;
+             io:PropertyAge ;
+             io:hasLiteralValue ?age .
+  }
+
+  FILTER EXISTS {
+    ?address a io:PostalAddress ;
+             io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+    
+    OPTIONAL {
+      ?property rec:includes ?space2 .
+      ?space2 ter:locatedIn ?region .
+      
+      FILTER (?region = <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>)
+    }
+  }
+
+}

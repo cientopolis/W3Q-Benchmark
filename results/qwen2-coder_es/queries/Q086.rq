@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?localidad (COUNT(?listing) AS ?ofertas)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+             io:hasTime [ time:inXSDDateTimeStamp ?timestamp ] ;
+             sioc:about ?space .
+  ?space rec:locatedIn ?localidad .
+  FILTER (?timestamp >= "2026-01-01T00:00:00-03:00"^^xsd:dateTime && ?timestamp <= "2026-07-31T23:59:59-03:00"^^xsd:dateTime)
+  FILTER (?localidad = <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>)
+}
+GROUP BY ?localidad
+ORDER BY DESC(?ofertas)
+LIMIT 3

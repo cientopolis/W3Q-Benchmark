@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q003",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Encountered \" \"union\" \"UNION \"\" at line 48, column 3.\nWas expecting one of:\n    \"(\" ...\n    \"{\" ...\n    \"}\" ...\n    \"[\" ...\n    \".\" ...\n    <NIL> ...\n    <ANON> ...\n    \"optional\" ...\n    \"graph\" ...\n    \"minus\" ...\n    \"filter\" ...\n    \"true\" ...\n    \"false\" ...\n    \"bind\" ...\n    \"service\" ...\n    \"values\" ...\n    <Q_IRI_REF> ...\n    <PNAME_NS> ...\n    <PNAME_LN> ...\n    <BLANK_NODE_LABEL> ...\n    <VAR1> ...\n    <VAR2> ...\n    <INTEGER> ...\n    <INTEGER_POSITIVE> ...\n    <INTE",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'U'  (at char 1817), (line:48, col:3)"
+  ]
+}

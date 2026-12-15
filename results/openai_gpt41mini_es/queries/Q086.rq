@@ -1,0 +1,32 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT ?locality (COUNT(DISTINCT ?realEstate) AS ?offerCount)
+WHERE {
+  ?realEstate a rec:RealEstate .
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?postalAddress .
+  ?postalAddress io:town ?locality .
+  ?locality a ter:Locality .
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasListingFeature ?listingFeature ;
+           gr:includes ?realEstate .
+  ?listingFeature a io:ListingFeature .
+  
+  FILTER EXISTS {
+    ?listingFeature io:hasTime ?timeEntity .
+    ?timeEntity time:inXSDDateTimeStamp ?timeInstant .
+    FILTER (?timeInstant >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?timeInstant <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  }
+}
+GROUP BY ?locality
+ORDER BY DESC(?offerCount)
+LIMIT 3

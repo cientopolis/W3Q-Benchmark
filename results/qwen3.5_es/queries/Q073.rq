@@ -1,0 +1,55 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <https://w3id.org/rec/core/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT 
+  (IF(?dist <= 300, ?avg_ppm_0to300, NULL) AS zone_0_to_300_avg_price_per_m2),
+  (IF(?dist > 300 && ?dist <= 1000, ?avg_ppm_300to1000, NULL) AS zone_300_to_1000_avg_price_per_m2),
+  (IF(?dist > 1000 && ?dist <= 3000, ?avg_ppm_1000to3000, NULL) AS zone_1000_to_3000_avg_price_per_m2)
+
+WHERE {
+  BIND("POINT(-57.9566035 -34.9228932)"^^geo:wktLiteral AS ?refGeom)
+  
+  OPTIONAL {
+    SELECT DISTINCT (ofn:round(?dist, -2)) AS ?zone_dist WHERE {
+      ?apartment a io:Apartment ;
+                 rec:includes ?geoObj .
+      
+      OPTIONAL { ?geoObj geo:hasGeometry ?geom }
+      
+      FILTER EXISTS {
+        ?listing a pronto:RealEstateListing ;
+                  io:includes ?apartment .
+        
+        OPTIONAL { 
+          ?listing io:hasFeature ?priceFeat .
+          
+          FILTER (?priceFeat a gr:PriceSpecification)
+          
+          OPTIONAL { ?priceFeat time:inXSDDateTimeStamp ?obsTime }
+          
+          BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refDate)
+          FILTER (?obsTime <= ?refDate && ?obsTime >= (YEAR(?refDate)-1)/4/12+?monthOfYear(?refDate))
+          
+          OPTIONAL { 
+            SELECT DISTINCT ?listing ?priceFeat WHERE {
+              ?listing io:hasFeature ?priceFeat .
+              
+              FILTER (?priceFeat a gr:PriceSpecification ;
+                      gr:hasCurrencyValue "USD"^^xsd:string)
+              
+              OPTIONAL { ?priceFeat time:inXSDDateTimeStamp ?obsTime }
+            }
+          }
+        }
+        
+        OPTIONAL {
+          SELECT DISTINCT (ofn:value(?surfaceSpec)) AS ?area WHERE {
+            ?apartment io:hasFeature ?surfaceFeat .
+            
+            FILTER (?surface

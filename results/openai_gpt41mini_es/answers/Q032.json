@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q032",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Encountered \" \"UNDEF\" \"UNDEF \"\" at line 46, column 81.\nWas expecting one of:\n    \"(\" ...\n    \"!\" ...\n    \"+\" ...\n    \"-\" ...\n    \"not\" ...\n    \"exists\" ...\n    \"str\" ...\n    \"lang\" ...\n    \"langmatches\" ...\n    \"datatype\" ...\n    \"bound\" ...\n    \"sameTerm\" ...\n    <IS_IRI> ...\n    \"isBlank\" ...\n    \"isLiteral\" ...\n    \"isNumeric\" ...\n    \"coalesce\" ...\n    \"bnode\" ...\n    \"strdt\" ...\n    \"strlang\" ...\n    \"uuid\" ...\n    \"struuid\" ...\n    <IRI> ...\n    \"if\" ...\n    \"count\" ...\n  ",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found '{'  (at char 689), (line:18, col:3)"
+  ]
+}

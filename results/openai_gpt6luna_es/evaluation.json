@@ -1,0 +1,1348 @@
+{
+  "model": "openai_gpt6luna_es",
+  "gold_answers": "D:\\Documentos\\lucianaTanevitch-PhD\\benchmark\\answers",
+  "model_answers": "D:\\Documentos\\lucianaTanevitch-PhD\\generar query\\results\\openai_gpt6luna_es\\answers",
+  "model_metrics": "D:\\Documentos\\lucianaTanevitch-PhD\\generar query\\results\\openai_gpt6luna_es\\metrics",
+  "token_usage": {
+    "input_tokens_total": 1886643,
+    "output_tokens_total": 91903,
+    "queries_with_usage": 100,
+    "queries_without_usage": [],
+    "per_query": {
+      "Q001": {
+        "input_tokens": 20890,
+        "output_tokens": 703,
+        "attempt_count": 2
+      },
+      "Q002": {
+        "input_tokens": 21223,
+        "output_tokens": 1172,
+        "attempt_count": 2
+      },
+      "Q003": {
+        "input_tokens": 22047,
+        "output_tokens": 1912,
+        "attempt_count": 2
+      },
+      "Q004": {
+        "input_tokens": 21478,
+        "output_tokens": 1265,
+        "attempt_count": 2
+      },
+      "Q005": {
+        "input_tokens": 32088,
+        "output_tokens": 1626,
+        "attempt_count": 3
+      },
+      "Q006": {
+        "input_tokens": 20643,
+        "output_tokens": 629,
+        "attempt_count": 2
+      },
+      "Q007": {
+        "input_tokens": 34302,
+        "output_tokens": 3164,
+        "attempt_count": 3
+      },
+      "Q008": {
+        "input_tokens": 20992,
+        "output_tokens": 704,
+        "attempt_count": 2
+      },
+      "Q009": {
+        "input_tokens": 21115,
+        "output_tokens": 904,
+        "attempt_count": 2
+      },
+      "Q010": {
+        "input_tokens": 21469,
+        "output_tokens": 1295,
+        "attempt_count": 2
+      },
+      "Q011": {
+        "input_tokens": 10272,
+        "output_tokens": 224,
+        "attempt_count": 1
+      },
+      "Q012": {
+        "input_tokens": 32771,
+        "output_tokens": 2480,
+        "attempt_count": 3
+      },
+      "Q013": {
+        "input_tokens": 21249,
+        "output_tokens": 1196,
+        "attempt_count": 2
+      },
+      "Q014": {
+        "input_tokens": 20958,
+        "output_tokens": 421,
+        "attempt_count": 2
+      },
+      "Q015": {
+        "input_tokens": 32367,
+        "output_tokens": 1888,
+        "attempt_count": 3
+      },
+      "Q016": {
+        "input_tokens": 32330,
+        "output_tokens": 1610,
+        "attempt_count": 3
+      },
+      "Q017": {
+        "input_tokens": 21295,
+        "output_tokens": 1385,
+        "attempt_count": 2
+      },
+      "Q018": {
+        "input_tokens": 21790,
+        "output_tokens": 1650,
+        "attempt_count": 2
+      },
+      "Q019": {
+        "input_tokens": 10158,
+        "output_tokens": 445,
+        "attempt_count": 1
+      },
+      "Q020": {
+        "input_tokens": 34797,
+        "output_tokens": 4962,
+        "attempt_count": 3
+      },
+      "Q021": {
+        "input_tokens": 10298,
+        "output_tokens": 533,
+        "attempt_count": 1
+      },
+      "Q022": {
+        "input_tokens": 20637,
+        "output_tokens": 474,
+        "attempt_count": 2
+      },
+      "Q023": {
+        "input_tokens": 10177,
+        "output_tokens": 356,
+        "attempt_count": 1
+      },
+      "Q024": {
+        "input_tokens": 31408,
+        "output_tokens": 1048,
+        "attempt_count": 3
+      },
+      "Q025": {
+        "input_tokens": 20749,
+        "output_tokens": 764,
+        "attempt_count": 2
+      },
+      "Q026": {
+        "input_tokens": 10155,
+        "output_tokens": 319,
+        "attempt_count": 1
+      },
+      "Q027": {
+        "input_tokens": 21391,
+        "output_tokens": 1489,
+        "attempt_count": 2
+      },
+      "Q028": {
+        "input_tokens": 21045,
+        "output_tokens": 779,
+        "attempt_count": 2
+      },
+      "Q029": {
+        "input_tokens": 10143,
+        "output_tokens": 538,
+        "attempt_count": 1
+      },
+      "Q030": {
+        "input_tokens": 21016,
+        "output_tokens": 744,
+        "attempt_count": 2
+      },
+      "Q031": {
+        "input_tokens": 33690,
+        "output_tokens": 4033,
+        "attempt_count": 3
+      },
+      "Q032": {
+        "input_tokens": 31956,
+        "output_tokens": 2022,
+        "attempt_count": 3
+      },
+      "Q033": {
+        "input_tokens": 10279,
+        "output_tokens": 179,
+        "attempt_count": 1
+      },
+      "Q034": {
+        "input_tokens": 31000,
+        "output_tokens": 551,
+        "attempt_count": 3
+      },
+      "Q035": {
+        "input_tokens": 32577,
+        "output_tokens": 3304,
+        "attempt_count": 3
+      },
+      "Q036": {
+        "input_tokens": 10138,
+        "output_tokens": 223,
+        "attempt_count": 1
+      },
+      "Q037": {
+        "input_tokens": 10148,
+        "output_tokens": 140,
+        "attempt_count": 1
+      },
+      "Q038": {
+        "input_tokens": 20384,
+        "output_tokens": 112,
+        "attempt_count": 2
+      },
+      "Q039": {
+        "input_tokens": 10136,
+        "output_tokens": 316,
+        "attempt_count": 1
+      },
+      "Q040": {
+        "input_tokens": 10164,
+        "output_tokens": 848,
+        "attempt_count": 1
+      },
+      "Q041": {
+        "input_tokens": 20695,
+        "output_tokens": 515,
+        "attempt_count": 2
+      },
+      "Q042": {
+        "input_tokens": 10146,
+        "output_tokens": 536,
+        "attempt_count": 1
+      },
+      "Q043": {
+        "input_tokens": 20561,
+        "output_tokens": 406,
+        "attempt_count": 2
+      },
+      "Q044": {
+        "input_tokens": 10138,
+        "output_tokens": 205,
+        "attempt_count": 1
+      },
+      "Q045": {
+        "input_tokens": 10279,
+        "output_tokens": 245,
+        "attempt_count": 1
+      },
+      "Q046": {
+        "input_tokens": 10298,
+        "output_tokens": 331,
+        "attempt_count": 1
+      },
+      "Q047": {
+        "input_tokens": 10274,
+        "output_tokens": 366,
+        "attempt_count": 1
+      },
+      "Q048": {
+        "input_tokens": 20733,
+        "output_tokens": 425,
+        "attempt_count": 2
+      },
+      "Q049": {
+        "input_tokens": 10275,
+        "output_tokens": 183,
+        "attempt_count": 1
+      },
+      "Q050": {
+        "input_tokens": 21018,
+        "output_tokens": 776,
+        "attempt_count": 2
+      },
+      "Q051": {
+        "input_tokens": 10135,
+        "output_tokens": 147,
+        "attempt_count": 1
+      },
+      "Q052": {
+        "input_tokens": 20811,
+        "output_tokens": 676,
+        "attempt_count": 2
+      },
+      "Q053": {
+        "input_tokens": 32568,
+        "output_tokens": 2762,
+        "attempt_count": 3
+      },
+      "Q054": {
+        "input_tokens": 10143,
+        "output_tokens": 582,
+        "attempt_count": 1
+      },
+      "Q055": {
+        "input_tokens": 32067,
+        "output_tokens": 2010,
+        "attempt_count": 3
+      },
+      "Q056": {
+        "input_tokens": 10137,
+        "output_tokens": 421,
+        "attempt_count": 1
+      },
+      "Q057": {
+        "input_tokens": 10130,
+        "output_tokens": 586,
+        "attempt_count": 1
+      },
+      "Q058": {
+        "input_tokens": 10138,
+        "output_tokens": 186,
+        "attempt_count": 1
+      },
+      "Q059": {
+        "input_tokens": 20734,
+        "output_tokens": 660,
+        "attempt_count": 2
+      },
+      "Q060": {
+        "input_tokens": 10216,
+        "output_tokens": 980,
+        "attempt_count": 1
+      },
+      "Q061": {
+        "input_tokens": 10133,
+        "output_tokens": 150,
+        "attempt_count": 1
+      },
+      "Q062": {
+        "input_tokens": 21132,
+        "output_tokens": 868,
+        "attempt_count": 2
+      },
+      "Q063": {
+        "input_tokens": 21014,
+        "output_tokens": 777,
+        "attempt_count": 2
+      },
+      "Q064": {
+        "input_tokens": 10142,
+        "output_tokens": 203,
+        "attempt_count": 1
+      },
+      "Q065": {
+        "input_tokens": 10277,
+        "output_tokens": 193,
+        "attempt_count": 1
+      },
+      "Q066": {
+        "input_tokens": 20586,
+        "output_tokens": 377,
+        "attempt_count": 2
+      },
+      "Q067": {
+        "input_tokens": 21956,
+        "output_tokens": 2082,
+        "attempt_count": 2
+      },
+      "Q068": {
+        "input_tokens": 20740,
+        "output_tokens": 727,
+        "attempt_count": 2
+      },
+      "Q069": {
+        "input_tokens": 10227,
+        "output_tokens": 89,
+        "attempt_count": 1
+      },
+      "Q070": {
+        "input_tokens": 10282,
+        "output_tokens": 349,
+        "attempt_count": 1
+      },
+      "Q071": {
+        "input_tokens": 20992,
+        "output_tokens": 1223,
+        "attempt_count": 2
+      },
+      "Q072": {
+        "input_tokens": 21116,
+        "output_tokens": 925,
+        "attempt_count": 2
+      },
+      "Q073": {
+        "input_tokens": 21410,
+        "output_tokens": 1290,
+        "attempt_count": 2
+      },
+      "Q074": {
+        "input_tokens": 10131,
+        "output_tokens": 391,
+        "attempt_count": 1
+      },
+      "Q075": {
+        "input_tokens": 21059,
+        "output_tokens": 786,
+        "attempt_count": 2
+      },
+      "Q076": {
+        "input_tokens": 20588,
+        "output_tokens": 450,
+        "attempt_count": 2
+      },
+      "Q077": {
+        "input_tokens": 33657,
+        "output_tokens": 1891,
+        "attempt_count": 3
+      },
+      "Q078": {
+        "input_tokens": 21191,
+        "output_tokens": 1054,
+        "attempt_count": 2
+      },
+      "Q079": {
+        "input_tokens": 10134,
+        "output_tokens": 396,
+        "attempt_count": 1
+      },
+      "Q080": {
+        "input_tokens": 32106,
+        "output_tokens": 1648,
+        "attempt_count": 3
+      },
+      "Q081": {
+        "input_tokens": 10277,
+        "output_tokens": 186,
+        "attempt_count": 1
+      },
+      "Q082": {
+        "input_tokens": 31824,
+        "output_tokens": 1187,
+        "attempt_count": 3
+      },
+      "Q083": {
+        "input_tokens": 32373,
+        "output_tokens": 2645,
+        "attempt_count": 3
+      },
+      "Q084": {
+        "input_tokens": 21442,
+        "output_tokens": 1148,
+        "attempt_count": 2
+      },
+      "Q085": {
+        "input_tokens": 10136,
+        "output_tokens": 327,
+        "attempt_count": 1
+      },
+      "Q086": {
+        "input_tokens": 20827,
+        "output_tokens": 361,
+        "attempt_count": 2
+      },
+      "Q087": {
+        "input_tokens": 10270,
+        "output_tokens": 129,
+        "attempt_count": 1
+      },
+      "Q088": {
+        "input_tokens": 20659,
+        "output_tokens": 611,
+        "attempt_count": 2
+      },
+      "Q089": {
+        "input_tokens": 10131,
+        "output_tokens": 128,
+        "attempt_count": 1
+      },
+      "Q090": {
+        "input_tokens": 10133,
+        "output_tokens": 229,
+        "attempt_count": 1
+      },
+      "Q091": {
+        "input_tokens": 20567,
+        "output_tokens": 432,
+        "attempt_count": 2
+      },
+      "Q092": {
+        "input_tokens": 10137,
+        "output_tokens": 153,
+        "attempt_count": 1
+      },
+      "Q093": {
+        "input_tokens": 20680,
+        "output_tokens": 677,
+        "attempt_count": 2
+      },
+      "Q094": {
+        "input_tokens": 10133,
+        "output_tokens": 168,
+        "attempt_count": 1
+      },
+      "Q095": {
+        "input_tokens": 20848,
+        "output_tokens": 981,
+        "attempt_count": 2
+      },
+      "Q096": {
+        "input_tokens": 20900,
+        "output_tokens": 1034,
+        "attempt_count": 2
+      },
+      "Q097": {
+        "input_tokens": 21575,
+        "output_tokens": 2449,
+        "attempt_count": 2
+      },
+      "Q098": {
+        "input_tokens": 20754,
+        "output_tokens": 806,
+        "attempt_count": 2
+      },
+      "Q099": {
+        "input_tokens": 10131,
+        "output_tokens": 213,
+        "attempt_count": 1
+      },
+      "Q100": {
+        "input_tokens": 20752,
+        "output_tokens": 765,
+        "attempt_count": 2
+      }
+    }
+  },
+  "summary": {
+    "NO_RESULT": 47,
+    "WRONG_RESULT": 43,
+    "INVALID_QUERY": 3,
+    "EXEC_ERROR": 5,
+    "OK": 1,
+    "OK_AFTER_RETRY": 1
+  },
+  "pipeline_summary": {
+    "questions_with_nonempty_gold": 100,
+    "invalid_generations": 7,
+    "invalid_queries_without_nonempty_result": 7,
+    "invalid_queries_with_nonempty_result": 0,
+    "generation_errors": 0,
+    "validated_queries": 93,
+    "validated_query_outcomes": {
+      "execution_error": 1,
+      "no_result": 47,
+      "wrong_result": 43,
+      "correct": 2,
+      "missing_answer": 0
+    },
+    "invalid_query_nonempty_outcomes": {
+      "wrong_result": 0,
+      "correct": 0
+    }
+  },
+  "row_major_metrics": {
+    "evaluated_questions": 100,
+    "macro_f1": 0.14272318341545995,
+    "em": 0.02
+  },
+  "results": [
+    {
+      "query_id": "Q001",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q002",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q003",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q004",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q005",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q006",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.105263",
+      "row_major_f1": 0.10526315789473682,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q007",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <https://w3id.org/rec/core/includes> declares domain <https://w3id.org/rec/core/Collection> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q008",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q009",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.500000",
+      "row_major_f1": 0.49999999999999994,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q010",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q011",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.222222",
+      "row_major_f1": 0.2222222222222222,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q012",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q013",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q014",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q015",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q016",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q017",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q018",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q019",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q020",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q021",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q022",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q023",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q024",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'sioc:about' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q025",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.800000",
+      "row_major_f1": 0.8,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q026",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q027",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q028",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q029",
+      "validation_status": "VALID",
+      "status": "OK",
+      "notes": "",
+      "row_major_f1": 1.0,
+      "row_major_em": 1
+    },
+    {
+      "query_id": "Q030",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q031",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.400000",
+      "row_major_f1": 0.4,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q032",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNBOUND_VARIABLE] ?__agg_1__ is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q033",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q034",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q035",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 46, column 17.  Encountered: '40' (40), after prefix \"SQRT\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q036",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q037",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q038",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q039",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q040",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.730627",
+      "row_major_f1": 0.7306273062730627,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q041",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.705882",
+      "row_major_f1": 0.7058823529411765,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q042",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.181818",
+      "row_major_f1": 0.18181818181818182,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q043",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.375000",
+      "row_major_f1": 0.37499999999999994,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q044",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q045",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q046",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q047",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.769231",
+      "row_major_f1": 0.7692307692307693,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q048",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q049",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q050",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q051",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.666667",
+      "row_major_f1": 0.6666666666666666,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q052",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.666667",
+      "row_major_f1": 0.6666666666666666,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q053",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <https://w3id.org/rec/core/includes> declares domain <https://w3id.org/rec/core/Collection> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q054",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q055",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 11, column 17.  Encountered: '40' (40), after prefix \"SQRT\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q056",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q057",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q058",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.750000",
+      "row_major_f1": 0.75,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q059",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q060",
+      "validation_status": "VALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: BIND clause alias 'roomCategory' was previously used",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q061",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.270270",
+      "row_major_f1": 0.2702702702702702,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q062",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q063",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q064",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q065",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q066",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q067",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.500000",
+      "row_major_f1": 0.49999999999999994,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q068",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q069",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.666667",
+      "row_major_f1": 0.6666666666666666,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q070",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q071",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q072",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q073",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q074",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q075",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q076",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.666667",
+      "row_major_f1": 0.6666666666666666,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q077",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q078",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q079",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.222222",
+      "row_major_f1": 0.2222222222222222,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q080",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'sioc:about' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q081",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q082",
+      "validation_status": "VALID",
+      "status": "OK_AFTER_RETRY",
+      "notes": "Resultado correcto tras 3 intentos de generacion",
+      "row_major_f1": 1.0,
+      "row_major_em": 1
+    },
+    {
+      "query_id": "Q083",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q084",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q085",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q086",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q087",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.531646",
+      "row_major_f1": 0.5316455696202531,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q088",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.160920",
+      "row_major_f1": 0.16091954022988506,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q089",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.378378",
+      "row_major_f1": 0.3783783783783783,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q090",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.966292",
+      "row_major_f1": 0.9662921348314607,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q091",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q092",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.625000",
+      "row_major_f1": 0.625,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q093",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.020619",
+      "row_major_f1": 0.020618556701030927,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q094",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000726",
+      "row_major_f1": 0.0007261285247488806,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q095",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q096",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q097",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q098",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q099",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.389535",
+      "row_major_f1": 0.3895348837209331,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q100",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    }
+  ]
+}

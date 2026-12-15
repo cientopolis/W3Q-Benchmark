@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?productType (COUNT(?property) AS ?count)
+WHERE {
+  ?property a rec:RealEstate ;
+             io:municipality <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> ;
+             io:hasRealEstateFeature ?feature .
+  ?feature a io:RealEstateFeature ;
+            io:hasSurfaceValue ?surface ;
+            io:hasPropertyAge ?age ;
+            io:FacadesAmnt ?facades .
+  BIND (CONCAT(?surface, ' ', ?age, ' ', ?facades) AS ?productType)
+}
+GROUP BY ?productType
+ORDER BY DESC(?count)
+LIMIT 1

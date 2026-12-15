@@ -1,0 +1,21 @@
+{
+  "head": {
+    "vars": [
+      "address"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q089",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasRealEstate>",
+    "[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>",
+    "[DOMAIN_VIOLATION] ?property is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#address> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

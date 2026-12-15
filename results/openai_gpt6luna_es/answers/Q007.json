@@ -1,0 +1,25 @@
+{
+  "head": {
+    "vars": [
+      "averagePriceUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q007",
+  "category": "ok",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <https://w3id.org/rec/core/includes> declares domain <https://w3id.org/rec/core/Collection> (closed-world heuristic)"
+  ]
+}

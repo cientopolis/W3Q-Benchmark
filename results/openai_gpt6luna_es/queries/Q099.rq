@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rail: <http://sw.cientopolis.org/inmontology/rail#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT DISTINCT ?neighborhood ?railwayFeature
+WHERE {
+  ?neighborhood a ter:Neighborhood ;
+                geo:hasGeometry/geo:asWKT ?neighborhoodWKT .
+  ?railwayFeature a rail:RailwayFeature ;
+                  geo:hasGeometry/geo:asWKT ?railwayWKT .
+  FILTER(geof:distance(?neighborhoodWKT, ?railwayWKT, uom:metre) <= 1000)
+}

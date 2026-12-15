@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?localidad (COUNT(?inmueble) AS ?numero_inmuebles)
+WHERE {
+  ?inmueble a rec:RealEstate ;
+             io:hasRealEstateFeature ?feature .
+  ?feature a io:Address ;
+            io:hasAddressValue ?address .
+  ?address io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+           io:town ?localidad .
+}
+GROUP BY ?localidad
+HAVING (COUNT(?inmueble) > 10)
+ORDER BY DESC(?numero_inmuebles)

@@ -1,0 +1,48 @@
+{
+  "head": {
+    "vars": [
+      "tipoInmueble",
+      "semestre",
+      "cantidad"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "semestre": {
+          "type": "literal",
+          "value": "2025-S1"
+        },
+        "cantidad": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        }
+      },
+      {
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "semestre": {
+          "type": "literal",
+          "value": "2025-S2"
+        },
+        "cantidad": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        }
+      }
+    ]
+  },
+  "query_id": "Q042",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

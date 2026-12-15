@@ -1,0 +1,39 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://purl.org/dc/terms/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?neighborhood (AVG(?price) AS ?avgPrice) WHERE {
+  SELECT DISTINCT ?n 
+  WHERE {
+    {
+      ?listing a pronto:RealEstateListing ;
+                io:hasFeature ?feature .
+      OPTIONAL { ?feature io:hasAddressValue ?addressVal }
+      OPTIONAL { ?addressVal io:municipality ?muni }
+      OPTIONAL { ?addressVal io:neighborhood ?n }
+    }
+    
+    FILTER EXISTS {
+      ?listing a pronto:RealEstateListing ;
+                dcterms:issued ?time1 .
+      
+      BIND("2025-08" AS ?startMonth)
+      BIND("2026-04" AS ?endMonth)
+      
+      OPTIONAL { 
+        ?feature io:hasPriceValue ?priceSpec ;
+                  time:hasTime ?timeObs .
+        FILTER (?timeObs >= "2025-08-01T00:00:00"^^xsd:dateTime && 
+                 ?timeObs <= "2026-04-30T23:59:59"^^xsd:dateTime)
+        OPTIONAL { ?priceSpec gr:hasCurrencyValue ?price }
+      }
+    }
+  }
+} GROUP BY ?neighborhood

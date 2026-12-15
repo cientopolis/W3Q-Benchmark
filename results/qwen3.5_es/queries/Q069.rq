@@ -1,0 +1,19 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?cityBellLabel ?geometry WHERE {
+  VALUES ?entity (io:town_City_Bell_municipality_La_Plata_province_Buenos_Aires ter:Localidad_765_City_Bell) .
+  
+  FILTER EXISTS { 
+    ?entity a io:Town ;
+            rdfs:label "City Bell"^^xsd:string .
+          } ||
+  FILTER EXISTS { 
+    ?entity a ter:Locality ;
+            rdfs:label "City Bell"^^xsd:string .
+          }
+
+  OPTIONAL { ?entity geo:hasGeometry ?geometry }
+}

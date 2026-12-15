@@ -1,0 +1,22 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?period ?listing ?price ?currency ?observedAt
+WHERE {
+  VALUES (?period ?start ?end) {
+    ("trimestre previo" "2023-09-12T00:00:00"^^xsd:dateTime "2023-12-12T00:00:00"^^xsd:dateTime)
+    ("trimestre posterior" "2023-12-12T00:00:00"^^xsd:dateTime "2024-03-12T00:00:00"^^xsd:dateTime)
+  }
+  ?listing a pronto:RealEstateListing ;
+           io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?instant .
+  ?priceSpec gr:hasCurrencyValue ?price ;
+             gr:hasCurrency ?currency .
+  ?instant time:inXSDDateTimeStamp ?observedAt .
+  FILTER(?observedAt >= ?start && ?observedAt <= ?end)
+} ORDER BY ?period ?listing ?observedAt

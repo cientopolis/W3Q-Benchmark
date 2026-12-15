@@ -1,0 +1,28 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?barrioCerradoPrice ?barrioAbiertoPrice
+WHERE {
+  ?listing io:hasRealEstateFeature ?property .
+  ?property io:hasNumberOfRooms "4"^^xsd:int .
+  ?property io:municipality <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires> .
+
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?neighborhood .
+    ?neighborhood rdf:type io:GatedNeighborhood ;
+                  io:name "Barrio Cerrado" .
+    ?listing gr:hasPriceSpecification ?priceSpecCerrado .
+    ?priceSpecCerrado gr:hasCurrencyValue ?barrioCerradoPrice ;
+                      gr:hasCurrency "USD" .
+  }
+
+  OPTIONAL {
+    ?listing io:hasRealEstateFeature ?neighborhood .
+    ?neighborhood rdf:type io:Neighborhood ;
+                  io:name "Barrio Abierto" .
+    ?listing gr:hasPriceSpecification ?priceSpecAbierto .
+    ?priceSpecAbierto gr:hasCurrencyValue ?barrioAbiertoPrice ;
+                      gr:hasCurrency "USD" .
+  }
+}

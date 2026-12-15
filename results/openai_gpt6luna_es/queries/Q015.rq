@@ -1,0 +1,57 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?period (AVG(?pricePerM2) AS ?averagePricePerM2USD)
+WHERE {
+  VALUES (?period ?start ?end) {
+    ("2025-02" "2025-02-01T00:00:00"^^xsd:dateTime "2025-03-01T00:00:00"^^xsd:dateTime)
+    ("2026-02" "2026-02-01T00:00:00"^^xsd:dateTime "2026-03-01T00:00:00"^^xsd:dateTime)
+  }
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasFeature ?priceFeature .
+
+  ?property a io:Land ;
+            io:hasRealEstateFeature ?addressFeature, ?totalSurface ;
+            rec:locatedIn ?gatedArea .
+
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?address .
+  ?address io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?gatedArea a ter:GatedNeighborhood .
+
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?priceInstant .
+  ?priceInstant time:inXSDDateTimeStamp ?priceDate .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?price .
+
+  ?totalSurface a io:TotalSurface ;
+                io:hasSurfaceValue ?areaSpec .
+  ?areaSpec gr:hasValue ?area .
+
+  FILTER(?priceDate >= ?start && ?priceDate < ?end)
+  FILTER(?area > 0)
+  BIND(?price / ?area AS ?pricePerM2)
+
+  FILTER NOT EXISTS {
+    ?listing io:hasFeature ?laterPriceFeature .
+    ?laterPriceFeature a io:BasePrice ;
+                       io:hasPriceValue ?laterPriceSpec ;
+                       io:hasTime ?laterPriceInstant .
+    ?laterPriceInstant time:inXSDDateTimeStamp ?laterPriceDate .
+    ?laterPriceSpec gr:hasCurrency "USD" .
+    FILTER(?laterPriceDate > ?priceDate && ?laterPriceDate < ?end)
+  }
+}
+GROUP BY ?period
+ORDER BY ?period

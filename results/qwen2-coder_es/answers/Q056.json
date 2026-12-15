@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "town",
+      "totalAddresses",
+      "incompleteAddresses"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q056",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?townFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Municipality'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?townFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Municipality'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?townFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Municipality'] while <http://sw.cientopolis.org/inmontology#hasValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

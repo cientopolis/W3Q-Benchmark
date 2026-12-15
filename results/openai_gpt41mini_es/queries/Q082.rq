@@ -1,0 +1,26 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT (AVG(?priceValue) AS ?averagePreSalePriceUSD)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasListingFeature ?featurePreSale ;
+           io:hasListingFeature ?featurePrice ;
+           io:refersToRealEstate ?realEstate .
+  ?realEstate a io:Apartment ;
+              io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?addressValue .
+  ?addressValue io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  ?featurePreSale a io:PreSale .
+  ?featurePrice a io:BasePrice ;
+                io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  ?featurePrice time:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}

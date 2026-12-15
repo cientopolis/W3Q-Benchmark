@@ -1,0 +1,24 @@
+{
+  "head": {
+    "vars": [
+      "barrioCerradoPrice",
+      "barrioAbiertoPrice"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q077",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#name>",
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#hasPriceSpecification>",
+    "[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasNumberOfRooms>"
+  ]
+}

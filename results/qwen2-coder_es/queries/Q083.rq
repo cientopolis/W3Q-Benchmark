@@ -1,0 +1,39 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?apartment2RoomsPricePerM2 ?apartment10YearsOldPricePerM2
+WHERE {
+  ?apartment2Rooms io:hasRealEstateFeature ?propertyFeatures .
+  ?propertyFeatures io:hasNumberOfRooms "2"^^xsd:int .
+  ?propertyFeatures io:hasListingFeature ?listingFeature .
+  ?listingFeature a gr:UnitPriceSpecification ;
+                  gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?apartment2RoomsPrice ;
+                  gr:hasUnitOfMeasurement "m²" .
+
+  ?apartment10YearsOld io:hasRealEstateFeature ?propertyFeatures10YearsOld .
+  ?propertyFeatures10YearsOld io:hasPropertyAge ?propertyAge10YearsOld .
+  ?propertyAge10YearsOld io:hasLiteralValue "10"^^xsd:int ;
+                          io:hasUnitOfMeasurement "years" .
+  ?propertyFeatures10YearsOld io:hasListingFeature ?listingFeature10YearsOld .
+  ?listingFeature10YearsOld a gr:UnitPriceSpecification ;
+                            gr:hasCurrency "USD" ;
+                            gr:hasCurrencyValue ?apartment10YearsOldPrice ;
+                            gr:hasUnitOfMeasurement "m²" .
+
+  BIND(?apartment2RoomsPrice / ?apartment2RoomsTotalArea AS ?apartment2RoomsPricePerM2)
+  BIND(?apartment10YearsOldPrice / ?apartment10YearsOldTotalArea AS ?apartment10YearsOldPricePerM2)
+
+  OPTIONAL {
+    ?apartment2Rooms io:hasSurfaceValue ?apartment2RoomsSurface .
+    ?apartment2RoomsSurface io:hasUnitOfMeasurement "m²" ;
+                             io:hasLiteralValue ?apartment2RoomsTotalArea .
+  }
+
+  OPTIONAL {
+    ?apartment10YearsOld io:hasSurfaceValue ?apartment10YearsOldSurface .
+    ?apartment10YearsOldSurface io:hasUnitOfMeasurement "m²" ;
+                                io:hasLiteralValue ?apartment10YearsOldTotalArea .
+  }
+}

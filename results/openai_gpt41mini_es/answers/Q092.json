@@ -1,0 +1,16 @@
+{
+  "head": {
+    "vars": [
+      "yearMonth",
+      "countListings"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q092",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

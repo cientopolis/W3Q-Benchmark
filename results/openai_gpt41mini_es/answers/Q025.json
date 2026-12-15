@@ -1,0 +1,15 @@
+{
+  "head": {
+    "vars": [
+      "realEstate"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q025",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 3,
+  "validation_errors": []
+}

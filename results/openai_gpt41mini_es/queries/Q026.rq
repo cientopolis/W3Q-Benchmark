@@ -1,0 +1,22 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?listing ?priceValue ?priceDate WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                time:hasTime ?time .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  ?time time:inXSDDateTimeStamp ?priceDate .
+
+  FILTER (
+    (?priceDate >= "2023-09-12T00:00:00-03:00"^^xsd:dateTime && ?priceDate <= "2023-12-12T23:59:59-03:00"^^xsd:dateTime)
+    ||
+    (?priceDate >= "2023-12-12T00:00:00-03:00"^^xsd:dateTime && ?priceDate <= "2024-03-12T23:59:59-03:00"^^xsd:dateTime)
+  )
+} ORDER BY ?priceDate ?listing

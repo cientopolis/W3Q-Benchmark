@@ -1,0 +1,74 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2006/time#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?ageCategory (AVG(?pricePerM2) AS ?avgPricePerM2) WHERE {
+  # Find real estate listings with apartment type and age information within Barrio Meridiano V
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature [io:hasValue ?propertyAge] .
+
+  OPTIONAL {
+    ?realEstateType a io:Apartment, io:CondominiumUnit ;
+                    rec:includes ?geometry .
+    
+    # Filter by neighborhood polygon (Barrio Meridiano V) with proximity tolerance
+    FILTER EXISTS {
+      ?neighborhood a ter:Neighborhood, <http://sw.cientopolis.org/inmontology#barrio_MeridianoV_municipality_La_Plata_province_Buenos_Aires> ;
+                    rec:includes ?geometry .
+      
+      # Check if listing geometry is within neighborhood polygon (within 30m tolerance for same place)
+      FILTER EXISTS {
+        ?listingGeo a geo:Geometry ;
+                     geo:wktLiteral ?wktListingGeom .
+        
+        BIND(?wktListingGeom AS ?geom1)
+        BIND("POLYGON ((-57.941809 -34.932351, -57.950563 -34.93988, -57.942967 -34.94579, -57.933226 -34.936995, -57.938461 -34.933195, -57.939491 -34.934145, -57.941809 -34.932351))"^^geo:wktLiteral AS ?geom2)
+        
+        FILTER (geof:distance(?geom1, ?geom2, uom:metre) <= 30)
+      }
+    }
+    
+    # Get price information from the listing - use latest observation in activity window
+    OPTIONAL {
+      ?listing io:hasFeature [io:hasPriceValue ?priceSpec] .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?priceValue .
+      
+      # Calculate price per m² (using covered surface)
+      OPTIONAL {
+        ?surface a io:CoveredSurface, io:TotalSurface ;
+                  io:hasSurfaceValue ?sizeSpec .
+        
+        ?sizeSpec pronto:has_number_of_rooms "1"^^xsd:string .  # Placeholder - need actual area value
+        
+        BIND(?priceValue AS ?numerator)
+      }
+    }
+    
+    OPTIONAL {
+      ?listing io:hasFeature [io:hasRealEstateFeature ?ageFeat] ;
+               time:hasTime ?timeVal .
+      
+      FILTER (xsd:date(timeVal) <= "2026-05-01"^^xsd:date)  # Activity window constraint
+      
+      BIND(IF(?propertyAge = "0", "new", IF(?propertyAge > "5", "used", "unknown")) AS ?ageCategory)
+    }
+    
+    FILTER (?ageCategory != "unknown")
+  }
+
+GROUP BY ?ageCategory

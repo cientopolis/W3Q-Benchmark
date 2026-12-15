@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+SELECT ?locality (COUNT(DISTINCT ?property) AS ?count) WHERE {
+  ?property a rec:RealEstate ;
+            io:hasFeature ?feature .
+  
+  OPTIONAL {
+    ?feature io:addressValue ?postalAddress .
+    ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+    ?postalAddress io:town ?locality .
+  }
+  
+} GROUP BY ?locality HAVING (COUNT(DISTINCT ?property) > 10)

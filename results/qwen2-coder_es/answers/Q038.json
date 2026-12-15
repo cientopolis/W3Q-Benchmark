@@ -1,0 +1,2037 @@
+{
+  "head": {
+    "vars": [
+      "location"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640610"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640610"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640610"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640610"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640610"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640610"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640628"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640628"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640628"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640628"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640628"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640628"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640634"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640634"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640634"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640634"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640634"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640634"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640662"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640662"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640662"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640662"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640662"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640662"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640672"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640672"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640672"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640672"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640672"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640672"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640682"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640682"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640682"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640682"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640682"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640682"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640694"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640694"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640694"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640694"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640694"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640694"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640718"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640718"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640718"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640718"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640718"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640718"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640727"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640727"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640727"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640727"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640727"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640727"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640740"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640740"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640740"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640740"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640740"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640740"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640756"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640756"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640756"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640756"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640756"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640756"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640770"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640770"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640770"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640770"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640770"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640770"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640784"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640784"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640784"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640784"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640784"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640784"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640810"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640810"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640810"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640810"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640810"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640810"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640822"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640822"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640822"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640822"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640822"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640822"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640834"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640834"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640834"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640834"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640834"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640834"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640850"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640850"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640850"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640850"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640850"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640850"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640856"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640856"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640856"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640856"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640856"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640856"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640867"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640867"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640867"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640867"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640867"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640867"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640880"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640880"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640880"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640880"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640880"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640880"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640904"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640904"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640904"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640904"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640904"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640904"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640916"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640916"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640916"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640916"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640916"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640916"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640931"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640931"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640931"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640931"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640931"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640931"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640946"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640946"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640946"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640946"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640946"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640946"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640958"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640958"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640958"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640958"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640958"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640958"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640972"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640972"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640972"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640972"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640972"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640972"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640995"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640995"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640995"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640995"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640995"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node640995"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641009"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641009"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641009"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641009"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641009"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641009"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641028"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641028"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641028"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641028"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641028"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641028"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641040"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641040"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641040"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641040"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641040"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641040"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641056"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641056"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641056"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641056"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641056"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641056"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641069"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641069"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641069"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641069"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641069"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641069"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641092"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641092"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641092"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641092"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641092"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641092"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641113"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641113"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641113"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641113"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641113"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641113"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641122"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641122"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641122"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641122"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641122"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641122"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641134"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641134"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641134"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641134"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641134"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641134"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641146"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641146"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641146"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641146"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641146"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641146"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641158"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641158"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641158"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641158"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641158"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641158"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641168"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641168"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641168"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641168"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641168"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641168"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641178"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641178"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641178"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641178"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641178"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641178"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641190"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641190"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641190"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641190"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641190"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641190"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641200"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641200"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641200"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641200"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641200"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641200"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641212"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641212"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641212"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641212"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641212"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641212"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641222"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641222"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641222"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641222"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641222"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641222"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641232"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641232"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641232"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641232"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641232"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641232"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641243"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641243"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641243"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641243"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641243"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641243"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641255"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641255"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641255"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641255"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641255"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641255"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641265"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641265"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641265"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641265"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641265"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641265"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641277"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641277"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641277"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641277"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641277"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641277"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641289"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641289"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641289"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641289"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641289"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641289"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641302"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641302"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641302"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641302"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641302"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641302"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641317"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641317"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641317"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641317"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641317"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641317"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641327"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641327"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641327"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641327"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641327"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641327"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641339"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641339"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641339"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641339"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641339"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641339"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641351"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641351"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641351"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641351"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641351"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641351"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641361"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641361"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641361"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641361"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641361"
+        }
+      },
+      {
+        "location": {
+          "type": "bnode",
+          "value": "node641361"
+        }
+      }
+    ]
+  },
+  "query_id": "Q038",
+  "category": "ok",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

@@ -1,0 +1,26 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?yearMonth (COUNT(DISTINCT ?listing) AS ?offerCount)
+WHERE {
+  BIND("POLYGON((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))"^^geo:wktLiteral AS ?areaWKT)
+
+  ?listing a pronto:RealEstateListing ;
+           geo:hasGeometry ?geom .
+  ?geom geo:asWKT ?wkt .
+  FILTER(geof:sfWithin(?wkt, ?areaWKT))
+
+  ?listing io:hasFeature ?feature .
+  ?feature io:hasTime ?timeEntity .
+  ?timeEntity time:inXSDDateTimeStamp ?timeStamp .
+
+  FILTER(?timeStamp >= "2014-02-01T00:00:00-03:00"^^xsd:dateTime && ?timeStamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  BIND(strdt(CONCAT(substr(str(?timeStamp),1,7), "-01T00:00:00-03:00"), xsd:dateTime) AS ?yearMonth)
+}
+GROUP BY ?yearMonth
+ORDER BY ?yearMonth

@@ -1,0 +1,25 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT DISTINCT ?listing1 ?listing2 ?property1 ?property2
+WHERE {
+  ?listing1 a pronto:RealEstateListing ;
+            sioc:about ?property1 .
+  ?listing2 a pronto:RealEstateListing ;
+            sioc:about ?property2 .
+  FILTER(STR(?listing1) < STR(?listing2))
+  ?property1 io:hasRealEstateFeature ?addressFeature1 .
+  ?property2 io:hasRealEstateFeature ?addressFeature2 .
+  ?addressFeature1 a io:Address ;
+                   io:hasAddressValue ?address1 .
+  ?addressFeature2 a io:Address ;
+                   io:hasAddressValue ?address2 .
+  ?property1 geo:hasGeometry/geo:asWKT ?geom1 .
+  ?property2 geo:hasGeometry/geo:asWKT ?geom2 .
+  FILTER(geof:distance(?geom1, ?geom2, uom:metre) <= 30)
+}

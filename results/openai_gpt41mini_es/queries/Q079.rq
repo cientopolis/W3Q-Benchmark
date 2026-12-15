@@ -1,0 +1,28 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?period (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+  VALUES ?period { "now" "2023" }
+  
+  BIND(
+    IF(?period = "now",
+      ("2026-02-01T00:00:00-03:00"^^xsd:dateTime, "2026-05-01T00:00:00-03:00"^^xsd:dateTime),
+      ("2022-12-16T00:00:00-03:00"^^xsd:dateTime, "2023-03-16T00:00:00-03:00"^^xsd:dateTime)
+    ) AS ?window
+  )
+  
+  BIND(xsd:dateTime(STRBEFORE(STR(?window), ",")) AS ?start)
+  BIND(xsd:dateTime(STRAFTER(STR(?window), ",")) AS ?end)
+  
+  ?realEstate a rec:RealEstate .
+  ?realEstate io:hasRealEstateFeature ?feature .
+  ?feature io:hasTime ?timeEntity .
+  ?timeEntity time:inXSDDateTimeStamp ?obsTime .
+  
+  FILTER(?obsTime >= ?start && ?obsTime <= ?end)
+}
+GROUP BY ?period
+ORDER BY ?period

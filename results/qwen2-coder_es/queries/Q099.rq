@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rail: <http://sw.cientopolis.org/inmontology/rail#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT DISTINCT ?neighborhoodLabel
+WHERE {
+  ?railwayLine a rail:RailwayLine ;
+               io:locatedIn ?region .
+  ?station a rail:Station ;
+            io:locatedIn ?railwayLine ;
+            io:hasAddressValue ?address .
+  ?address io:municipality ?municipality ;
+           io:neighborhood ?neighborhood .
+  ?neighborhood rdfs:label ?neighborhoodLabel .
+}

@@ -1,0 +1,18 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType (COUNT(?listing) AS ?count)
+WHERE {
+  ?listing a gr:Offering ;
+    io:hasRealEstateFeature ?realEstate ;
+    io:hasTime ?time .
+  ?realEstate a rec:RealEstate ;
+    io:hasRealEstateFeature ?propertyFeature .
+  ?propertyFeature a io:RealEstateFeature ;
+    io:hasLiteralValue ?propertyType .
+  FILTER(?time >= xsd:dateTime("2025-05-01T00:00:00-03:00") && ?time < xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  FILTER(?realEstate io:locatedIn <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>)
+}
+GROUP BY ?propertyType
+ORDER BY DESC(?count)

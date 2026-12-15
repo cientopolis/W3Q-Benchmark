@@ -1,0 +1,70 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/dct#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?pricePerM2_preSale) AS ?avgPricePreSale) 
+       (AVG(?pricePerM2_age10) AS ?avgPriceAge10)
+       ((?avgPricePreSale - ?avgPriceAge10) AS ?difference)
+WHERE {
+  UNION
+    # Group A: Apartments with 2 rooms in pre-sale status within activity window
+    SELECT (AVG(?ppm_preSale) AS ?pricePerM2_preSale) WHERE {
+      {
+        SELECT ?listing (AVG(?priceUSD / ?surface) AS ?ppm_preSale) WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   io:hasFeature ?preSale .
+          
+          # Get latest price observation for each listing in activity window (3 months before 2026-05-01 = from 2026-02-01)
+          {
+            SELECT ?listing (MAX(?obsDate) AS ?latestObsDate) WHERE {
+              ?preSale io:hasTime ?time .
+              time:inXSDDateTimeStamp(?time, "http://www.w3.org/2006/time#") -> ?dateTime .
+              
+              FILTER (?dateTime <= "2026-05-01T00:00:00"^^xsd:dateTime)
+            } GROUP BY ?listing ORDER DESC(?latestObsDate) LIMIT 1
+          }
+          
+          # Get latest surface observation for each listing in activity window
+          {
+            SELECT ?property (MAX(?obsDate) AS ?latestSurfaceDate) WHERE {
+              ?preSale io:hasTime ?time .
+              
+              FILTER (?dateTime <= "2026-05-01T00:00:00"^^xsd:dateTime)
+            } GROUP BY ?property ORDER DESC(?latestObsDate) LIMIT 1
+          }
+          
+          # Get price and surface values for the listing in activity window
+          {
+            SELECT ?listing (AVG(?priceUSD) AS ?avgPriceUSD) WHERE {
+              ?preSale io:hasTime ?time .
+              
+              FILTER (?dateTime <= "2026-05-01T00:00:00"^^xsd:dateTime)
+            } GROUP BY ?listing ORDER DESC(?latestObsDate) LIMIT 1
+          }
+          
+          # Get surface values for the listing in activity window  
+          {
+            SELECT ?property (AVG(?surfaceValue) AS ?avgSurface) WHERE {
+              ?preSale io:hasTime ?time .
+              
+              FILTER (?dateTime <= "2026-05-01T00:00:00"^^xsd:dateTime)
+            } GROUP BY ?property ORDER DESC(?latestObsDate) LIMIT 1
+          }
+          
+          # Filter for pre-sale status and calculate price per m²
+          FILTER EXISTS {
+            ?

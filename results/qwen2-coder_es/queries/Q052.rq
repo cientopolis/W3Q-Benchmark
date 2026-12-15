@@ -1,0 +1,11 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT ?realEstate (COUNT(?listing) AS ?numListings)
+WHERE {
+  ?listing a gr:Offering ;
+            io:hasRealEstateFeature ?realEstate ;
+            io:hasListingFeature io:Multioffering .
+}
+GROUP BY ?realEstate
+HAVING (?numListings > 1)

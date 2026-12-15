@@ -1,0 +1,44 @@
+{
+  "query_id": "Q091",
+  "status": "INVALID",
+  "input_tokens": 33700,
+  "output_tokens": 1727,
+  "attempt_count": 3,
+  "attempts": [
+    {
+      "input_tokens": 10734,
+      "output_tokens": 579,
+      "finish_reason": "stop"
+    },
+    {
+      "input_tokens": 11483,
+      "output_tokens": 574,
+      "finish_reason": "stop"
+    },
+    {
+      "input_tokens": 11483,
+      "output_tokens": 574,
+      "finish_reason": "stop"
+    }
+  ],
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasPrice>",
+    "[DOMAIN_VIOLATION] ?price is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ],
+  "run_config": {
+    "language": "es",
+    "context_mode": "full_ontology",
+    "reference_now": "2026-05-01T00:00:00",
+    "activity_window": "P3M",
+    "price_currency": "USD",
+    "context_policy_version": "real-estate-text2sparql-v2",
+    "context_chars": 35123,
+    "context_sha256": "5e2106189600424bee535a3a3513955ca1eb07aa2535cf9bd0bcfcd62aaad699",
+    "system_prompt_sha256": "cd87e64122e3ef917af2a39808cacf2a07c01cf81164ae8f1d2b6e9fdda5e0ce",
+    "ontology_sha256": "298d056c989dec0bf73201ddd7c85d2e8daaa99002a6addc3fdfc797a0cc7dc7",
+    "model_name": "qwen2.5-coder:7b",
+    "reasoning_effort": null,
+    "ollama_num_ctx": 32768,
+    "max_output_tokens": 2048
+  }
+}

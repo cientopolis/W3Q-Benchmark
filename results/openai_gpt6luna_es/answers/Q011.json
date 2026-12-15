@@ -1,0 +1,54 @@
+{
+  "head": {
+    "vars": [
+      "departamento",
+      "barrio",
+      "localidad"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "departamento": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_10094969"
+        }
+      },
+      {
+        "departamento": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        }
+      },
+      {
+        "departamento": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        }
+      },
+      {
+        "departamento": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        }
+      },
+      {
+        "departamento": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1245132811"
+        }
+      },
+      {
+        "departamento": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        }
+      }
+    ]
+  },
+  "query_id": "Q011",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

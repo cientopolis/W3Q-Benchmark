@@ -1,0 +1,34 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?pricePerSqm) AS ?avgPricePerSqmUSD)
+WHERE {
+  ?realEstate a io:Land ;
+              io:hasRealEstateFeature ?surfaceFeature ;
+              io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  ?surfaceFeature a io:LandSurface ;
+                  io:hasSurfaceValue ?surfaceValue .
+  ?surfaceValue gr:hasValue ?surfaceArea .
+  ?surfaceValue gr:hasUnitOfMeasurement ?surfaceUnit .
+  FILTER(?surfaceUnit = "m2" || ?surfaceUnit = "sqm" || ?surfaceUnit = "square meter" || ?surfaceUnit = "square metre")
+
+  ?listing a pronto:RealEstateListing ;
+           pronto:realEstate ?realEstate ;
+           io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+
+  ?priceFeature io:hasTime ?priceTime .
+  ?priceTime time:inXSDDateTimeStamp ?priceDate .
+  FILTER(?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  BIND((?priceValue / ?surfaceArea) AS ?pricePerSqm)
+}

@@ -1,0 +1,49 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?pricePerSqm) AS ?averagePricePerSquareMetre)
+WHERE {
+  VALUES ?laPlata {
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+    <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>
+    <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>
+  }
+
+  ?property a io:Land ;
+            io:hasRealEstateFeature ?addressFeature ;
+            io:hasRealEstateFeature ?surfaceFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?address .
+  ?address (io:municipality|io:town) ?laPlata .
+  ?surfaceFeature a io:TotalSurface ;
+                  io:hasSurfaceValue ?areaSpec .
+  ?areaSpec gr:hasValue ?area .
+  FILTER(?area > 0)
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?price .
+  FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+         ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?laterPriceFeature .
+    ?laterPriceFeature a io:BasePrice ;
+                       io:hasPriceValue ?laterPriceSpec ;
+                       io:hasTime/time:inXSDDateTimeStamp ?laterObservedAt .
+    FILTER(?laterObservedAt > ?observedAt &&
+           ?laterObservedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+  }
+
+  BIND(?price / ?area AS ?pricePerSqm)
+}

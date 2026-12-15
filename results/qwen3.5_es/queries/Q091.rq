@@ -1,0 +1,54 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdfs/> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+
+SELECT DISTINCT ?listingIRI ?propertyType ?priceValue1 ?observationDate1 ?priceValue2 ?observationDate2
+WHERE {
+  # Find RealEstateListing entities in the activity window (last 3 months before reference date)
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?basePrice .
+
+  # Get BasePrice observations with timestamps
+  ?basePrice a io:BasePrice ;
+             time:inXSDDateTimeStamp ?observationDate1 .
+
+  FILTER (?observationDate1 >= "2026-02-01T00:00:00"^^xsd:dateTime && 
+          ?observationDate1 <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+  # Get the first price observation with USD currency
+  OPTIONAL {
+    ?basePrice io:hasValue ?spec .
+    ?spec gr:hasCurrencyValue ?priceValue1 ;
+          gr:hasCurrency "USD" .
+  }
+
+  # Find a second different BasePrice for the same listing in the window
+  FILTER EXISTS {
+    ?listing2 a pronto:RealEstateListing ;
+              io:hasFeature ?basePrice2 .
+    
+    FILTER (?listingIRI = ?listing2)
+
+    ?basePrice2 a io:BasePrice ;
+                time:inXSDDateTimeStamp ?observationDate2 .
+
+    FILTER (?observationDate2 >= "2026-02-01T00:00:00"^^xsd:dateTime && 
+            ?observationDate2 <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+    OPTIONAL {
+      ?basePrice2 io:hasValue ?spec2 .
+      ?spec2 gr:hasCurrencyValue ?priceValue2 ;
+             gr:hasCurrency "USD" .
+    }
+  }
+
+  # Get the property type from listing or real estate entity
+  OPTIONAL {
+    ?listing rdf:type ?propertyType .
+  }
+}

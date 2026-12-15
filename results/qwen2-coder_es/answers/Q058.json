@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "realEstate"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q058",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?realEstate is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?realEstate is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)"
+  ]
+}

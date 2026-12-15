@@ -1,0 +1,85 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?month (AVG(?pricePerM2) AS ?avgPricePerM2USD)
+WHERE {
+  VALUES ?monthStart {
+    "2025-02-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-03-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-04-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-05-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-06-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-07-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-08-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-09-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-10-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-11-01T00:00:00-03:00"^^xsd:dateTime
+    "2025-12-01T00:00:00-03:00"^^xsd:dateTime
+    "2026-01-01T00:00:00-03:00"^^xsd:dateTime
+    "2026-02-01T00:00:00-03:00"^^xsd:dateTime
+  }
+
+  BIND(xsd:dateTime(CONCAT(SUBSTR(STR(?monthStart),1,7),"-01T00:00:00-03:00")) AS ?month)
+  BIND(xsd:dateTime(CONCAT(
+    STR(xsd:integer(SUBSTR(STR(?monthStart),1,4)) + IF(xsd:integer(SUBSTR(STR(?monthStart),6,2))=12,1,0)),
+    "-",
+    IF(xsd:integer(SUBSTR(STR(?monthStart),6,2))=12,"01",STR(xsd:integer(SUBSTR(STR(?monthStart),6,2))+1)),
+    "-01T00:00:00-03:00")) AS ?nextMonthStart)
+
+  ?realEstate a io:Land ;
+              io:hasRealEstateFeature ?neighborhoodFeature .
+  ?neighborhoodFeature io:hasValue ?neighborhood .
+  ?neighborhood a ter:GatedNeighborhood .
+
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress (io:municipality|io:town|io:province|io:neighborhood|ter:locatedIn)* ?granLaPlata .
+  VALUES ?granLaPlata {
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+    <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>
+    <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>
+  }
+
+  ?listing a pronto:RealEstateListing ;
+           gr:includes ?realEstate ;
+           io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                time:hasTime ?priceTime .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceUSD .
+
+  ?realEstate io:hasRealEstateFeature ?surfaceFeature .
+  ?surfaceFeature a io:TotalSurface ;
+                  io:hasSurfaceValue ?surfaceValue .
+  ?surfaceValue gr:hasUnitOfMeasurement "m2" ;
+                gr:hasValue ?surfaceM2 .
+
+  ?priceTime time:inXSDDateTimeStamp ?priceDate .
+  FILTER(?priceDate >= ?monthStart && ?priceDate < ?nextMonthStart)
+
+  {
+    SELECT ?listing ?monthStart (MAX(?priceDate) AS ?latestPriceDate)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               gr:includes ?realEstate ;
+               io:hasListingFeature ?priceFeature2 .
+      ?priceFeature2 a io:BasePrice ;
+                     io:hasPriceValue ?priceSpec2 ;
+                     time:hasTime ?priceTime2 .
+      ?priceSpec2 gr:hasCurrency "USD" .
+      ?priceTime2 time:inXSDDateTimeStamp ?priceDate2 .
+      FILTER(?priceDate2 >= ?monthStart && ?priceDate2 < ?nextMonthStart)
+    }
+    GROUP BY ?listing ?monthStart
+  }
+  FILTER(?priceDate = ?latestPriceDate)
+
+  BIND(?priceUSD / ?surfaceM2 AS ?pricePerM2)
+}
+GROUP BY ?month
+ORDER BY ?month

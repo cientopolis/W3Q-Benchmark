@@ -1,0 +1,25 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+
+SELECT ?inmobiliaria ?localidad ?tipoInmueble (COUNT(DISTINCT ?aviso) AS ?cantidadAvisos)
+WHERE {
+  ?aviso a pronto:RealEstateListing ;
+         sioc:has_creator ?inmobiliaria ;
+         io:hasFeature ?featureTipo ;
+         io:hasFeature ?featureAddress .
+  
+  ?featureTipo a io:RealEstateFeature ;
+               io:hasValue ?inmueble .
+  ?inmueble a ?tipoInmueble .
+  FILTER(?tipoInmueble IN (io:Apartment, io:House, io:Condominium, io:CondominiumUnit, io:Land, io:Store, io:Warehouse, io:Hotel, io:Farm, io:ParkingLot))
+  
+  ?featureAddress a io:Address ;
+                  io:hasAddressValue ?address .
+  ?address io:town ?localidad .
+}
+GROUP BY ?inmobiliaria ?localidad ?tipoInmueble
+ORDER BY ?inmobiliaria ?localidad ?tipoInmueble

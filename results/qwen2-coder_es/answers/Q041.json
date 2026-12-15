@@ -1,0 +1,41 @@
+{
+  "head": {
+    "vars": [
+      "broker",
+      "town",
+      "propertyType",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q041",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Condominium'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Condominium'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Store'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Store'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Warehouse'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Warehouse'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#ParkingLot'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#ParkingLot'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Hotel'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Hotel'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://rdfs.org/sioc/ns#about> declares domain <http://rdfs.org/sioc/ns#Item> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[UNBOUND_VARIABLE] ?propertyType is used in GROUP BY but is not in scope",
+    "[UNBOUND_VARIABLE] ?propertyType is used in aggregate but is not in scope"
+  ]
+}

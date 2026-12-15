@@ -1,0 +1,1346 @@
+{
+  "model": "openai_gpt41mini_es",
+  "gold_answers": "D:\\Documentos\\lucianaTanevitch-PhD\\benchmark\\answers",
+  "model_answers": "D:\\Documentos\\lucianaTanevitch-PhD\\generar query\\results\\openai_gpt41mini_es\\answers",
+  "model_metrics": "D:\\Documentos\\lucianaTanevitch-PhD\\generar query\\results\\openai_gpt41mini_es\\metrics",
+  "token_usage": {
+    "input_tokens_total": 2814143,
+    "output_tokens_total": 121723,
+    "queries_with_usage": 100,
+    "queries_without_usage": [],
+    "per_query": {
+      "Q001": {
+        "input_tokens": 21054,
+        "output_tokens": 689,
+        "attempt_count": 2
+      },
+      "Q002": {
+        "input_tokens": 31911,
+        "output_tokens": 1341,
+        "attempt_count": 3
+      },
+      "Q003": {
+        "input_tokens": 34120,
+        "output_tokens": 2333,
+        "attempt_count": 3
+      },
+      "Q004": {
+        "input_tokens": 32305,
+        "output_tokens": 1459,
+        "attempt_count": 3
+      },
+      "Q005": {
+        "input_tokens": 21119,
+        "output_tokens": 903,
+        "attempt_count": 2
+      },
+      "Q006": {
+        "input_tokens": 31131,
+        "output_tokens": 796,
+        "attempt_count": 3
+      },
+      "Q007": {
+        "input_tokens": 33886,
+        "output_tokens": 2725,
+        "attempt_count": 3
+      },
+      "Q008": {
+        "input_tokens": 31714,
+        "output_tokens": 1032,
+        "attempt_count": 3
+      },
+      "Q009": {
+        "input_tokens": 31730,
+        "output_tokens": 1065,
+        "attempt_count": 3
+      },
+      "Q010": {
+        "input_tokens": 32091,
+        "output_tokens": 1191,
+        "attempt_count": 3
+      },
+      "Q011": {
+        "input_tokens": 20943,
+        "output_tokens": 364,
+        "attempt_count": 2
+      },
+      "Q012": {
+        "input_tokens": 32308,
+        "output_tokens": 1796,
+        "attempt_count": 3
+      },
+      "Q013": {
+        "input_tokens": 32394,
+        "output_tokens": 1423,
+        "attempt_count": 3
+      },
+      "Q014": {
+        "input_tokens": 10280,
+        "output_tokens": 224,
+        "attempt_count": 1
+      },
+      "Q015": {
+        "input_tokens": 33641,
+        "output_tokens": 3709,
+        "attempt_count": 3
+      },
+      "Q016": {
+        "input_tokens": 32023,
+        "output_tokens": 1140,
+        "attempt_count": 3
+      },
+      "Q017": {
+        "input_tokens": 32133,
+        "output_tokens": 1701,
+        "attempt_count": 3
+      },
+      "Q018": {
+        "input_tokens": 33047,
+        "output_tokens": 2071,
+        "attempt_count": 3
+      },
+      "Q019": {
+        "input_tokens": 20835,
+        "output_tokens": 869,
+        "attempt_count": 2
+      },
+      "Q020": {
+        "input_tokens": 33427,
+        "output_tokens": 2933,
+        "attempt_count": 3
+      },
+      "Q021": {
+        "input_tokens": 31982,
+        "output_tokens": 1059,
+        "attempt_count": 3
+      },
+      "Q022": {
+        "input_tokens": 10135,
+        "output_tokens": 147,
+        "attempt_count": 1
+      },
+      "Q023": {
+        "input_tokens": 31367,
+        "output_tokens": 971,
+        "attempt_count": 3
+      },
+      "Q024": {
+        "input_tokens": 20773,
+        "output_tokens": 690,
+        "attempt_count": 2
+      },
+      "Q025": {
+        "input_tokens": 31503,
+        "output_tokens": 1393,
+        "attempt_count": 3
+      },
+      "Q026": {
+        "input_tokens": 20755,
+        "output_tokens": 615,
+        "attempt_count": 2
+      },
+      "Q027": {
+        "input_tokens": 33043,
+        "output_tokens": 2595,
+        "attempt_count": 3
+      },
+      "Q028": {
+        "input_tokens": 31826,
+        "output_tokens": 1089,
+        "attempt_count": 3
+      },
+      "Q029": {
+        "input_tokens": 31794,
+        "output_tokens": 1714,
+        "attempt_count": 3
+      },
+      "Q030": {
+        "input_tokens": 32374,
+        "output_tokens": 1729,
+        "attempt_count": 3
+      },
+      "Q031": {
+        "input_tokens": 32532,
+        "output_tokens": 2317,
+        "attempt_count": 3
+      },
+      "Q032": {
+        "input_tokens": 32039,
+        "output_tokens": 2034,
+        "attempt_count": 3
+      },
+      "Q033": {
+        "input_tokens": 31505,
+        "output_tokens": 550,
+        "attempt_count": 3
+      },
+      "Q034": {
+        "input_tokens": 31337,
+        "output_tokens": 724,
+        "attempt_count": 3
+      },
+      "Q035": {
+        "input_tokens": 31863,
+        "output_tokens": 1714,
+        "attempt_count": 3
+      },
+      "Q036": {
+        "input_tokens": 31086,
+        "output_tokens": 725,
+        "attempt_count": 3
+      },
+      "Q037": {
+        "input_tokens": 10149,
+        "output_tokens": 156,
+        "attempt_count": 1
+      },
+      "Q038": {
+        "input_tokens": 10130,
+        "output_tokens": 100,
+        "attempt_count": 1
+      },
+      "Q039": {
+        "input_tokens": 31352,
+        "output_tokens": 1056,
+        "attempt_count": 3
+      },
+      "Q040": {
+        "input_tokens": 32120,
+        "output_tokens": 2105,
+        "attempt_count": 3
+      },
+      "Q041": {
+        "input_tokens": 10146,
+        "output_tokens": 317,
+        "attempt_count": 1
+      },
+      "Q042": {
+        "input_tokens": 20764,
+        "output_tokens": 771,
+        "attempt_count": 2
+      },
+      "Q043": {
+        "input_tokens": 20540,
+        "output_tokens": 340,
+        "attempt_count": 2
+      },
+      "Q044": {
+        "input_tokens": 31027,
+        "output_tokens": 624,
+        "attempt_count": 3
+      },
+      "Q045": {
+        "input_tokens": 31720,
+        "output_tokens": 620,
+        "attempt_count": 3
+      },
+      "Q046": {
+        "input_tokens": 32233,
+        "output_tokens": 1675,
+        "attempt_count": 3
+      },
+      "Q047": {
+        "input_tokens": 31723,
+        "output_tokens": 1041,
+        "attempt_count": 3
+      },
+      "Q048": {
+        "input_tokens": 31170,
+        "output_tokens": 782,
+        "attempt_count": 3
+      },
+      "Q049": {
+        "input_tokens": 10276,
+        "output_tokens": 165,
+        "attempt_count": 1
+      },
+      "Q050": {
+        "input_tokens": 31520,
+        "output_tokens": 774,
+        "attempt_count": 3
+      },
+      "Q051": {
+        "input_tokens": 31235,
+        "output_tokens": 831,
+        "attempt_count": 3
+      },
+      "Q052": {
+        "input_tokens": 32871,
+        "output_tokens": 2476,
+        "attempt_count": 3
+      },
+      "Q053": {
+        "input_tokens": 10171,
+        "output_tokens": 580,
+        "attempt_count": 1
+      },
+      "Q054": {
+        "input_tokens": 32269,
+        "output_tokens": 1749,
+        "attempt_count": 3
+      },
+      "Q055": {
+        "input_tokens": 31856,
+        "output_tokens": 1694,
+        "attempt_count": 3
+      },
+      "Q056": {
+        "input_tokens": 21112,
+        "output_tokens": 1163,
+        "attempt_count": 2
+      },
+      "Q057": {
+        "input_tokens": 31108,
+        "output_tokens": 695,
+        "attempt_count": 3
+      },
+      "Q058": {
+        "input_tokens": 31013,
+        "output_tokens": 627,
+        "attempt_count": 3
+      },
+      "Q059": {
+        "input_tokens": 31304,
+        "output_tokens": 879,
+        "attempt_count": 3
+      },
+      "Q060": {
+        "input_tokens": 33906,
+        "output_tokens": 3997,
+        "attempt_count": 3
+      },
+      "Q061": {
+        "input_tokens": 30921,
+        "output_tokens": 464,
+        "attempt_count": 3
+      },
+      "Q062": {
+        "input_tokens": 32242,
+        "output_tokens": 1746,
+        "attempt_count": 3
+      },
+      "Q063": {
+        "input_tokens": 31598,
+        "output_tokens": 981,
+        "attempt_count": 3
+      },
+      "Q064": {
+        "input_tokens": 31166,
+        "output_tokens": 735,
+        "attempt_count": 3
+      },
+      "Q065": {
+        "input_tokens": 31683,
+        "output_tokens": 701,
+        "attempt_count": 3
+      },
+      "Q066": {
+        "input_tokens": 30903,
+        "output_tokens": 456,
+        "attempt_count": 3
+      },
+      "Q067": {
+        "input_tokens": 33587,
+        "output_tokens": 2724,
+        "attempt_count": 3
+      },
+      "Q068": {
+        "input_tokens": 31743,
+        "output_tokens": 1449,
+        "attempt_count": 3
+      },
+      "Q069": {
+        "input_tokens": 10228,
+        "output_tokens": 181,
+        "attempt_count": 1
+      },
+      "Q070": {
+        "input_tokens": 32117,
+        "output_tokens": 1275,
+        "attempt_count": 3
+      },
+      "Q071": {
+        "input_tokens": 31661,
+        "output_tokens": 1339,
+        "attempt_count": 3
+      },
+      "Q072": {
+        "input_tokens": 32212,
+        "output_tokens": 1492,
+        "attempt_count": 3
+      },
+      "Q073": {
+        "input_tokens": 32420,
+        "output_tokens": 1658,
+        "attempt_count": 3
+      },
+      "Q074": {
+        "input_tokens": 31005,
+        "output_tokens": 549,
+        "attempt_count": 3
+      },
+      "Q075": {
+        "input_tokens": 31791,
+        "output_tokens": 1146,
+        "attempt_count": 3
+      },
+      "Q076": {
+        "input_tokens": 31017,
+        "output_tokens": 654,
+        "attempt_count": 3
+      },
+      "Q077": {
+        "input_tokens": 33928,
+        "output_tokens": 1484,
+        "attempt_count": 3
+      },
+      "Q078": {
+        "input_tokens": 32361,
+        "output_tokens": 1746,
+        "attempt_count": 3
+      },
+      "Q079": {
+        "input_tokens": 31351,
+        "output_tokens": 1048,
+        "attempt_count": 3
+      },
+      "Q080": {
+        "input_tokens": 32240,
+        "output_tokens": 1829,
+        "attempt_count": 3
+      },
+      "Q081": {
+        "input_tokens": 10278,
+        "output_tokens": 220,
+        "attempt_count": 1
+      },
+      "Q082": {
+        "input_tokens": 32126,
+        "output_tokens": 1012,
+        "attempt_count": 3
+      },
+      "Q083": {
+        "input_tokens": 31579,
+        "output_tokens": 1183,
+        "attempt_count": 3
+      },
+      "Q084": {
+        "input_tokens": 32623,
+        "output_tokens": 1776,
+        "attempt_count": 3
+      },
+      "Q085": {
+        "input_tokens": 31212,
+        "output_tokens": 926,
+        "attempt_count": 3
+      },
+      "Q086": {
+        "input_tokens": 31733,
+        "output_tokens": 1109,
+        "attempt_count": 3
+      },
+      "Q087": {
+        "input_tokens": 10271,
+        "output_tokens": 173,
+        "attempt_count": 1
+      },
+      "Q088": {
+        "input_tokens": 31463,
+        "output_tokens": 1066,
+        "attempt_count": 3
+      },
+      "Q089": {
+        "input_tokens": 10132,
+        "output_tokens": 146,
+        "attempt_count": 1
+      },
+      "Q090": {
+        "input_tokens": 30947,
+        "output_tokens": 546,
+        "attempt_count": 3
+      },
+      "Q091": {
+        "input_tokens": 30931,
+        "output_tokens": 531,
+        "attempt_count": 3
+      },
+      "Q092": {
+        "input_tokens": 10138,
+        "output_tokens": 159,
+        "attempt_count": 1
+      },
+      "Q093": {
+        "input_tokens": 31691,
+        "output_tokens": 1293,
+        "attempt_count": 3
+      },
+      "Q094": {
+        "input_tokens": 31563,
+        "output_tokens": 1214,
+        "attempt_count": 3
+      },
+      "Q095": {
+        "input_tokens": 31747,
+        "output_tokens": 1758,
+        "attempt_count": 3
+      },
+      "Q096": {
+        "input_tokens": 31695,
+        "output_tokens": 1625,
+        "attempt_count": 3
+      },
+      "Q097": {
+        "input_tokens": 34829,
+        "output_tokens": 5403,
+        "attempt_count": 3
+      },
+      "Q098": {
+        "input_tokens": 31367,
+        "output_tokens": 1167,
+        "attempt_count": 3
+      },
+      "Q099": {
+        "input_tokens": 10132,
+        "output_tokens": 246,
+        "attempt_count": 1
+      },
+      "Q100": {
+        "input_tokens": 31791,
+        "output_tokens": 1466,
+        "attempt_count": 3
+      }
+    }
+  },
+  "summary": {
+    "WRONG_RESULT": 13,
+    "EXEC_ERROR": 36,
+    "INVALID_QUERY": 34,
+    "NO_RESULT": 17
+  },
+  "pipeline_summary": {
+    "questions_with_nonempty_gold": 100,
+    "invalid_generations": 68,
+    "invalid_queries_without_nonempty_result": 68,
+    "invalid_queries_with_nonempty_result": 0,
+    "generation_errors": 0,
+    "validated_queries": 32,
+    "validated_query_outcomes": {
+      "execution_error": 2,
+      "no_result": 17,
+      "wrong_result": 13,
+      "correct": 0,
+      "missing_answer": 0
+    },
+    "invalid_query_nonempty_outcomes": {
+      "wrong_result": 0,
+      "correct": 0
+    }
+  },
+  "row_major_metrics": {
+    "evaluated_questions": 100,
+    "macro_f1": 0.03341119603516189,
+    "em": 0.0
+  },
+  "results": [
+    {
+      "query_id": "Q001",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q002",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'pronto:RealEstateListing' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q003",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"as\" \"AS \"\" at line 28, column 33.\nWas expecting one of:\n    \")\" ...\n    \"=\" ...\n    \"!=\" ...\n    \">\" ...\n    \"<\" ...\n    \"<=\" ...\n    \">=\" ...\n    \"||\" ...\n    \"&&\" ...\n    \"+\" ...\n    \"-\" ...\n    \"*\" ...\n    \"/\" ...\n    \"not\" ...\n    \"in\" ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NEGATIVE> ...\n    <DECIMAL_POSITIVE> ...\n    <DECIMAL_NEGATIVE> ...\n    <DOUBLE_POSITIVE> ...\n    <DOUBLE_NEGATIVE> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q004",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#realEstate>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q005",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q006",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:includes' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q007",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q008",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?apartment is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?apartment is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q009",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q010",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q011",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.222222",
+      "row_major_f1": 0.2222222222222222,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q012",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:locatedIn' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q013",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?realEstate is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?realEstate is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q014",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.125000",
+      "row_major_f1": 0.125,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q015",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'pronto:RealEstateListing' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q016",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/pronto#NumberOfRooms>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#realEstate>', \"[DOMAIN_VIOLATION] ?feature_rooms is explicitly typed as ['http://sw.cientopolis.org/pronto#NumberOfRooms'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?feature_rooms is explicitly typed as ['http://sw.cientopolis.org/pronto#NumberOfRooms'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?feature_rooms is explicitly typed as ['http://sw.cientopolis.org/pronto#NumberOfRooms'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q017",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q018",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[RANGE_VIOLATION] ?roomsFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Feature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q019",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.666667",
+      "row_major_f1": 0.6666666666666666,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q020",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#includes>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q021",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'sioc:has_creator' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q022",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q023",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q024",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q025",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q026",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q027",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'ofn:subtractDateTime' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q028",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?town is explicitly typed as ['http://sw.cientopolis.org/inmontology#Town'] while <http://sw.cientopolis.org/inmontology/ter#locatedIn> declares domain <http://sw.cientopolis.org/inmontology/ter#Region> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q029",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <https://karlhammar.com/owl2oas/o2o.owl#RealEstateListing>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q030",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <https://w3id.org/rec/core/includes> declares domain <https://w3id.org/rec/core/Collection> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q031",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"UNDEF\" \"UNDEF \"\" at line 54, column 50.\nWas expecting one of:\n    \"(\" ...\n    \"!\" ...\n    \"+\" ...\n    \"-\" ...\n    \"not\" ...\n    \"exists\" ...\n    \"str\" ...\n    \"lang\" ...\n    \"langmatches\" ...\n    \"datatype\" ...\n    \"bound\" ...\n    \"sameTerm\" ...\n    <IS_IRI> ...\n    \"isBlank\" ...\n    \"isLiteral\" ...\n    \"isNumeric\" ...\n    \"coalesce\" ...\n    \"bnode\" ...\n    \"strdt\" ...\n    \"strlang\" ...\n    \"uuid\" ...\n    \"struuid\" ...\n    <IRI> ...\n    \"if\" ...\n    \"count\" ...\n  ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q032",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"UNDEF\" \"UNDEF \"\" at line 46, column 81.\nWas expecting one of:\n    \"(\" ...\n    \"!\" ...\n    \"+\" ...\n    \"-\" ...\n    \"not\" ...\n    \"exists\" ...\n    \"str\" ...\n    \"lang\" ...\n    \"langmatches\" ...\n    \"datatype\" ...\n    \"bound\" ...\n    \"sameTerm\" ...\n    <IS_IRI> ...\n    \"isBlank\" ...\n    \"isLiteral\" ...\n    \"isNumeric\" ...\n    \"coalesce\" ...\n    \"bnode\" ...\n    \"strdt\" ...\n    \"strlang\" ...\n    \"uuid\" ...\n    \"struuid\" ...\n    <IRI> ...\n    \"if\" ...\n    \"count\" ...\n  ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q033",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[RANGE_VIOLATION] ?localidad is explicitly typed as ['http://sw.cientopolis.org/inmontology/ter#Locality'] while <http://sw.cientopolis.org/inmontology#town> declares range <http://sw.cientopolis.org/inmontology#Town> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q034",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[RANGE_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Feature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q035",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 27, column 58.  Encountered: '40' (40), after prefix \"STDDEV\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q036",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q037",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q038",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q039",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q040",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:includes' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q041",
+      "validation_status": "VALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Multiple prefix declarations for prefix 'io'",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q042",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.153846",
+      "row_major_f1": 0.15384615384615385,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q043",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.285714",
+      "row_major_f1": 0.2857142857142857,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q044",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://xmlns.com/foaf/0.1/name>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q045",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q046",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[RANGE_VIOLATION] ?geomFeature is explicitly typed as ['http://www.opengis.net/ont/geosparql#Geometry'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?geomFeature is explicitly typed as ['http://www.opengis.net/ont/geosparql#Geometry'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q047",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q048",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q049",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q050",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q051",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <https://w3id.org/rec/core/includes> declares domain <https://w3id.org/rec/core/Collection> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q052",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#refersTo>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q053",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q054",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q055",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 21, column 73.  Encountered: '40' (40), after prefix \"STDDEV_POP\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q056",
+      "validation_status": "VALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: BIND clause alias 'locality' was previously used",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q057",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q058",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q059",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <https://karlhammar.com/owl2oas/o2o.owl#RealEstateListing>', '[UNKNOWN_PROPERTY] Property not found in ontology: <https://karlhammar.com/owl2oas/o2o.owl#hasOfferFlow>', '[UNKNOWN_PROPERTY] Property not found in ontology: <https://karlhammar.com/owl2oas/o2o.owl#realEstate>', '[UNKNOWN_PROPERTY] Property not found in ontology: <https://karlhammar.com/owl2oas/o2o.owl#hasEntry>', '[UNKNOWN_PROPERTY] Property not found in ontology: <https://karlhammar.com/owl2oas/o2o.owl#hasExit>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q060",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q061",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://rdfs.org/sioc/ns#name>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q062",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#realEstate>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q063",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q064",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q065",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#has_value_numeric>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q066",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood'] while <http://sw.cientopolis.org/inmontology#neighborhood> declares range <http://sw.cientopolis.org/inmontology#Neighborhood> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q067",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#includes>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q068",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'pronto:RealEstateListing' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q069",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.333333",
+      "row_major_f1": 0.3333333333333333,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q070",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q071",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#includes>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q072",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q073",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#includes>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q074",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'gr:hasValue' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q075",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q076",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#includes>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q077",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#realEstate>', \"[RANGE_VIOLATION] ?featureRooms is explicitly typed as ['http://sw.cientopolis.org/inmontology#Feature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q078",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'gr:hasValue' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q079",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \",\" \", \"\" at line 12, column 49.\nWas expecting one of:\n    \")\" ...\n    \"=\" ...\n    \"!=\" ...\n    \">\" ...\n    \"<\" ...\n    \"<=\" ...\n    \">=\" ...\n    \"||\" ...\n    \"&&\" ...\n    \"+\" ...\n    \"-\" ...\n    \"*\" ...\n    \"/\" ...\n    \"not\" ...\n    \"in\" ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NEGATIVE> ...\n    <DECIMAL_POSITIVE> ...\n    <DECIMAL_NEGATIVE> ...\n    <DOUBLE_POSITIVE> ...\n    <DOUBLE_NEGATIVE> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q080",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[RANGE_VIOLATION] ?roomsFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Feature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?areaValueFeature is explicitly typed as ['http://sw.cientopolis.org/pronto#SizeSpecification'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q081",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q082",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#refersToRealEstate>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q083",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q084",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#includes>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q085",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q086",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#includes>', \"[RANGE_VIOLATION] ?locality is explicitly typed as ['http://sw.cientopolis.org/inmontology/ter#Locality'] while <http://sw.cientopolis.org/inmontology#town> declares range <http://sw.cientopolis.org/inmontology#Town> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q087",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.531646",
+      "row_major_f1": 0.5316455696202531,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q088",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q089",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q090",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.685714",
+      "row_major_f1": 0.6857142857142857,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q091",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q092",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q093",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q094",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares range <http://www.w3.org/2000/01/rdf-schema#Literal> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q095",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <https://karlhammar.com/owl2oas/o2o.owl#has_number_of_rooms>', \"[RANGE_VIOLATION] ?featureNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?featureNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?featureNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Address> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?featureNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q096",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q097",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#hasValue>', \"[DOMAIN_VIOLATION] ?propertyNow is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyTwoYearsAgo is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q098",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q099",
+      "validation_status": "VALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.336977",
+      "row_major_f1": 0.3369770863989891,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q100",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#includes>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    }
+  ]
+}

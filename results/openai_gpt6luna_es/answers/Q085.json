@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "listing1",
+      "listing2",
+      "property1",
+      "property2"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q085",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

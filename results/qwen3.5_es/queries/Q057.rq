@@ -1,0 +1,16 @@
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/> .
+
+SELECT ?property ?geometryType ?wktValue
+WHERE {
+  ?property a rec:RealEstate ;
+            geo:hasGeometry ?geom .
+  
+  OPTIONAL {
+    ?geom geo:wktLiteral ?wktValue .
+  }
+  
+  BIND(STR(?geom) AS ?geometryType)
+}

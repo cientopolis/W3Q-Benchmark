@@ -1,0 +1,12 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?neighborhood (COUNT(?realEstate) AS ?count)
+WHERE {
+  ?realEstate a rec:RealEstate ;
+               io:locatedIn ?neighborhood .
+  ?neighborhood a ter:GatedNeighborhood ;
+                 io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+}
+GROUP BY ?neighborhood
+ORDER BY DESC(?count)

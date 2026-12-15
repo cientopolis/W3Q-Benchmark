@@ -1,0 +1,102 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2006/time#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?groupLabel (AVG(?priceUSD) AS ?avgPriceUSD) WHERE {
+  VALUES ?refPoint {"POINT(-57.9566035 -34.9228932)"^^geo:wktLiteral}
+  
+  # Group 1: Houses with swimming pool in City Bell or Gonnet neighborhoods
+  UNION {
+    SELECT DISTINCT (io:"Houses with Swimming Pool"^^xsd:string AS ?groupLabel) WHERE {
+      ?listing a pronto:RealEstateListing ;
+                io:hasFeature ?priceFeat .
+      
+      OPTIONAL { 
+        ?listing gr:isOfferingOf ?propertyIRI .
+      }
+      
+      # Check for house type and swimming pool feature on property or listing
+      OPTIONAL { 
+        ?propertyIRI io:hasRealEstateFeature ?houseType ;
+                      io:hasRealEstateFeature ?poolFeat .
+        FILTER (?houseType a io:House)
+        FILTER (?poolFeat a io:SwimmingPool)
+      }
+      
+      # Link to address and neighborhood via postal address -> town/locality
+      OPTIONAL { 
+        ?propertyIRI hasRealEstateFeature ?addressFeat ;
+                      io:hasAddressValue ?postalAddr .
+        ?postalAddr io:municipality ?muni .
+        FILTER (?muri = <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires> || 
+                ?muri = <http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell>)
+      }
+      
+      # Get price specification with USD currency and latest observation in activity window
+      OPTIONAL { 
+        ?priceFeat io:hasPriceValue ?spec .
+        FILTER (?spec a gr:PriceSpecification)
+        ?spec gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?priceUSD .
+        
+        # Filter by time - use latest price in activity window (3 months before reference date 2026-05-01)
+        OPTIONAL { 
+          ?poolFeat io:hasTime ?timeObs .
+          BIND("2026-05-01T00:00:00"^^xsd:dateTime AS ?refDate)
+          BIND(?refDate - "P3M"^^xsd:duration AS ?windowStart)
+          FILTER (?timeObs >= ?windowStart && ?timeObs <= ?refDate)
+        }
+      }
+    }
+  } UNION {
+    # Group 2: Apartments within 500m of Cathedral reference point
+    SELECT DISTINCT (io:"Apartments near Cathedral"^^xsd:string AS ?groupLabel) WHERE {
+      ?listing a pronto:RealEstateListing ;
+                io:hasFeature ?priceFeat .
+      
+      OPTIONAL { 
+        ?listing gr:isOfferingOf ?propertyIRI .
+      }
+      
+      # Check for apartment type via hasRealEstateFeature or similar property classification
+      OPTIONAL { 
+        ?propertyIRI io:hasRealEstateFeature ?typeFeat .
+        FILTER (?typeFeat a io:Apartment)
+      }
+      
+      # Get geometry and calculate distance to reference point (500m tolerance for "near")
+      OPTIONAL { 
+        ?propertyIRI geo:asWKT ?wktCoord .
+        
+        BIND(?refPoint AS ?refPointLiteral)
+        FILTER (geof:distance(?wktCoord, ?refPointLiteral, uom:meter) <= 500)
+      }
+      
+      # Get price specification with USD currency and latest observation in activity window
+      OPTIONAL { 
+        ?priceFeat io:hasPriceValue ?spec .
+        FILTER (?spec a gr:PriceSpecification)
+        ?spec gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?priceUSD .
+        
+        # Filter by time - use latest price in activity window (3 months before reference date 2026-05-01)
+        OPTIONAL { 
+          ?typeFeat io:hasTime ?timeObs .
+          BIND("2026-05-01T00:00:00"^^xsd:dateTime AS ?refDate)
+          BIND(?refDate - "P3M"^^xsd:duration AS ?windowStart)
+          FILTER (?timeObs >= ?windowStart && ?timeObs <= ?refDate)
+        }
+      }
+    }
+  }
+} GROUP BY ?groupLabel

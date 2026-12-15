@@ -1,0 +1,13 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?localidad (COUNT(?inmueble) AS ?num_inmuebles)
+WHERE {
+  ?inmueble a io:RealEstate ;
+             io:municipality <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> ;
+             io:PropertyAge [ io:hasTime ?tiempo ] .
+  FILTER (time:inXSDDateTimeStamp(?tiempo) >= xsd:dateTime('2026-02-01T00:00:00-03:00'))
+}
+GROUP BY ?localidad
+HAVING (?num_inmuebles >= 5)

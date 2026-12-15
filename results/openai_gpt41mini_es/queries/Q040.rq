@@ -1,0 +1,60 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?realEstate (AVG(?priceLast) AS ?avgPriceLast) (AVG(?priceFirst) AS ?avgPriceFirst) ((AVG(?priceLast) - AVG(?priceFirst)) AS ?priceDifference) WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refDate)
+  BIND("P3M"^^xsd:duration AS ?window)
+  BIND(xsd:dateTime(?refDate) - ?window AS ?windowStart)
+
+  ?listing a pronto:RealEstateListing ;
+           rec:includes ?realEstate ;
+           io:hasFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?timeInstant .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  ?timeInstant a time:Instant ;
+               time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= ?windowStart && ?obsDate <= ?refDate)
+
+  {
+    SELECT ?listing (MIN(?obsDate) AS ?firstDate) (MAX(?obsDate) AS ?lastDate) WHERE {
+      ?listing a pronto:RealEstateListing ;
+               io:hasFeature ?pf .
+      ?pf a io:BasePrice ;
+          io:hasPriceValue ?ps ;
+          io:hasTime ?ti .
+      ?ps gr:hasCurrency "USD" ;
+          gr:hasCurrencyValue ?pv .
+      ?ti a time:Instant ;
+          time:inXSDDateTimeStamp ?obsDate .
+      FILTER(?obsDate >= ?windowStart && ?obsDate <= ?refDate)
+    } GROUP BY ?listing
+  }
+
+  ?listing io:hasFeature ?pfFirst .
+  ?pfFirst a io:BasePrice ;
+           io:hasPriceValue ?psFirst ;
+           io:hasTime ?tiFirst .
+  ?psFirst gr:hasCurrency "USD" ;
+           gr:hasCurrencyValue ?priceFirst .
+  ?tiFirst a time:Instant ;
+           time:inXSDDateTimeStamp ?obsDateFirst .
+  FILTER(?obsDateFirst = ?firstDate)
+
+  ?listing io:hasFeature ?pfLast .
+  ?pfLast a io:BasePrice ;
+          io:hasPriceValue ?psLast ;
+          io:hasTime ?tiLast .
+  ?psLast gr:hasCurrency "USD" ;
+          gr:hasCurrencyValue ?priceLast .
+  ?tiLast a time:Instant ;
+          time:inXSDDateTimeStamp ?obsDateLast .
+  FILTER(?obsDateLast = ?lastDate)
+}
+GROUP BY ?realEstate
+ORDER BY ?realEstate

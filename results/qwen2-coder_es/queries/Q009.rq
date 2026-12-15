@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?month (AVG(?price) AS ?averagePrice)
+WHERE {
+  ?listing a io:RealEstateListing ;
+    io:hasTime [ time:inXSDDateTimeStamp ?observationDate ] ;
+    io:hasRealEstateFeature [
+      a io:Address ;
+      io:hasAddressValue <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+    ] ;
+    io:hasPriceValue [ gr:hasCurrency "USD" ; gr:hasCurrencyValue ?price ] .
+  FILTER (YEAR(?observationDate) = 2025)
+}
+GROUP BY ?month
+ORDER BY DESC(?averagePrice) LIMIT 1

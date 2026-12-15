@@ -1,0 +1,39 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?locality
+       (COUNT(DISTINCT ?realEstate) AS ?totalCount)
+       (COUNT(DISTINCT ?incompleteRealEstate) AS ?incompleteCount)
+       ( (COUNT(DISTINCT ?incompleteRealEstate) * 100.0) / COUNT(DISTINCT ?realEstate) AS ?percentageIncomplete)
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refDate)
+  BIND("P3M"^^xsd:duration AS ?activityWindow)
+  BIND(xsd:dateTime(?refDate) AS ?endDate)
+  BIND(xsd:dateTime(?refDate) - ?activityWindow AS ?startDate)
+
+  ?realEstate a rec:RealEstate .
+  ?realEstate io:hasFeature ?listingFeature .
+  ?listingFeature a io:ListingFeature .
+  ?listingFeature io:hasTime ?timeEntity .
+  ?timeEntity time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= ?startDate && ?obsDate <= ?endDate)
+
+  OPTIONAL {
+    ?realEstate io:hasRealEstateFeature ?addressFeature .
+    ?addressFeature a io:Address .
+    ?addressFeature io:hasAddressValue ?postalAddress .
+    ?postalAddress io:town ?locality .
+  }
+  BIND(COALESCE(?locality, "Unknown") AS ?locality)
+
+  FILTER NOT EXISTS {
+    ?realEstate io:hasRealEstateFeature ?addressFeature2 .
+    ?addressFeature2 a io:Address .
+    ?addressFeature2 io:hasAddressValue ?postalAddress2 .
+  }
+  BIND(?realEstate AS ?incompleteRealEstate)
+}
+GROUP BY ?locality
+ORDER BY DESC(?percentageIncomplete)

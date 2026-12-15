@@ -1,0 +1,13 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q076",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: variable 'year' in projection not present in GROUP BY.",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[UNBOUND_VARIABLE] ?year is used in aggregate but is not in scope"
+  ]
+}

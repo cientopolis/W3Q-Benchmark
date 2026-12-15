@@ -1,0 +1,15 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?month (COUNT(?listing) AS ?count)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           time:hasTime/time:inXSDDateTimeStamp ?date .
+  BIND(xsd:dateTime(?date) AS ?dt)
+  BIND(MONTH(?dt) AS ?month)
+}
+GROUP BY ?month
+ORDER BY DESC(?count)
+LIMIT 1

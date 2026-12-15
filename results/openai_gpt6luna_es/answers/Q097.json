@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "sameTypicalProduct",
+      "currentType",
+      "currentAreaRange",
+      "currentRoomsRange",
+      "currentAgeRange",
+      "pastType",
+      "pastAreaRange",
+      "pastRoomsRange",
+      "pastAgeRange"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q097",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

@@ -1,0 +1,33 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+
+SELECT ?propertyType (COUNT(?listing) AS ?count)
+WHERE {
+  VALUES ?userAccountName {"Deanna Watts"}
+  
+  OPTIONAL {
+    ?posting a pronto:RealEstateListing ;
+             sioc:has_creator ?userAccount .
+    
+    FILTER (?userAccount = ?userAccountName || 
+            EXISTS { ?userAccount foaf:name "Deanna Watts" } )
+  }
+  
+  OPTIONAL {
+    ?listing io:hasFeature ?feature .
+    ?feature rdfs:subClassOf ?propertyType .
+    FILTER (isIRI(?propertyType) && STRSTARTS(STR(?propertyType), "io:") || 
+             STRSTARTS(STR(?propertyType), "rec:"))
+  }
+}
+GROUP BY ?propertyType
+ORDER BY DESC(?count)

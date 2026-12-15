@@ -1,0 +1,48 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?inmueble ?tipoInmueble ?tipoSuperficie ?superficie ?media ?desviacionEstandar
+WHERE {
+  {
+    SELECT ?tipoInmueble ?tipoSuperficie
+           (AVG(?valor) AS ?media)
+           (SQRT(AVG(?diferenciaCuadrada)) AS ?desviacionEstandar)
+    WHERE {
+      {
+        SELECT ?tipoInmueble ?tipoSuperficie ?inmueble
+               (SAMPLE(?valorBruto) AS ?valor)
+        WHERE {
+          ?inmueble a ?tipoInmueble ;
+                    io:hasRealEstateFeature ?superficieFeature .
+          ?superficieFeature a ?tipoSuperficie ;
+                             io:hasSurfaceValue ?especificacion .
+          ?especificacion gr:hasValue ?valorBruto .
+          FILTER(?tipoInmueble IN (io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:Hotel, io:House, io:Land, io:ParkingLot, io:Store, io:Warehouse))
+          FILTER(?tipoSuperficie IN (io:CoveredSurface, io:LandSurface, io:TotalSurface, io:UncoveredSurface))
+          FILTER(isNumeric(?valorBruto))
+        }
+        GROUP BY ?tipoInmueble ?tipoSuperficie ?inmueble
+      }
+      BIND((?valor - ?media) * (?valor - ?media) AS ?diferenciaCuadrada)
+    }
+    GROUP BY ?tipoInmueble ?tipoSuperficie
+  }
+  {
+    SELECT ?tipoInmueble ?tipoSuperficie ?inmueble
+           (SAMPLE(?valorBruto) AS ?superficie)
+    WHERE {
+      ?inmueble a ?tipoInmueble ;
+                io:hasRealEstateFeature ?superficieFeature .
+      ?superficieFeature a ?tipoSuperficie ;
+                         io:hasSurfaceValue ?especificacion .
+      ?especificacion gr:hasValue ?valorBruto .
+      FILTER(?tipoInmueble IN (io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:Hotel, io:House, io:Land, io:ParkingLot, io:Store, io:Warehouse))
+      FILTER(?tipoSuperficie IN (io:CoveredSurface, io:LandSurface, io:TotalSurface, io:UncoveredSurface))
+      FILTER(isNumeric(?valorBruto))
+    }
+    GROUP BY ?tipoInmueble ?tipoSuperficie ?inmueble
+  }
+  FILTER(ABS(?superficie - ?media) > ?desviacionEstandar)
+}

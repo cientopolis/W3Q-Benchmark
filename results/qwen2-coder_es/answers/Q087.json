@@ -1,0 +1,15 @@
+{
+  "head": {
+    "vars": [
+      "departmentLabel"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q087",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

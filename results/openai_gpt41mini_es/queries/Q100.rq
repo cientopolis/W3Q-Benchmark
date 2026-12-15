@@ -1,0 +1,29 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT (AVG(?durationDays) AS ?averagePublicationDays)
+WHERE {
+  {
+    SELECT ?listing (MIN(?obsDate) AS ?minDate) (MAX(?obsDate) AS ?maxDate)
+    WHERE {
+      BIND("2024-05-01T00:00:00-03:00"^^xsd:dateTime AS ?startWindow)
+      BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?endWindow)
+
+      ?listing a pronto:RealEstateListing ;
+               pronto:includes ?realEstate .
+      ?realEstate a io:Land .
+
+      ?listing io:hasFeature ?feature .
+      ?feature io:hasTime ?timeEntity .
+      ?timeEntity time:inXSDDateTimeStamp ?obsDate .
+      FILTER(?obsDate >= ?startWindow && ?obsDate <= ?endWindow)
+    }
+    GROUP BY ?listing
+  }
+  BIND(xsd:dateTime(?minDate) AS ?minDateTime)
+  BIND(xsd:dateTime(?maxDate) AS ?maxDateTime)
+  BIND((?maxDateTime - ?minDateTime) AS ?duration)
+  BIND((?maxDateTime - ?minDateTime) / "P1D"^^xsd:duration AS ?durationDays)
+}

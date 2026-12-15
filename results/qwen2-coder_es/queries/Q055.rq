@@ -1,0 +1,32 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?property ?surface ?meanSurface ?stdDeviation
+WHERE {
+  ?property a io:RealEstate ;
+             io:hasSurfaceValue ?surface .
+  ?surface gr:hasCurrency "USD"^^xsd:string ;
+            gr:hasCurrencyValue ?surfaceValue ;
+            gr:hasUnitOfMeasurement "m2"^^xsd:string .
+  
+  FILTER(?surfaceValue > 0)
+  
+  BIND((SELECT (AVG(?surfaceValue)) WHERE {
+    ?property a io:RealEstate ;
+               io:hasSurfaceValue ?surface .
+    ?surface gr:hasCurrency "USD"^^xsd:string ;
+              gr:hasCurrencyValue ?surfaceValue ;
+              gr:hasUnitOfMeasurement "m2"^^xsd:string .
+  }) AS ?meanSurface)
+  
+  BIND((SELECT (STDEV(?surfaceValue)) WHERE {
+    ?property a io:RealEstate ;
+               io:hasSurfaceValue ?surface .
+    ?surface gr:hasCurrency "USD"^^xsd:string ;
+              gr:hasCurrencyValue ?surfaceValue ;
+              gr:hasUnitOfMeasurement "m2"^^xsd:string .
+  }) AS ?stdDeviation)
+  
+  FILTER(?surfaceValue > (?meanSurface + ?stdDeviation))
+}

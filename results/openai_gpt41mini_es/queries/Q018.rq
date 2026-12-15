@@ -1,0 +1,43 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT (AVG(?pricePerM2) AS ?avgPricePerM2USD)
+WHERE {
+  ?re a io:Apartment .
+  ?re io:hasRealEstateFeature ?roomsFeature .
+  ?roomsFeature a io:Feature .
+  ?roomsFeature io:hasLiteralValue ?roomsValue .
+  FILTER(xsd:integer(?roomsValue) = 2)
+  ?re io:hasRealEstateFeature ?ageFeature .
+  ?ageFeature a io:PropertyAge .
+  ?ageFeature io:hasLiteralValue ?ageValue .
+  FILTER(xsd:integer(?ageValue) >= 30 && xsd:integer(?ageValue) <= 40)
+  ?re io:hasRealEstateFeature ?surfaceFeature .
+  ?surfaceFeature a io:TotalSurface .
+  ?surfaceFeature io:hasSurfaceValue ?surfaceSizeSpec .
+  ?surfaceSizeSpec gr:hasUnitOfMeasurement "m2" .
+  ?surfaceSizeSpec gr:hasValue ?surfaceValue .
+  FILTER(?surfaceValue > 0)
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature .
+  ?priceFeature a io:BasePrice .
+  ?priceFeature io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" .
+  ?priceSpec gr:hasCurrencyValue ?priceValue .
+  ?priceFeature io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  ?listing io:hasFeature ?listingFeature .
+  ?listingFeature io:hasValue ?re .
+  ?re geo:hasGeometry ?geom .
+  ?geom geo:asWKT ?wkt .
+  FILTER(geof:sfWithin(?wkt,
+    "POLYGON((-57.968545 -34.900609, -57.975368 -34.906276, -57.96833 -34.911273, -57.961807 -34.905572, -57.968545 -34.900609))"^^geo:wktLiteral))
+  BIND((?priceValue / ?surfaceValue) AS ?pricePerM2)
+}

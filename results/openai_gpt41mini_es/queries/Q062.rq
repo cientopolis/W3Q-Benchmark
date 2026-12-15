@@ -1,0 +1,48 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT (AVG(?durationDays) AS ?averageTimeOnMarketDays)
+WHERE {
+  BIND("2025-05-01T00:00:00-03:00"^^xsd:dateTime AS ?startPeriod)
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?endPeriod)
+
+  ?realEstate a rec:RealEstate .
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?postalAddress .
+  {
+    ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+  }
+  UNION
+  {
+    ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>
+  }
+  UNION
+  {
+    ?postalAddress io:town <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>
+  }
+
+  ?listing a pronto:RealEstateListing ;
+           io:realEstate ?realEstate .
+
+  ?listing io:hasFeature ?entryFeature .
+  ?entryFeature a io:Feature ;
+                io:hasTime ?entryTime .
+  ?entryTime time:inXSDDateTimeStamp ?entryDate .
+  FILTER(?entryDate >= ?startPeriod && ?entryDate <= ?endPeriod)
+
+  ?listing io:hasFeature ?exitFeature .
+  ?exitFeature a io:Feature ;
+               io:hasTime ?exitTime .
+  ?exitTime time:inXSDDateTimeStamp ?exitDate .
+  FILTER(?exitDate >= ?startPeriod && ?exitDate <= ?endPeriod)
+
+  FILTER(?exitDate >= ?entryDate)
+
+  BIND((xsd:dateTime(?exitDate) - xsd:dateTime(?entryDate)) AS ?durationTime)
+  BIND((?durationTime / "P1D"^^xsd:duration) AS ?durationDays)
+}

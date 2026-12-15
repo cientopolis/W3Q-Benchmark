@@ -1,0 +1,20 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?month (COUNT(DISTINCT ?property) AS ?propertyCount)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?price .
+  ?property a rec:RealEstate .
+  ?price a io:BasePrice ;
+         io:hasTime ?instant .
+  ?instant time:inXSDDateTimeStamp ?dateTime .
+  BIND(MONTH(?dateTime) AS ?month)
+}
+GROUP BY ?month
+ORDER BY DESC(?propertyCount)

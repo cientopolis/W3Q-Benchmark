@@ -1,0 +1,25 @@
+{
+  "head": {
+    "vars": [
+      "neighborhoodName",
+      "averagePricePerSquareMeter"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q013",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[RANGE_VIOLATION] ?neighborhoodFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?neighborhoodFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?neighborhoodFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[UNBOUND_VARIABLE] ?area is used in BIND but is not in scope",
+    "[UNBOUND_VARIABLE] ?neighborhoodName is used in GROUP BY but is not in scope",
+    "[UNBOUND_VARIABLE] ?neighborhoodName is used in aggregate but is not in scope"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "inmobiliaria",
+      "localidad",
+      "avisosActivos"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q021",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

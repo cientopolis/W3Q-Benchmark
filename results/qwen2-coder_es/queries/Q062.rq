@@ -1,0 +1,13 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT AVG(?timeOnMarket) AS ?averageTimeOnMarket
+WHERE {
+  ?listing io:hasRealEstateFeature ?realEstate .
+  ?realEstate io:municipality <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> .
+  ?listing a gr:Offering ;
+            time:inXSDDateTimeStamp ?startTime ;
+            io:hasTime ?endTime .
+  BIND(ofn:duration(?startTime, ?endTime) AS ?timeOnMarket)
+}

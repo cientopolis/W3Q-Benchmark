@@ -1,0 +1,39 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType (AVG(?durationDays) AS ?averageDaysOnMarket)
+WHERE {
+  VALUES ?laPlata {
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+    <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>
+    <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>
+  }
+
+  ?property a ?propertyType ;
+            io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?address .
+  {
+    ?address io:municipality ?laPlata
+  } UNION {
+    ?address io:town ?laPlata
+  }
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasFeature ?entryFeature, ?exitFeature .
+  ?entryFeature io:hasTime/time:inXSDDateTimeStamp ?entryTime .
+  ?exitFeature io:hasTime/time:inXSDDateTimeStamp ?exitTime .
+
+  FILTER(?entryTime >= "2025-01-01T00:00:00"^^xsd:dateTime &&
+         ?entryTime < "2026-01-01T00:00:00"^^xsd:dateTime)
+  FILTER(?exitTime > ?entryTime)
+  BIND((?exitTime - ?entryTime) / "P1D"^^xsd:dayTimeDuration AS ?durationDays)
+}
+GROUP BY ?propertyType
+ORDER BY ASC(?averageDaysOnMarket)

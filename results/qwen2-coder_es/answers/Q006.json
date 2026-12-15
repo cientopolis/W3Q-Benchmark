@@ -1,0 +1,20 @@
+{
+  "head": {
+    "vars": [
+      "date",
+      "stock"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q006",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[UNBOUND_VARIABLE] ?date is used in GROUP BY but is not in scope",
+    "[UNBOUND_VARIABLE] ?date is used in aggregate but is not in scope"
+  ]
+}

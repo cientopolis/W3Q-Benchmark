@@ -1,0 +1,54 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2006/time#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+
+SELECT ?propertyTypeLabel ?areaRangeLabel ?roomsCount ?ageRangeLabel (COUNT(DISTINCT ?listing) AS ?count) WHERE {
+  {
+    SELECT DISTINCT ?recRealEstate ?ioPropertyType ?surfaceValue ?unitOfMeasurement ?value ?isMetre 
+      WHERE {
+        ?recRealEstate a rec:RealEstate .
+        
+        OPTIONAL { ?recRealEstate io:hasFeature ?addressFeature ; addressFeature io:hasAddressValue ?postalAddress } .
+        OPTIONAL { ?postalAddress io:neighborhood ?popularNeighborhood } .
+        FILTER (?popularNeighborhood IN (io:PopularNeighborhood, ter:PopularNeighborhood)) .
+        
+        OPTIONAL { 
+          SELECT DISTINCT ?surfaceFeature WHERE {
+            ?recRealEstate io:hasFeature ?surfaceFeature ; surfaceFeature io:hasSurfaceValue ?prontoSizeSpecification .
+            ?prontoSizeSpecification gr:value ?value .
+            ?prontoSizeSpecification gr:unitOfMeasurement ?uomSpec .
+          } 
+        }
+        
+        OPTIONAL { ?recRealEstate io:hasFeature ?propertyTypeFeature ; propertyTypeFeature a [ rdfs:subClassOf rec:RealEstate ] } .
+      }
+      
+    FILTER EXISTS {
+      SELECT (IF(?unitOfMeasurement = "m", 1, IF(STRSTARTS(?uomSpec, "http://www.opengis.net/def/uom/OGC/1.0/metre"), 1, 0)) AS ?isMetre) WHERE {}
+    }
+    
+    OPTIONAL { 
+      SELECT DISTINCT (IF(?value <= 50, "<50 m²", IF(?value < 100, "50-<100 m²", IF(?value < 150, "100-<150 m²", IF(?value < 200, "150-<200 m²", "?200+ m²"))))) AS ?areaRangeLabel WHERE {}
+    }
+    
+    OPTIONAL { 
+      SELECT DISTINCT (IF(?roomsCount = 1, "1 room", IF(?roomsCount = 2, "2 rooms", "3 or more rooms"))) AS ?roomsCount WHERE {}
+    }
+    
+    OPTIONAL { 
+      SELECT DISTINCT (IF(?ageValue <= 5, "0-5 years", IF(?ageValue <= 10, "6-10 years", IF(?ageValue <= 20, "11-20 years", ">20 years")))) AS ?ageRangeLabel WHERE {}
+    }
+    
+    GROUP BY ?ioPropertyType ?areaRangeLabel ?roomsCount ?ageRangeLabel
+    
+    ORDER BY DESC(?count) LIMIT 1
+  }
+}

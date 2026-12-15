@@ -1,0 +1,49 @@
+{
+  "head": {
+    "vars": [
+      "tipoInmueble",
+      "cantidadOfertas",
+      "superficiePromedio",
+      "numeroHabitacionesPromedio",
+      "antiguedadPromedio"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q078",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#CondominiumUnit'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#CondominiumUnit'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Farm'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Farm'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#ParkingLot'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#ParkingLot'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Store'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Store'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Hotel'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Hotel'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Warehouse'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Warehouse'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrency> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)",
+    "[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)",
+    "[UNKNOWN_CLASS] Class not found in ontology: <http://www.w3.org/2001/XMLSchema#int>",
+    "[RANGE_VIOLATION] ?numeroHabitaciones is explicitly typed as ['http://www.w3.org/2001/XMLSchema#int'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares range <http://www.w3.org/2000/01/rdf-schema#Literal> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?antiguedad is explicitly typed as ['http://www.w3.org/2001/XMLSchema#int'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares range <http://www.w3.org/2000/01/rdf-schema#Literal> (closed-world heuristic)",
+    "[UNBOUND_VARIABLE] ?superficie is used in aggregate but is not in scope",
+    "[UNBOUND_VARIABLE] ?numeroHabitaciones is used in aggregate but is not in scope",
+    "[UNBOUND_VARIABLE] ?antiguedad is used in aggregate but is not in scope"
+  ]
+}

@@ -1,0 +1,55 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?condition (AVG(?pricePerM2) AS ?avgPricePerM2)
+WHERE {
+  VALUES ?condition { "0" "used" }
+  
+  ?re a io:Apartment ;
+      io:hasRealEstateFeature ?ageFeature ;
+      rec:locatedIn <http://sw.cientopolis.org/inmontology#barrio_MeridianoV_municipality_La_Plata_province_Buenos_Aires> .
+  
+  ?ageFeature a io:PropertyAge ;
+      io:hasLiteralValue ?ageValue .
+  
+  FILTER(
+    (?condition = "0" && ?ageValue = 0) ||
+    (?condition = "used" && ?ageValue > 0)
+  )
+  
+  ?re io:hasRealEstateFeature ?totalSurfaceFeature .
+  ?totalSurfaceFeature a io:TotalSurface ;
+      io:hasSurfaceValue ?surfaceSize .
+  
+  ?surfaceSize a pronto:SizeSpecification ;
+      gr:hasUnitOfMeasurement ?surfaceUnit ;
+      gr:hasValue ?surfaceValue .
+  
+  FILTER(?surfaceUnit = "m2"^^xsd:string)
+  
+  ?re geo:hasGeometry ?locGeom .
+  ?locGeom geo:asWKT ?locWKT .
+  
+  FILTER(geof:sfWithin(?locWKT, "POLYGON((-57.941809 -34.932351, -57.950563 -34.93988, -57.942967 -34.94579, -57.933226 -34.936995, -57.938461 -34.933195, -57.939491 -34.934145, -57.941809 -34.932351))"^^geo:wktLiteral))
+  
+  ?listing a pronto:RealEstateListing ;
+      pronto:realEstate ?re ;
+      io:hasListingFeature ?priceFeature .
+  
+  ?priceFeature a io:BasePrice ;
+      io:hasPriceValue ?priceSpec .
+  
+  ?priceSpec a gr:UnitPriceSpecification ;
+      gr:hasCurrency "USD" ;
+      gr:hasCurrencyValue ?priceValue .
+  
+  BIND((?priceValue / ?surfaceValue) AS ?pricePerM2)
+}
+GROUP BY ?condition
+ORDER BY ?condition

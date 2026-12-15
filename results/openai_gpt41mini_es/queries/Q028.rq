@@ -1,0 +1,26 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT ?town (COUNT(DISTINCT ?realEstate) AS ?countNewProperties)
+WHERE {
+  ?town a io:Town .
+  ?realEstate a rec:RealEstate ;
+              io:hasRealEstateFeature ?ageFeature ;
+              io:hasRealEstateFeature ?addressFeature .
+  ?ageFeature a io:PropertyAge ;
+              io:hasLiteralValue ?ageValue ;
+              io:hasTime ?timeInstant .
+  ?timeInstant a time:Instant ;
+               time:inXSDDateTimeStamp ?obsDate .
+  FILTER(xsd:integer(?ageValue) = 0)
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:town ?town .
+  ?town ter:locatedIn <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata> .
+}
+GROUP BY ?town
+HAVING (COUNT(DISTINCT ?realEstate) >= 5)

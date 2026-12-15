@@ -1,0 +1,33 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?month (AVG(?priceUSD) AS ?avgPriceUSD) WHERE {
+  {
+    SELECT DISTINCT ?listing ?dateMonth ?priceValue
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+                io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+      OPTIONAL {
+        ?feature io:hasPriceValue ?priceSpec .
+        ?priceSpec gr:hasCurrency "USD"^^xsd:string ;
+                   gr:hasUnitOfMeasurement uom:metre ;
+                   gr:hasValue ?priceValue .
+        
+        OPTIONAL {
+          ?listing time:inXSDDateTimeStamp ?dateInstant .
+          BIND(STRFTIME("%Y-%m", ?dateInstant) AS ?month)
+        }
+      }
+
+      FILTER(?feature != null || true)
+    }
+  }
+} GROUP BY ?month ORDER BY ASC(?avgPriceUSD) LIMIT 1

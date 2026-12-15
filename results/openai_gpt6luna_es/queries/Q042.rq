@@ -1,0 +1,42 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?tipo
+       (COUNT(DISTINCT ?inmueblePrimerSemestre) AS ?cantidadPrimerSemestre)
+       (COUNT(DISTINCT ?inmuebleSegundoSemestre) AS ?cantidadSegundoSemestre)
+       (COUNT(DISTINCT ?inmuebleSegundoSemestre) - COUNT(DISTINCT ?inmueblePrimerSemestre) AS ?cambio)
+WHERE {
+  {
+    SELECT DISTINCT ?tipo ?inmueblePrimerSemestre
+    WHERE {
+      ?avisoPrimerSemestre a pronto:RealEstateListing ;
+                           sioc:about ?inmueblePrimerSemestre ;
+                           io:hasFeature ?caracteristicaTemporalPrimerSemestre .
+      ?caracteristicaTemporalPrimerSemestre io:hasTime/time:inXSDDateTimeStamp ?fechaPrimerSemestre .
+      ?inmueblePrimerSemestre a ?tipo .
+      FILTER(?tipo != rec:RealEstate)
+      FILTER(?fechaPrimerSemestre >= "2025-01-01T00:00:00Z"^^xsd:dateTimeStamp &&
+             ?fechaPrimerSemestre < "2025-07-01T00:00:00Z"^^xsd:dateTimeStamp)
+    }
+  }
+  UNION
+  {
+    SELECT DISTINCT ?tipo ?inmuebleSegundoSemestre
+    WHERE {
+      ?avisoSegundoSemestre a pronto:RealEstateListing ;
+                            sioc:about ?inmuebleSegundoSemestre ;
+                            io:hasFeature ?caracteristicaTemporalSegundoSemestre .
+      ?caracteristicaTemporalSegundoSemestre io:hasTime/time:inXSDDateTimeStamp ?fechaSegundoSemestre .
+      ?inmuebleSegundoSemestre a ?tipo .
+      FILTER(?tipo != rec:RealEstate)
+      FILTER(?fechaSegundoSemestre >= "2025-07-01T00:00:00Z"^^xsd:dateTimeStamp &&
+             ?fechaSegundoSemestre < "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp)
+    }
+  }
+}
+GROUP BY ?tipo
+ORDER BY ?tipo

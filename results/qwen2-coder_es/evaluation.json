@@ -1,0 +1,1346 @@
+{
+  "model": "qwen2-coder_es",
+  "gold_answers": "D:\\Documentos\\lucianaTanevitch-PhD\\benchmark\\answers",
+  "model_answers": "D:\\Documentos\\lucianaTanevitch-PhD\\generar query\\results\\qwen2-coder_es\\answers",
+  "model_metrics": "D:\\Documentos\\lucianaTanevitch-PhD\\generar query\\results\\qwen2-coder_es\\metrics",
+  "token_usage": {
+    "input_tokens_total": 3312936,
+    "output_tokens_total": 113483,
+    "queries_with_usage": 100,
+    "queries_without_usage": [],
+    "per_query": {
+      "Q001": {
+        "input_tokens": 34173,
+        "output_tokens": 723,
+        "attempt_count": 3
+      },
+      "Q002": {
+        "input_tokens": 33671,
+        "output_tokens": 513,
+        "attempt_count": 3
+      },
+      "Q003": {
+        "input_tokens": 34606,
+        "output_tokens": 1272,
+        "attempt_count": 3
+      },
+      "Q004": {
+        "input_tokens": 34005,
+        "output_tokens": 966,
+        "attempt_count": 3
+      },
+      "Q005": {
+        "input_tokens": 33871,
+        "output_tokens": 1044,
+        "attempt_count": 3
+      },
+      "Q006": {
+        "input_tokens": 33656,
+        "output_tokens": 1584,
+        "attempt_count": 3
+      },
+      "Q007": {
+        "input_tokens": 37248,
+        "output_tokens": 3209,
+        "attempt_count": 3
+      },
+      "Q008": {
+        "input_tokens": 33702,
+        "output_tokens": 702,
+        "attempt_count": 3
+      },
+      "Q009": {
+        "input_tokens": 33261,
+        "output_tokens": 564,
+        "attempt_count": 3
+      },
+      "Q010": {
+        "input_tokens": 33735,
+        "output_tokens": 750,
+        "attempt_count": 3
+      },
+      "Q011": {
+        "input_tokens": 32994,
+        "output_tokens": 192,
+        "attempt_count": 3
+      },
+      "Q012": {
+        "input_tokens": 33911,
+        "output_tokens": 1053,
+        "attempt_count": 3
+      },
+      "Q013": {
+        "input_tokens": 34228,
+        "output_tokens": 633,
+        "attempt_count": 3
+      },
+      "Q014": {
+        "input_tokens": 33345,
+        "output_tokens": 514,
+        "attempt_count": 3
+      },
+      "Q015": {
+        "input_tokens": 34483,
+        "output_tokens": 1197,
+        "attempt_count": 3
+      },
+      "Q016": {
+        "input_tokens": 33716,
+        "output_tokens": 864,
+        "attempt_count": 3
+      },
+      "Q017": {
+        "input_tokens": 33561,
+        "output_tokens": 1005,
+        "attempt_count": 3
+      },
+      "Q018": {
+        "input_tokens": 34626,
+        "output_tokens": 1473,
+        "attempt_count": 3
+      },
+      "Q019": {
+        "input_tokens": 32973,
+        "output_tokens": 666,
+        "attempt_count": 3
+      },
+      "Q020": {
+        "input_tokens": 34323,
+        "output_tokens": 1380,
+        "attempt_count": 3
+      },
+      "Q021": {
+        "input_tokens": 33541,
+        "output_tokens": 801,
+        "attempt_count": 3
+      },
+      "Q022": {
+        "input_tokens": 33382,
+        "output_tokens": 1410,
+        "attempt_count": 3
+      },
+      "Q023": {
+        "input_tokens": 33611,
+        "output_tokens": 543,
+        "attempt_count": 3
+      },
+      "Q024": {
+        "input_tokens": 32836,
+        "output_tokens": 462,
+        "attempt_count": 3
+      },
+      "Q025": {
+        "input_tokens": 34118,
+        "output_tokens": 1985,
+        "attempt_count": 3
+      },
+      "Q026": {
+        "input_tokens": 33269,
+        "output_tokens": 554,
+        "attempt_count": 3
+      },
+      "Q027": {
+        "input_tokens": 34152,
+        "output_tokens": 1515,
+        "attempt_count": 3
+      },
+      "Q028": {
+        "input_tokens": 33657,
+        "output_tokens": 576,
+        "attempt_count": 3
+      },
+      "Q029": {
+        "input_tokens": 33688,
+        "output_tokens": 1801,
+        "attempt_count": 3
+      },
+      "Q030": {
+        "input_tokens": 33369,
+        "output_tokens": 734,
+        "attempt_count": 3
+      },
+      "Q031": {
+        "input_tokens": 33337,
+        "output_tokens": 765,
+        "attempt_count": 3
+      },
+      "Q032": {
+        "input_tokens": 34876,
+        "output_tokens": 1869,
+        "attempt_count": 3
+      },
+      "Q033": {
+        "input_tokens": 10902,
+        "output_tokens": 179,
+        "attempt_count": 1
+      },
+      "Q034": {
+        "input_tokens": 32994,
+        "output_tokens": 573,
+        "attempt_count": 3
+      },
+      "Q035": {
+        "input_tokens": 33505,
+        "output_tokens": 1492,
+        "attempt_count": 3
+      },
+      "Q036": {
+        "input_tokens": 33557,
+        "output_tokens": 1637,
+        "attempt_count": 3
+      },
+      "Q037": {
+        "input_tokens": 33959,
+        "output_tokens": 1566,
+        "attempt_count": 3
+      },
+      "Q038": {
+        "input_tokens": 33929,
+        "output_tokens": 1514,
+        "attempt_count": 3
+      },
+      "Q039": {
+        "input_tokens": 34453,
+        "output_tokens": 1866,
+        "attempt_count": 3
+      },
+      "Q040": {
+        "input_tokens": 33316,
+        "output_tokens": 1155,
+        "attempt_count": 3
+      },
+      "Q041": {
+        "input_tokens": 37582,
+        "output_tokens": 2481,
+        "attempt_count": 3
+      },
+      "Q042": {
+        "input_tokens": 33827,
+        "output_tokens": 1698,
+        "attempt_count": 3
+      },
+      "Q043": {
+        "input_tokens": 33622,
+        "output_tokens": 1671,
+        "attempt_count": 3
+      },
+      "Q044": {
+        "input_tokens": 33104,
+        "output_tokens": 465,
+        "attempt_count": 3
+      },
+      "Q045": {
+        "input_tokens": 33817,
+        "output_tokens": 720,
+        "attempt_count": 3
+      },
+      "Q046": {
+        "input_tokens": 33435,
+        "output_tokens": 663,
+        "attempt_count": 3
+      },
+      "Q047": {
+        "input_tokens": 33529,
+        "output_tokens": 993,
+        "attempt_count": 3
+      },
+      "Q048": {
+        "input_tokens": 33570,
+        "output_tokens": 1620,
+        "attempt_count": 3
+      },
+      "Q049": {
+        "input_tokens": 33134,
+        "output_tokens": 399,
+        "attempt_count": 3
+      },
+      "Q050": {
+        "input_tokens": 33426,
+        "output_tokens": 739,
+        "attempt_count": 3
+      },
+      "Q051": {
+        "input_tokens": 34570,
+        "output_tokens": 1902,
+        "attempt_count": 3
+      },
+      "Q052": {
+        "input_tokens": 32913,
+        "output_tokens": 320,
+        "attempt_count": 3
+      },
+      "Q053": {
+        "input_tokens": 33331,
+        "output_tokens": 1119,
+        "attempt_count": 3
+      },
+      "Q054": {
+        "input_tokens": 33635,
+        "output_tokens": 1665,
+        "attempt_count": 3
+      },
+      "Q055": {
+        "input_tokens": 33145,
+        "output_tokens": 941,
+        "attempt_count": 3
+      },
+      "Q056": {
+        "input_tokens": 34359,
+        "output_tokens": 1839,
+        "attempt_count": 3
+      },
+      "Q057": {
+        "input_tokens": 32510,
+        "output_tokens": 212,
+        "attempt_count": 3
+      },
+      "Q058": {
+        "input_tokens": 33659,
+        "output_tokens": 1493,
+        "attempt_count": 3
+      },
+      "Q059": {
+        "input_tokens": 34011,
+        "output_tokens": 1652,
+        "attempt_count": 3
+      },
+      "Q060": {
+        "input_tokens": 33912,
+        "output_tokens": 1728,
+        "attempt_count": 3
+      },
+      "Q061": {
+        "input_tokens": 33546,
+        "output_tokens": 1377,
+        "attempt_count": 3
+      },
+      "Q062": {
+        "input_tokens": 33280,
+        "output_tokens": 498,
+        "attempt_count": 3
+      },
+      "Q063": {
+        "input_tokens": 33342,
+        "output_tokens": 633,
+        "attempt_count": 3
+      },
+      "Q064": {
+        "input_tokens": 33729,
+        "output_tokens": 1866,
+        "attempt_count": 3
+      },
+      "Q065": {
+        "input_tokens": 33296,
+        "output_tokens": 531,
+        "attempt_count": 3
+      },
+      "Q066": {
+        "input_tokens": 33710,
+        "output_tokens": 1804,
+        "attempt_count": 3
+      },
+      "Q067": {
+        "input_tokens": 34682,
+        "output_tokens": 1575,
+        "attempt_count": 3
+      },
+      "Q068": {
+        "input_tokens": 33148,
+        "output_tokens": 722,
+        "attempt_count": 3
+      },
+      "Q069": {
+        "input_tokens": 32937,
+        "output_tokens": 294,
+        "attempt_count": 3
+      },
+      "Q070": {
+        "input_tokens": 34198,
+        "output_tokens": 501,
+        "attempt_count": 3
+      },
+      "Q071": {
+        "input_tokens": 32928,
+        "output_tokens": 734,
+        "attempt_count": 3
+      },
+      "Q072": {
+        "input_tokens": 33489,
+        "output_tokens": 795,
+        "attempt_count": 3
+      },
+      "Q073": {
+        "input_tokens": 33949,
+        "output_tokens": 1140,
+        "attempt_count": 3
+      },
+      "Q074": {
+        "input_tokens": 34670,
+        "output_tokens": 1635,
+        "attempt_count": 3
+      },
+      "Q075": {
+        "input_tokens": 10891,
+        "output_tokens": 200,
+        "attempt_count": 1
+      },
+      "Q076": {
+        "input_tokens": 33625,
+        "output_tokens": 1578,
+        "attempt_count": 3
+      },
+      "Q077": {
+        "input_tokens": 35688,
+        "output_tokens": 936,
+        "attempt_count": 3
+      },
+      "Q078": {
+        "input_tokens": 38648,
+        "output_tokens": 2451,
+        "attempt_count": 3
+      },
+      "Q079": {
+        "input_tokens": 33998,
+        "output_tokens": 2015,
+        "attempt_count": 3
+      },
+      "Q080": {
+        "input_tokens": 33232,
+        "output_tokens": 552,
+        "attempt_count": 3
+      },
+      "Q081": {
+        "input_tokens": 33197,
+        "output_tokens": 404,
+        "attempt_count": 3
+      },
+      "Q082": {
+        "input_tokens": 34137,
+        "output_tokens": 519,
+        "attempt_count": 3
+      },
+      "Q083": {
+        "input_tokens": 34207,
+        "output_tokens": 1374,
+        "attempt_count": 3
+      },
+      "Q084": {
+        "input_tokens": 33897,
+        "output_tokens": 987,
+        "attempt_count": 3
+      },
+      "Q085": {
+        "input_tokens": 33649,
+        "output_tokens": 1476,
+        "attempt_count": 3
+      },
+      "Q086": {
+        "input_tokens": 33331,
+        "output_tokens": 712,
+        "attempt_count": 3
+      },
+      "Q087": {
+        "input_tokens": 10889,
+        "output_tokens": 93,
+        "attempt_count": 1
+      },
+      "Q088": {
+        "input_tokens": 33261,
+        "output_tokens": 954,
+        "attempt_count": 3
+      },
+      "Q089": {
+        "input_tokens": 33930,
+        "output_tokens": 1532,
+        "attempt_count": 3
+      },
+      "Q090": {
+        "input_tokens": 33399,
+        "output_tokens": 1356,
+        "attempt_count": 3
+      },
+      "Q091": {
+        "input_tokens": 33700,
+        "output_tokens": 1727,
+        "attempt_count": 3
+      },
+      "Q092": {
+        "input_tokens": 33400,
+        "output_tokens": 1410,
+        "attempt_count": 3
+      },
+      "Q093": {
+        "input_tokens": 33191,
+        "output_tokens": 706,
+        "attempt_count": 3
+      },
+      "Q094": {
+        "input_tokens": 33629,
+        "output_tokens": 672,
+        "attempt_count": 3
+      },
+      "Q095": {
+        "input_tokens": 33451,
+        "output_tokens": 1533,
+        "attempt_count": 3
+      },
+      "Q096": {
+        "input_tokens": 33684,
+        "output_tokens": 1828,
+        "attempt_count": 3
+      },
+      "Q097": {
+        "input_tokens": 34407,
+        "output_tokens": 2880,
+        "attempt_count": 3
+      },
+      "Q098": {
+        "input_tokens": 33926,
+        "output_tokens": 1832,
+        "attempt_count": 3
+      },
+      "Q099": {
+        "input_tokens": 33004,
+        "output_tokens": 441,
+        "attempt_count": 3
+      },
+      "Q100": {
+        "input_tokens": 34031,
+        "output_tokens": 1589,
+        "attempt_count": 3
+      }
+    }
+  },
+  "summary": {
+    "INVALID_QUERY": 45,
+    "EXEC_ERROR": 50,
+    "WRONG_RESULT": 2,
+    "NO_RESULT": 3
+  },
+  "pipeline_summary": {
+    "questions_with_nonempty_gold": 100,
+    "invalid_generations": 97,
+    "invalid_queries_without_nonempty_result": 95,
+    "invalid_queries_with_nonempty_result": 2,
+    "generation_errors": 0,
+    "validated_queries": 3,
+    "validated_query_outcomes": {
+      "execution_error": 0,
+      "no_result": 3,
+      "wrong_result": 0,
+      "correct": 0,
+      "missing_answer": 0
+    },
+    "invalid_query_nonempty_outcomes": {
+      "wrong_result": 2,
+      "correct": 0
+    }
+  },
+  "row_major_metrics": {
+    "evaluated_questions": 100,
+    "macro_f1": 0.0,
+    "em": 0.0
+  },
+  "results": [
+    {
+      "query_id": "Q001",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#hasTime>', \"[DOMAIN_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q002",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?landTotalSurface is used in BIND but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q003",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"(\" \"( \"\" at line 7, column 17.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q004",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 11, column 84.  Encountered: '32' (32), after prefix \"POLYGON\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q005",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"POLYGON ((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))\\\" \"\" at line 7, column 29.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q006",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?date is used in GROUP BY but is not in scope', '[UNBOUND_VARIABLE] ?date is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q007",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'gr:hasCurrency' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q008",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#hasTime>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?date is projected but not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q009",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'time:inXSDDateTimeStamp' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q010",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"group\" \"GROUP \"\" at line 24, column 3.\nWas expecting one of:\n    \"(\" ...\n    \"{\" ...\n    \"}\" ...\n    \"[\" ...\n    \".\" ...\n    <NIL> ...\n    <ANON> ...\n    \"optional\" ...\n    \"graph\" ...\n    \"minus\" ...\n    \"filter\" ...\n    \"true\" ...\n    \"false\" ...\n    \"bind\" ...\n    \"service\" ...\n    \"values\" ...\n    <Q_IRI_REF> ...\n    <PNAME_NS> ...\n    <PNAME_LN> ...\n    <BLANK_NODE_LABEL> ...\n    <VAR1> ...\n    <VAR2> ...\n    <INTEGER> ...\n    <INTEGER_POSITIVE> ...\n    <INTE",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q011",
+      "validation_status": "INVALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q012",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <Q_IRI_REF> \"<http://sw.cientopolis.org/inmontology#barrio_MeridianoV_municipality_La_Plata_province_Buenos_Aires> \"\" at line 7, column 27.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q013",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[RANGE_VIOLATION] ?neighborhoodFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?neighborhoodFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?neighborhoodFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?area is used in BIND but is not in scope', '[UNBOUND_VARIABLE] ?neighborhoodName is used in GROUP BY but is not in scope', '[UNBOUND_VARIABLE] ?neighborhoodName is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q014",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?lot is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q015",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: variable 'yearMonth' in projection not present in GROUP BY.",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q016",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <Q_IRI_REF> \"<http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> \"\" at line 7, column 19.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q017",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <Q_IRI_REF> \"<http://sw.cientopolis.org/inmontology/town_Parque_Sicardi_municipality_La_Plata_province_Buenos_Aires> \"\" at line 8, column 19.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q018",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <Q_IRI_REF> \"<http://sw.cientopolis.org/inmontology/ter#BarrioPopular_460_Las_Avenidas> \"\" at line 8, column 27.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q019",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"(\" \"( \"\" at line 7, column 18.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q020",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"POLYGON ((-57.973481 -34.949876, -57.966465 -34.954888, -57.965499 -34.954114, -57.972408 -34.948996, -57.973481 -34.949876))\\\" \"\" at line 8, column 23.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q021",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <PNAME_LN> \"io:municipality \"\" at line 14, column 21.\nWas expecting one of:\n    \")\" ...\n    \"=\" ...\n    \"!=\" ...\n    \">\" ...\n    \"<\" ...\n    \"<=\" ...\n    \">=\" ...\n    \"||\" ...\n    \"&&\" ...\n    \"+\" ...\n    \"-\" ...\n    \"*\" ...\n    \"/\" ...\n    \"not\" ...\n    \"in\" ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NEGATIVE> ...\n    <DECIMAL_POSITIVE> ...\n    <DECIMAL_NEGATIVE> ...\n    <DOUBLE_POSITIVE> ...\n    <DOUBLE_NEGATIVE> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q022",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"month\" \"Month \"\" at line 28, column 12.\nWas expecting:\n    \"(\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q023",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?addressFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Address'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateFeature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?addressFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Address'] while <http://sw.cientopolis.org/inmontology#town> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?city is used in GROUP BY but is not in scope', '[UNBOUND_VARIABLE] ?city is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q024",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"POINT(-57.935726 -34.923507)\\\" \"\" at line 8, column 17.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q025",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?newListingFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Price'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?realEstate is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listingFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Price'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q026",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#hasTime>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?date is projected but not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q027",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasMaintenanceFee>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#locatedIn>', '[UNBOUND_VARIABLE] ?propertyType is used in GROUP BY but is not in scope', '[UNBOUND_VARIABLE] ?propertyType is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q028",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstate>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#PropertyAge>', \"[DOMAIN_VIOLATION] ?inmueble is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstate'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?localidad is used in GROUP BY but is not in scope', '[UNBOUND_VARIABLE] ?num_inmuebles is used in aggregate but is not in scope', '[UNBOUND_VARIABLE] ?localidad is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q029",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"select\" \"SELECT \"\" at line 30, column 20.\nWas expecting one of:\n    \"(\" ...\n    \"!\" ...\n    \"+\" ...\n    \"-\" ...\n    \"not\" ...\n    \"exists\" ...\n    \"str\" ...\n    \"lang\" ...\n    \"langmatches\" ...\n    \"datatype\" ...\n    \"bound\" ...\n    \"sameTerm\" ...\n    <IS_IRI> ...\n    \"isBlank\" ...\n    \"isLiteral\" ...\n    \"isNumeric\" ...\n    \"coalesce\" ...\n    \"bnode\" ...\n    \"strdt\" ...\n    \"strlang\" ...\n    \"uuid\" ...\n    \"struuid\" ...\n    <IRI> ...\n    \"if\" ...\n    \"count\" ...\n",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q030",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'gr:hasCurrency' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q031",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"(\" \"( \"\" at line 7, column 24.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q032",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[DATATYPE_PROPERTY_IRI] Datatype property <http://purl.org/goodrelations/v1#hasUnitOfMeasurement> used with IRI <http://www.opengis.net/def/uom/OGC/1.0/metre>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?realEstateFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q033",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q034",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"real_estate_site2_A1245132811\\\" \"\" at line 6, column 26.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q035",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"select\" \"SELECT \"\" at line 18, column 9.\nWas expecting one of:\n    \"(\" ...\n    \"!\" ...\n    \"+\" ...\n    \"-\" ...\n    \"not\" ...\n    \"exists\" ...\n    \"str\" ...\n    \"lang\" ...\n    \"langmatches\" ...\n    \"datatype\" ...\n    \"bound\" ...\n    \"sameTerm\" ...\n    <IS_IRI> ...\n    \"isBlank\" ...\n    \"isLiteral\" ...\n    \"isNumeric\" ...\n    \"coalesce\" ...\n    \"bnode\" ...\n    \"strdt\" ...\n    \"strlang\" ...\n    \"uuid\" ...\n    \"struuid\" ...\n    <IRI> ...\n    \"if\" ...\n    \"count\" ...\n ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q036",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"^^\" \"^^ \"\" at line 33, column 75.\nWas expecting one of:\n    \")\" ...\n    \",\" ...\n    \"=\" ...\n    \"!=\" ...\n    \">\" ...\n    \"<\" ...\n    \"<=\" ...\n    \">=\" ...\n    \"||\" ...\n    \"&&\" ...\n    \"+\" ...\n    \"-\" ...\n    \"*\" ...\n    \"/\" ...\n    \"not\" ...\n    \"in\" ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NEGATIVE> ...\n    <DECIMAL_POSITIVE> ...\n    <DECIMAL_NEGATIVE> ...\n    <DOUBLE_POSITIVE> ...\n    <DOUBLE_NEGATIVE> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q037",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrency> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)\", '[UNBOUND_VARIABLE] ?location is used in GROUP BY but is not in scope', '[UNBOUND_VARIABLE] ?location is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q038",
+      "validation_status": "INVALID",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q039",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#Location>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Location'] while <http://www.opengis.net/ont/geosparql#asWKT> declares domain <http://www.opengis.net/ont/geosparql#Geometry> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Location'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Location'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?location is projected but not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q040",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <PNAME_LN> \"gr:hasCurrency \"\" at line 12, column 20.\nWas expecting one of:\n    \")\" ...\n    \"=\" ...\n    \"!=\" ...\n    \">\" ...\n    \"<\" ...\n    \"<=\" ...\n    \">=\" ...\n    \"||\" ...\n    \"&&\" ...\n    \"+\" ...\n    \"-\" ...\n    \"*\" ...\n    \"/\" ...\n    \"not\" ...\n    \"in\" ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NEGATIVE> ...\n    <DECIMAL_POSITIVE> ...\n    <DECIMAL_NEGATIVE> ...\n    <DOUBLE_POSITIVE> ...\n    <DOUBLE_NEGATIVE> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q041",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Condominium'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Condominium'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Store'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Store'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Warehouse'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Warehouse'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#ParkingLot'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#ParkingLot'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Hotel'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?propertyFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Hotel'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://rdfs.org/sioc/ns#about> declares domain <http://rdfs.org/sioc/ns#Item> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#curatedBy> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?propertyType is used in GROUP BY but is not in scope', '[UNBOUND_VARIABLE] ?propertyType is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q042",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q043",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q044",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateFeature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?realEstate is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q045",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?space is explicitly typed as ['https://w3id.org/rec/core/Space'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Address> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?space is explicitly typed as ['https://w3id.org/rec/core/Space'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q046",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <Q_IRI_REF> \"<http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> \"\" at line 8, column 27.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q047",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'sioc:UserAccount' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q048",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \")\" \") \"\" at line 33, column 182.\nWas expecting one of:\n    \"(\" ...\n    \"{\" ...\n    \"}\" ...\n    \"[\" ...\n    \".\" ...\n    <NIL> ...\n    <ANON> ...\n    \"optional\" ...\n    \"graph\" ...\n    \"minus\" ...\n    \"filter\" ...\n    \"true\" ...\n    \"false\" ...\n    \"bind\" ...\n    \"service\" ...\n    \"values\" ...\n    <Q_IRI_REF> ...\n    <PNAME_NS> ...\n    <PNAME_LN> ...\n    <BLANK_NODE_LABEL> ...\n    <VAR1> ...\n    <VAR2> ...\n    <INTEGER> ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NE",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q049",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q050",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"(\" \"( \"\" at line 7, column 24.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q051",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#Location>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Location'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Location'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Location'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Address> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Location'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q052",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://purl.org/goodrelations/v1#Offering'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://purl.org/goodrelations/v1#Offering'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?numListings is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q053",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \")\" \") \"\" at line 5, column 82.\nWas expecting one of:\n    \"=\" ...\n    \"!=\" ...\n    \">\" ...\n    \"<\" ...\n    \"<=\" ...\n    \">=\" ...\n    \"||\" ...\n    \"&&\" ...\n    \"+\" ...\n    \"-\" ...\n    \"*\" ...\n    \"/\" ...\n    \"as\" ...\n    \"not\" ...\n    \"in\" ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NEGATIVE> ...\n    <DECIMAL_POSITIVE> ...\n    <DECIMAL_NEGATIVE> ...\n    <DOUBLE_POSITIVE> ...\n    <DOUBLE_NEGATIVE> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q054",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q055",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"select\" \"SELECT \"\" at line 15, column 9.\nWas expecting one of:\n    \"(\" ...\n    \"!\" ...\n    \"+\" ...\n    \"-\" ...\n    \"not\" ...\n    \"exists\" ...\n    \"str\" ...\n    \"lang\" ...\n    \"langmatches\" ...\n    \"datatype\" ...\n    \"bound\" ...\n    \"sameTerm\" ...\n    <IS_IRI> ...\n    \"isBlank\" ...\n    \"isLiteral\" ...\n    \"isNumeric\" ...\n    \"coalesce\" ...\n    \"bnode\" ...\n    \"strdt\" ...\n    \"strlang\" ...\n    \"uuid\" ...\n    \"struuid\" ...\n    <IRI> ...\n    \"if\" ...\n    \"count\" ...\n ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q056",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?townFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Municipality'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?townFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Municipality'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?townFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Municipality'] while <http://sw.cientopolis.org/inmontology#hasValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q057",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'geof:isValid' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q058",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?realEstate is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?realEstate is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q059",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrency> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)\", '[UNBOUND_VARIABLE] ?propertyType is used in GROUP BY but is not in scope', '[UNBOUND_VARIABLE] ?propertyType is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q060",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"POINT(-57.943570 -34.909167)\\\" \"\" at line 7, column 26.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q061",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasCreator>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://xmlns.com/foaf/0.1/name>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q062",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"avg\" \"AVG \"\" at line 5, column 8.\nWas expecting one of:\n    \"(\" ...\n    \"*\" ...\n    \"distinct\" ...\n    \"reduced\" ...\n    <VAR1> ...\n    <VAR2> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q063",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <Q_IRI_REF> \"<http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> \"\" at line 7, column 24.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q064",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"a\" \"a \"\" at line 32, column 18.\nWas expecting one of:\n    \")\" ...\n    \"=\" ...\n    \"!=\" ...\n    \">\" ...\n    \"<\" ...\n    \"<=\" ...\n    \">=\" ...\n    \"||\" ...\n    \"&&\" ...\n    \"+\" ...\n    \"-\" ...\n    \"*\" ...\n    \"/\" ...\n    \"not\" ...\n    \"in\" ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NEGATIVE> ...\n    <DECIMAL_POSITIVE> ...\n    <DECIMAL_NEGATIVE> ...\n    <DOUBLE_POSITIVE> ...\n    <DOUBLE_NEGATIVE> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q065",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"avg\" \"AVG \"\" at line 4, column 8.\nWas expecting one of:\n    \"(\" ...\n    \"*\" ...\n    \"distinct\" ...\n    \"reduced\" ...\n    <VAR1> ...\n    <VAR2> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q066",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RegularLot>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#locatedIn>', \"[RANGE_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#RegularLot'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#RegularLot'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?feature is explicitly typed as ['http://sw.cientopolis.org/inmontology#RegularLot'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q067",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <Q_IRI_REF> \"<http://sw.cientopolis.org/inmontology/town_City_Bell_municipality_La_Plata_province_Buenos_Aires> \"\" at line 8, column 20.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q068",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#endDate>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q069",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"City Bell\\\" \"\" at line 5, column 20.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q070",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'time:inXSDDateTimeStamp' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q071",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'uom:metre' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q072",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <PNAME_LN> \"io:locatedIn \"\" at line 15, column 22.\nWas expecting one of:\n    \")\" ...\n    \"=\" ...\n    \"!=\" ...\n    \">\" ...\n    \"<\" ...\n    \"<=\" ...\n    \">=\" ...\n    \"||\" ...\n    \"&&\" ...\n    \"+\" ...\n    \"-\" ...\n    \"*\" ...\n    \"/\" ...\n    \"not\" ...\n    \"in\" ...\n    <INTEGER_POSITIVE> ...\n    <INTEGER_NEGATIVE> ...\n    <DECIMAL_POSITIVE> ...\n    <DECIMAL_NEGATIVE> ...\n    <DOUBLE_POSITIVE> ...\n    <DOUBLE_NEGATIVE> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q073",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 21, column 34.  Encountered: '40' (40), after prefix \"POINT\"",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q074",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasSurfaceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasSurfaceValue> declares domain <http://sw.cientopolis.org/inmontology#Surface> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[DATATYPE_PROPERTY_IRI] Datatype property <http://purl.org/goodrelations/v1#hasUnitOfMeasurement> used with IRI <http://www.opengis.net/def/uom/OGC/1.0/metre>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Address> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q075",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q076",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: variable 'year' in projection not present in GROUP BY.",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q077",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#name>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#hasPriceSpecification>', \"[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#GatedNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology#Neighborhood'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasNumberOfRooms>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q078",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#House'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#CondominiumUnit'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#CondominiumUnit'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Farm'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Farm'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#ParkingLot'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#ParkingLot'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Store'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Store'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Hotel'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Hotel'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Warehouse'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?tipoInmuebleFeature is explicitly typed as ['http://sw.cientopolis.org/inmontology#Warehouse'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrency> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)\", \"[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)\", '[UNKNOWN_CLASS] Class not found in ontology: <http://www.w3.org/2001/XMLSchema#int>', \"[RANGE_VIOLATION] ?numeroHabitaciones is explicitly typed as ['http://www.w3.org/2001/XMLSchema#int'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares range <http://www.w3.org/2000/01/rdf-schema#Literal> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?antiguedad is explicitly typed as ['http://www.w3.org/2001/XMLSchema#int'] while <http://sw.cientopolis.org/inmontology#hasLiteralValue> declares range <http://www.w3.org/2000/01/rdf-schema#Literal> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?superficie is used in aggregate but is not in scope', '[UNBOUND_VARIABLE] ?numeroHabitaciones is used in aggregate but is not in scope', '[UNBOUND_VARIABLE] ?antiguedad is used in aggregate but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q079",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing2023 is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q080",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'rec:RealEstate' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q081",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"avg\" \"AVG \"\" at line 4, column 8.\nWas expecting one of:\n    \"(\" ...\n    \"*\" ...\n    \"distinct\" ...\n    \"reduced\" ...\n    <VAR1> ...\n    <VAR2> ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q082",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?property is explicitly typed as ['http://sw.cientopolis.org/inmontology#Apartment'] while <http://sw.cientopolis.org/inmontology#municipality> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q083",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasUnitOfMeasurement>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasNumberOfRooms>', '[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasPropertyAge>', \"[RANGE_VIOLATION] ?listingFeature is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#ListingFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?listingFeature is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?listingFeature10YearsOld is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#ListingFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?listingFeature10YearsOld is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", '[UNBOUND_VARIABLE] ?apartment2RoomsTotalArea is used in BIND but is not in scope', '[UNBOUND_VARIABLE] ?apartment10YearsOldTotalArea is used in BIND but is not in scope']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q084",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" <STRING_LITERAL2> \"\\\"POINT(-57.953439 -34.920528)\\\" \"\" at line 8, column 26.\nWas expecting:\n    \"{\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q085",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing1 is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing2 is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q086",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: QName 'pronto:RealEstateListing' uses an undefined prefix",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q087",
+      "validation_status": "VALID",
+      "status": "NO_RESULT",
+      "notes": "F1 row-major=0.000000",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q088",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?property is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q089",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasRealEstate>', '[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?property is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#address> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q090",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?realEstate is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q091",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasPrice>', \"[DOMAIN_VIOLATION] ?price is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q092",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"month\" \"Month \"\" at line 28, column 12.\nWas expecting:\n    \"(\" ...\n    ",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q093",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?realEstate is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q094",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientopolis.org/inmontology#RealEstateListing>', \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares domain <http://sw.cientopolis.org/pronto#RealEstateListing> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?popularNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#ListingFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?popularNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/inmontology#RealEstateListing'] while <https://w3id.org/rec/core/includes> declares domain <https://w3id.org/rec/core/Collection> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?popularNeighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood'] while <http://sw.cientopolis.org/inmontology#neighborhood> declares domain <http://sw.cientopolis.org/inmontology#PostalAddress> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q095",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#includes>']",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q096",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"group\" \"GROUP \"\" at line 42, column 3.\nWas expecting one of:\n    \"{\" ...\n    \"}\" ...\n    \"optional\" ...\n    \"graph\" ...\n    \"minus\" ...\n    \"filter\" ...\n    \"bind\" ...\n    \"service\" ...\n    \"values\" ...\n    <VAR1> ...\n    <VAR2> ...\n    <Q_IRI_REF> ...\n    <PNAME_LN> ...\n    <PNAME_NS> ...\n    <STRING_LITERAL1> ...\n    <STRING_LITERAL2> ...\n    <STRING_LITERAL_LONG1> ...\n    <STRING_LITERAL_LONG2> ...\n    <INTEGER> ...\n    <DECIMAL> ...\n    <DOUBLE> ...\n    <INTEG",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q097",
+      "validation_status": "INVALID",
+      "status": "EXEC_ERROR",
+      "notes": "HTTP 400: MALFORMED QUERY: Encountered \" \"group\" \"GROUP \"\" at line 72, column 3.\nWas expecting one of:\n    \"(\" ...\n    \"{\" ...\n    \"}\" ...\n    \"[\" ...\n    \".\" ...\n    <NIL> ...\n    <ANON> ...\n    \"optional\" ...\n    \"graph\" ...\n    \"minus\" ...\n    \"filter\" ...\n    \"true\" ...\n    \"false\" ...\n    \"bind\" ...\n    \"service\" ...\n    \"values\" ...\n    <Q_IRI_REF> ...\n    <PNAME_NS> ...\n    <PNAME_LN> ...\n    <BLANK_NODE_LABEL> ...\n    <VAR1> ...\n    <VAR2> ...\n    <INTEGER> ...\n    <INTEGER_POSITIVE> ...\n    <INTE",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q098",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#hasTime>', \"[DOMAIN_VIOLATION] ?property is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Price> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?property is explicitly typed as ['https://w3id.org/rec/core/RealEstate'] while <http://sw.cientopolis.org/inmontology#hasPriceValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q099",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "['[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#locatedIn>', \"[DOMAIN_VIOLATION] ?station is explicitly typed as ['http://sw.cientopolis.org/inmontology/rail#Station'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Address> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?station is explicitly typed as ['http://sw.cientopolis.org/inmontology/rail#Station'] while <http://sw.cientopolis.org/inmontology#hasAddressValue> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    },
+    {
+      "query_id": "Q100",
+      "validation_status": "INVALID",
+      "status": "INVALID_QUERY",
+      "notes": "[\"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)\", \"[RANGE_VIOLATION] ?land is explicitly typed as ['http://sw.cientopolis.org/inmontology#Land'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\", \"[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasTime> declares domain <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)\"]",
+      "row_major_f1": 0.0,
+      "row_major_em": 0
+    }
+  ]
+}

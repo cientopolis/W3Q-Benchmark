@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(?realEstate) AS ?count) ?type
+WHERE {
+  ?listing a io:RealEstateListing ;
+           io:hasRealEstateFeature ?feature .
+  ?feature a io:RealEstateFeature ;
+            io:curatedBy <http://example.com/users/deanna-watts> ;
+            io:hasRealEstateFeature ?realEstateType .
+  ?realEstateType rdf:type ?type .
+}
+GROUP BY ?type
+ORDER BY DESC(?count)

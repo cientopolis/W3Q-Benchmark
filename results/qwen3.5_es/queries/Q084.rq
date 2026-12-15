@@ -1,0 +1,95 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/prov#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?nearStationAvgPricePerM2 ?nearStationCount ?centroAvgPricePerM2 ?centroCount (AVG(?nearStationAvgPricePerM2) AS ?avgNearCentroDiff)
+WHERE {
+  BIND("POINT(-57.953439 -34.920528)"^^geo:wktLiteral AS ?centroPoint)
+
+  # Subquery for apartments near train stations (within 1km of any station geometry)
+  {
+    SELECT DISTINCT (IF(?priceUSD_nearStation != "" && ?areaM2 > 0, 
+             ?priceUSD_nearStation / ?areaM2, NULL)) AS ?nearPricePerM2 WHERE {
+      # Find train stations within 1km of reference point
+      OPTIONAL {
+        ?station a rail:Station ;
+                 geo:hasGeometry [ geo:wktLiteral ?stationGeom ] .
+        FILTER (geof:distance(?centroPoint, ?stationGeom, uom:metre) <= "1000"^^xsd:decimal)
+      }
+
+      # Find apartment listings near these stations that are active in the window
+      OPTIONAL {
+        ?listingNear a pronto:RealEstateListing ;
+                     io:hasFeature [ rdfs:type* io:Apartment ] .
+        
+        # Get latest price observation within activity window (3 months before reference date)
+        OPTIONAL {
+          ?obs time:inXSDDateTimeStamp ?obsTime .
+          FILTER (?obsTime <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime && 
+                  ?obsTime >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime)
+          ?priceObs io:BasePrice ;
+                    gr:hasCurrencyValue ?priceUSD_nearStation .
+        }
+
+        # Get surface area for price per m² calculation
+        OPTIONAL {
+          ?listingNear io:hasFeature [ rdfs:type* io:TotalSurface ] .
+          ?surface pronto:SizeSpecification/gr:hasValue ?areaM2 .
+          FILTER (?areaM2 > 0)
+        }
+
+        # Only include if we have both price and area, AND listing is near a station within 1km of reference point
+        OPTIONAL {
+          BIND(IF(?station != "", true, false) AS ?nearStationFlag)
+          FILTER (?nearStationFlag && ?priceUSD_nearStation != "" && ?areaM2 > 0)
+        }
+
+      }
+    }
+  }
+
+  UNION ALL
+
+  # Subquery for apartments in Centro neighborhood specifically (within tolerance of reference point)
+  {
+    SELECT DISTINCT (IF(?priceUSD_centro != "" && ?areaM2_Centro > 0, 
+             ?priceUSD_centro / ?areaM2_Centro, NULL)) AS ?centroPricePerM2 WHERE {
+      # Find apartments in Centro neighborhood using the reference point coordinates directly
+      OPTIONAL {
+        ?listingInCentro a pronto:RealEstateListing ;
+                         io:hasFeature [ rdfs:type* io:Apartment ] .
+
+        # Get latest price observation within activity window (3 months before reference date)
+        OPTIONAL {
+          ?obs time:inXSDDateTimeStamp ?obsTime .
+          FILTER (?obsTime <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime && 
+                  ?obsTime >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime)
+          ?priceObs io:BasePrice ;
+                    gr:hasCurrencyValue ?priceUSD_centro .
+        }
+
+        # Get surface area for price per m² calculation
+        OPTIONAL {
+          ?listingInCentro io:hasFeature [ rdfs:type* io:TotalSurface ] .
+          ?surface pronto:SizeSpecification/gr:hasValue ?areaM2_Centro .
+          FILTER (?areaM2_Centro > 0)
+        }
+
+        # Filter to listings with valid price per m² calculations in Centro (within tolerance of reference point - same location as query center)
+        OPTIONAL {
+          BIND(IF(?centroPoint != "", true, false) AS ?inCentroFlag)
+          FILTER

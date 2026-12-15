@@ -1,0 +1,20 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?tipo (COUNT(DISTINCT ?inmueble) AS ?frecuencia)
+WHERE {
+  ?inmueble a ?tipo ;
+            rec:locatedIn ?barrio .
+  ?barrio a ter:PopularNeighborhood .
+  FILTER(?tipo != rec:RealEstate)
+  FILTER EXISTS {
+    ?aviso a pronto:RealEstateListing ;
+           <http://rdfs.org/sioc/ns#about> ?inmueble .
+  }
+}
+GROUP BY ?tipo
+ORDER BY DESC(?frecuencia)
+LIMIT 1

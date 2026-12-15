@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?land
+WHERE {
+  ?land a io:Land .
+  ?land io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?postalAddress .
+  ?postalAddress io:neighborhood ?neighborhood .
+  ?neighborhood a ter:PopularNeighborhood .
+  FILTER NOT EXISTS {
+    ?land io:hasRealEstateFeature ?irregularFeature .
+    ?irregularFeature a io:IrregularLot .
+  }
+}

@@ -1,0 +1,25 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?yearMonth (AVG(?pricePerSqM) AS ?averagePricePerSqM)
+WHERE {
+  ?listing io:hasRealEstateFeature ?realEstateFeature .
+  ?realEstateFeature a io:Land ;
+                    io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                    io:neighborhood ?neighborhood .
+  FILTER(?neighborhood IN (<http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>, <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>)) .
+  ?listing io:hasPriceValue ?priceSpec .
+  ?priceSpec a gr:UnitPriceSpecification ;
+             gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?price ;
+             gr:hasUnitOfMeasurement "m2" .
+  ?realEstateFeature io:TotalSurface ?surfaceSpec .
+  ?surfaceSpec a io:TotalSurface ;
+                io:hasSurfaceValue ?totalArea .
+  BIND(?price / ?totalArea AS ?pricePerSqM) .
+  ?listing io:hasTime ?time .
+  FILTER(?time >= "2025-02-01T00:00:00Z"^^xsd:dateTime && ?time <= "2026-02-28T23:59:59Z"^^xsd:dateTime) .
+}
+GROUP BY YEAR(?time) MONTH(?time)
+ORDER BY ?yearMonth

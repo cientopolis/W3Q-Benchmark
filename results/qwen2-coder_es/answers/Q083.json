@@ -1,0 +1,26 @@
+{
+  "head": {
+    "vars": [
+      "apartment2RoomsPricePerM2",
+      "apartment10YearsOldPricePerM2"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q083",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasUnitOfMeasurement>",
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasNumberOfRooms>",
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasPropertyAge>",
+    "[RANGE_VIOLATION] ?listingFeature is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#ListingFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?listingFeature is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?listingFeature10YearsOld is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#ListingFeature> (closed-world heuristic)",
+    "[RANGE_VIOLATION] ?listingFeature10YearsOld is explicitly typed as ['http://purl.org/goodrelations/v1#UnitPriceSpecification'] while <http://sw.cientopolis.org/inmontology#hasListingFeature> declares range <http://sw.cientopolis.org/inmontology#Feature> (closed-world heuristic)",
+    "[UNBOUND_VARIABLE] ?apartment2RoomsTotalArea is used in BIND but is not in scope",
+    "[UNBOUND_VARIABLE] ?apartment10YearsOldTotalArea is used in BIND but is not in scope"
+  ]
+}

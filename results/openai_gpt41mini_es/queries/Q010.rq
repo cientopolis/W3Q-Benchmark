@@ -1,0 +1,36 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT ?municipality (AVG(?priceValue) AS ?avgPriceUSD)
+WHERE {
+  VALUES ?municipality { 
+    <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires> 
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> 
+  }
+  
+  ?re a io:Apartment ;
+      io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+      io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality ?municipality .
+  
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature ;
+           io:hasFeature ?realEstateFeature .
+  ?realEstateFeature io:hasValue ?re .
+  
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  
+  ?priceFeature io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?obsDate .
+  
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}
+GROUP BY ?municipality
+ORDER BY ?avgPriceUSD

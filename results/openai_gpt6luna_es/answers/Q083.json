@@ -1,0 +1,35 @@
+{
+  "head": {
+    "vars": [
+      "precioPorM2Preventa",
+      "precioPorM2Antiguedad10",
+      "diferencia"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "precioPorM2Preventa": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "precioPorM2Antiguedad10": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "diferencia": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q083",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 3,
+  "validation_errors": []
+}

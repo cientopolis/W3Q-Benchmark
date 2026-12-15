@@ -1,0 +1,37 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT (AVG(?priceValue) AS ?averagePriceUSD)
+WHERE {
+  ?realEstate a io:Land .
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?address .
+  ?address io:neighborhood ?neighborhood .
+  ?neighborhood rdfs:label ?neighborhoodName .
+  FILTER(CONTAINS(LCASE(?neighborhoodName), "villa garibaldi")) .
+
+  ?realEstate geo:hasGeometry ?geom .
+  ?geom geo:asWKT ?wkt .
+  FILTER(geof:sfWithin(?wkt, "POLYGON((-57.827143 -35.007034, -57.826799 -35.005135, -57.830748 -35.003448, -57.835726 -35.000425, -57.838129 -35.001058, -57.838472 -35.002253, -57.836069 -35.004924, -57.836584 -35.005768, -57.83976 -35.004362, -57.841047 -35.004854, -57.842678 -35.00633, -57.848085 -35.006049, -57.84963 -35.007104, -57.849373 -35.009705, -57.84903 -35.0109, -57.848085 -35.012587, -57.848686 -35.014063, -57.849459 -35.014907, -57.849373 -35.016032, -57.850746 -35.016735, -57.851347 -35.017648, -57.85375 -35.017719, -57.855639 -35.016946, -57.858471 -35.015961, -57.861904 -35.016735, -57.857012 -35.020038, -57.854094 -35.022288, -57.85169 -35.020038, -57.849201 -35.019898, -57.843021 -35.016524, -57.840361 -35.010478, -57.839159 -35.009986, -57.836241 -35.009635, -57.83461 -35.009705, -57.831606 -35.00858, -57.831434 -35.007666, -57.829546 -35.007877, -57.829289 -35.008932, -57.8274 -35.010056, -57.825512 -35.009072, -57.825512 -35.006752, -57.827143 -35.007034))"^^geo:wktLiteral)) .
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature ;
+           io:hasFeature ?listingFeature .
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+  ?priceFeature io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime) .
+
+  ?listing io:hasFeature ?listingFeature .
+  ?listingFeature io:hasValue ?realEstate .
+}

@@ -1,0 +1,16 @@
+{
+  "head": {
+    "vars": [
+      "municipality",
+      "avgPriceUSD"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q010",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 3,
+  "validation_errors": []
+}

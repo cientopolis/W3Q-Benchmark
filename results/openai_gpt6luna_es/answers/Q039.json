@@ -1,0 +1,15 @@
+{
+  "head": {
+    "vars": [
+      "lugar"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q039",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

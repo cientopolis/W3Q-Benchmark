@@ -1,0 +1,21 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?neighborhood (AVG(?pricePerSquareMeter) AS ?averagePricePerSquareMeter)
+WHERE {
+  VALUES ?neighborhood (<http://sw.cientopolis.org/inmontology/ter#BarrioPopular_4707_Las_Vias> <http://sw.cientopolis.org/inmontology/ter#BarrioPopular_4742_Las_Vias>)
+  
+  ?listing io:hasRealEstateFeature ?realEstateFeature .
+  ?realEstateFeature a io:Land ;
+                    io:municipality ?municipality ;
+                    io:neighborhood ?neighborhood ;
+                    io:TotalSurface ?totalSurface ;
+                    io:BasePrice ?basePrice .
+  
+  ?basePrice gr:hasCurrencyValue ?price ;
+             gr:hasUnitOfMeasurement "USD" .
+  
+  BIND(?price / xsd:float(?totalSurface) AS ?pricePerSquareMeter)
+}
+GROUP BY ?neighborhood

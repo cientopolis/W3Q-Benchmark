@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "locality",
+      "offerCount"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q086",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://purl.org/goodrelations/v1#includes>",
+    "[RANGE_VIOLATION] ?locality is explicitly typed as ['http://sw.cientopolis.org/inmontology/ter#Locality'] while <http://sw.cientopolis.org/inmontology#town> declares range <http://sw.cientopolis.org/inmontology#Town> (closed-world heuristic)"
+  ]
+}

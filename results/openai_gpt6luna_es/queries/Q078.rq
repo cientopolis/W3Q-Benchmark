@@ -1,0 +1,48 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?tipo (COUNT(DISTINCT ?inmueble) AS ?cantidadInmuebles)
+       (AVG(?superficie) AS ?superficiePromedio)
+       (AVG(?habitaciones) AS ?habitacionesPromedio)
+       (AVG(?antiguedad) AS ?antiguedadPromedio)
+WHERE {
+  VALUES ?localidad { <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata> }
+
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble .
+  ?inmueble a ?tipo ;
+            rec:locatedIn ?localidad .
+
+  FILTER(?tipo IN (
+    io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:House,
+    io:Hotel, io:Land, io:ParkingLot, io:Store, io:Warehouse
+  ))
+
+  FILTER EXISTS {
+    ?aviso io:hasListingFeature ?precio .
+    ?precio a io:Price ;
+            io:hasTime/time:inXSDDateTimeStamp ?fecha .
+    FILTER(?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+           ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime)
+  }
+
+  ?inmueble io:hasRealEstateFeature ?superficieFeature .
+  ?superficieFeature a io:TotalSurface ;
+                     io:hasSurfaceValue/gr:hasValue ?superficie .
+
+  OPTIONAL { ?inmueble pronto:has_number_of_rooms ?habitaciones }
+
+  OPTIONAL {
+    ?inmueble io:hasRealEstateFeature ?edadFeature .
+    ?edadFeature a io:PropertyAge ;
+                 io:hasLiteralValue ?antiguedad
+  }
+}
+GROUP BY ?tipo
+ORDER BY DESC(?cantidadInmuebles) ?tipo

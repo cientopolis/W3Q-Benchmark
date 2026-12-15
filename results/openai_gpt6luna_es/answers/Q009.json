@@ -1,0 +1,29 @@
+{
+  "head": {
+    "vars": [
+      "mes",
+      "precioPromedioUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "mes": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "9"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "34375.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q009",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

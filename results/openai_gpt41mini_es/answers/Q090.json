@@ -1,0 +1,160 @@
+{
+  "head": {
+    "vars": [
+      "inmueble"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1275704602"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1159949234"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360186513"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360031980"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364843133"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_10094969"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1375914402"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51537136"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401309277"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1198286680"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1366297189"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51838202"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_57057642"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_59631486"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1456716006"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        }
+      }
+    ]
+  },
+  "query_id": "Q090",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 3,
+  "validation_errors": []
+}

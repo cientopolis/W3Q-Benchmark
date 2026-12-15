@@ -1,0 +1,19 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?propertyType (COUNT(DISTINCT ?property) AS ?offerCount)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:has_creator ?account ;
+           sioc:about ?property .
+  ?account ?accountProperty ?accountValue .
+  FILTER(CONTAINS(LCASE(STR(?accountValue)), "deanna watts"))
+  ?property rdf:type ?propertyType .
+  ?propertyType rdfs:subClassOf* rec:RealEstate .
+}
+GROUP BY ?propertyType
+ORDER BY DESC(?offerCount)
+LIMIT 1

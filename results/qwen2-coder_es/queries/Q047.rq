@@ -1,0 +1,22 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?agent (COUNT(?realEstate) AS ?count)
+WHERE {
+  ?listing a io:RealEstateListing ;
+    io:hasRealEstateFeature ?property ;
+    io:hasTime ?time .
+  ?property a rec:RealEstate ;
+    io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+    io:hasRealEstateFeature ?address .
+  ?address a io:Address ;
+    io:hasValue ?postalAddress .
+  ?postalAddress a io:PostalAddress ;
+    io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  ?agent a sioc:UserAccount ;
+    io:curatedBy ?listing .
+  FILTER (time:inXSDDateTimeStamp(?time) >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp && time:inXSDDateTimeStamp(?time) <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+}
+GROUP BY ?agent
+ORDER BY DESC(?count)

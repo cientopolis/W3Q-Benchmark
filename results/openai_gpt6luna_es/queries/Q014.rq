@@ -1,0 +1,16 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT DISTINCT ?terreno ?ubicacion
+WHERE {
+  ?terreno a io:Land ;
+           io:hasRealEstateFeature ?caracteristica ;
+           rec:locatedIn ?ubicacion .
+  ?caracteristica a io:UndividedLot .
+
+  ?direccion a io:Address ;
+             io:hasAddressValue ?valorDireccion .
+  ?terreno io:hasRealEstateFeature ?direccion .
+  ?valorDireccion io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+}

@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "averageAge"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "averageAge": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "13.888888888888888888888889"
+        }
+      }
+    ]
+  },
+  "query_id": "Q081",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

@@ -1,0 +1,15 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?neighborhood (COUNT(?listing) AS ?count) WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature .
+  
+  OPTIONAL {
+    ?feature a io:Address ;
+             io:hasAddressValue ?postalAddress .
+    ?postalAddress io:neighborhood ?neighborhood .
+  }
+} GROUP BY ?neighborhood ORDER BY DESC(?count)

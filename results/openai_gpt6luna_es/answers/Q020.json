@@ -1,0 +1,35 @@
+{
+  "head": {
+    "vars": [
+      "precioPromedioPorM2Preventa",
+      "precioPromedioPorM2Resto",
+      "preventaMasBarata"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "precioPromedioPorM2Preventa": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "precioPromedioPorM2Resto": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "preventaMasBarata": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "false"
+        }
+      }
+    ]
+  },
+  "query_id": "Q020",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 3,
+  "validation_errors": []
+}

@@ -1,0 +1,51 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?inmobiliaria
+WHERE {
+  {
+    SELECT ?inmobiliaria ?aviso
+    WHERE {
+      ?aviso a pronto:RealEstateListing ;
+             sioc:has_creator ?inmobiliaria ;
+             io:hasFeature ?precioInicial, ?precioUltimo .
+
+      ?precioInicial a io:BasePrice ;
+                     io:hasPriceValue ?valorInicial ;
+                     io:hasTime/time:inXSDDateTimeStamp ?fechaInicial .
+      ?valorInicial gr:hasCurrency "USD" ;
+                    gr:hasCurrencyValue ?montoInicial .
+
+      ?precioUltimo a io:BasePrice ;
+                    io:hasPriceValue ?valorUltimo ;
+                    io:hasTime/time:inXSDDateTimeStamp ?fechaUltima .
+      ?valorUltimo gr:hasCurrency "USD" ;
+                   gr:hasCurrencyValue ?montoUltimo .
+
+      FILTER(?fechaUltima >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+             ?fechaUltima <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+      FILTER(?fechaInicial < ?fechaUltima)
+      FILTER(?montoUltimo < ?montoInicial)
+
+      FILTER NOT EXISTS {
+        ?aviso io:hasFeature ?precioAnterior .
+        ?precioAnterior a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?fechaPosterior .
+        FILTER(?fechaPosterior > ?fechaUltima)
+      }
+      FILTER NOT EXISTS {
+        ?aviso io:hasFeature ?precioMasAntiguo .
+        ?precioMasAntiguo a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?fechaMasAntigua .
+        FILTER(?fechaMasAntigua < ?fechaInicial)
+      }
+    }
+    GROUP BY ?inmobiliaria ?aviso
+  }
+}
+GROUP BY ?inmobiliaria
+HAVING(COUNT(DISTINCT ?aviso) >= 5)

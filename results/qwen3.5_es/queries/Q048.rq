@@ -1,0 +1,25 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2006/time#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+
+SELECT ?listing ?addressValue ?municipalityLabel ?townLabel WHERE {
+  ?listing a pronto:RealEstateListing ;
+           geo:hasGeometry ?geom .
+  
+  OPTIONAL { 
+    ?geoFeature io:municipality ?municipality .
+    ?municipality rdfs:label ?municipalityLabel .
+  }
+  
+  OPTIONAL { 
+    ?geoFeature io:town ?town .
+    ?town rdfs:label ?townLabel .
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "head": {
+    "vars": [
+      "fecha",
+      "precioPromedioUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "fecha": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "53066.668"
+        }
+      },
+      {
+        "fecha": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "62500.0"
+        }
+      },
+      {
+        "fecha": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-04T00:00:00-03:00"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        }
+      },
+      {
+        "fecha": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-03-01T00:00:00-03:00"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        }
+      },
+      {
+        "fecha": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-03-02T00:00:00-03:00"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "46000.0"
+        }
+      },
+      {
+        "fecha": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-04-01T00:00:00-03:00"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "45000.0"
+        }
+      },
+      {
+        "fecha": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-04-02T00:00:00-03:00"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "82000.0"
+        }
+      },
+      {
+        "fecha": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "43500.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q008",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

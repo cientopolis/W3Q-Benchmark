@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "barrio"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q032",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNBOUND_VARIABLE] ?__agg_1__ is used in aggregate but is not in scope"
+  ]
+}

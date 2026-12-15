@@ -1,0 +1,29 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?listing ?geometryWKT ?distanceMatched WHERE {
+  ?listing a pronto:RealEstateListing ;
+           rdf:type io:BasePrice .
+  
+  OPTIONAL {
+    ?listing geo:hasGeometry ?geom .
+    ?geom geo:asWKT ?geometryWKT .
+  }
+  
+  FILTER (STRSTARTS(STR(?listing), "real_estate_site2_A1245132811") || STRCONTAINS(STRAFTER(SUBSTR(STR(?listing), 0, 60)), ":real_estate_site2_A1245132811"))
+  
+  OPTIONAL {
+    ?geom geo:asWKT ?geometryWKT .
+    FILTER (REGEX(?geometryWKT, "POINT\\(-?([0-9.]+)\\s+-?[0-9.]+\\)", "i", true))
+    
+    BIND(REPLACE(STR(?geometryWKT), "^.*POINT\\((-?[0-9.-]+).*", "") AS ?latLongStr) .
+  }
+  
+}

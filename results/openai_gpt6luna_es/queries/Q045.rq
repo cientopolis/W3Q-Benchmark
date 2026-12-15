@@ -1,0 +1,22 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?sitio (COUNT(DISTINCT ?inmueble) AS ?cantidadInmuebles)
+WHERE {
+  ?anuncio a pronto:RealEstateListing ;
+           sioc:has_space ?sitio ;
+           sioc:about ?inmueble ;
+           io:hasListingFeature ?multioffering .
+  ?multioffering a io:Multioffering .
+
+  ?inmueble io:hasRealEstateFeature ?direccion .
+  ?direccion a io:Address ;
+             io:hasAddressValue ?valorDireccion .
+  ?valorDireccion io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?inmueble a rec:RealEstate .
+}
+GROUP BY ?sitio
+HAVING (COUNT(DISTINCT ?inmueble) > 10)

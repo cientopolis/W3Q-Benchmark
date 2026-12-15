@@ -1,0 +1,41 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?housePrice ?apartmentPrice
+WHERE {
+  VALUES ?cityBell <http://sw.cientopolis.org/inmontology/town_City_Bell_municipality_La_Plata_province_Buenos_Aires>
+        <http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell> .
+  VALUES ?gonnet <http://sw.cientopolis.org/inmontology/town_Gonnet_municipality_La_Plata_province_Buenos_Aires>
+                <http://sw.cientopolis.org/inmontology/ter#Localidad_766_Gonnet> .
+  VALUES ?catedral (POINT(-57.9566035 -34.9228932)) .
+
+  ?house io:hasRealEstateFeature ?houseSwimmingPool ;
+          io:municipality ?cityBell ;
+          io:address ?houseAddress .
+  ?apartment io:hasRealEstateFeature ?apartmentSwimmingPool ;
+              io:municipality ?gonnet ;
+              io:address ?apartmentAddress .
+
+  ?houseSwimmingPool a io:SwimmingPool ;
+                     gr:hasValue "true"^^xsd:boolean .
+  ?apartmentSwimmingPool a io:SwimmingPool ;
+                         gr:hasValue "false"^^xsd:boolean .
+
+  ?housePrice io:hasRealEstateFeature ?housePriceSpec ;
+               io:municipality ?cityBell ;
+               io:address ?houseAddress .
+  ?apartmentPrice io:hasRealEstateFeature ?apartmentPriceSpec ;
+                   io:municipality ?gonnet ;
+                   io:address ?apartmentAddress .
+
+  ?housePriceSpec a gr:UnitPriceSpecification ;
+                  gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?housePriceValue .
+  ?apartmentPriceSpec a gr:UnitPriceSpecification ;
+                       gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?apartmentPriceValue .
+
+  FILTER (geof:distance(?houseAddress, ?catedral, uom:metre) <= 500)
+}

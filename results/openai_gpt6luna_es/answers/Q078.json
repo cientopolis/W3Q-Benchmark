@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "tipo",
+      "cantidadInmuebles",
+      "superficiePromedio",
+      "habitacionesPromedio",
+      "antiguedadPromedio"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q078",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

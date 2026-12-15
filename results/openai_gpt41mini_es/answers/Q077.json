@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "tipoBarrio",
+      "precioPromedioUSD"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q077",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/pronto#realEstate>",
+    "[RANGE_VIOLATION] ?featureRooms is explicitly typed as ['http://sw.cientopolis.org/inmontology#Feature'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares range <http://sw.cientopolis.org/inmontology#RealEstateFeature> (closed-world heuristic)"
+  ]
+}

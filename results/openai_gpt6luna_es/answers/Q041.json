@@ -1,0 +1,437 @@
+{
+  "head": {
+    "vars": [
+      "inmobiliaria",
+      "localidad",
+      "tipoInmueble",
+      "cantidadAvisos"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Abasto_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Abasto_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_763_Abasto"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_763_Abasto"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Parque_Sicardi_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Parque_Sicardi_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_793_Villa_Garibaldi_Parque_Sicardi"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_793_Villa_Garibaldi_Parque_Sicardi"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Jose_Hernandez_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Jose_Hernandez_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Villa_Elisa_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Villa_Elisa_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_762_Villa_Elisa"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_762_Villa_Elisa"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_768_Jose_Hernandez"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_768_Jose_Hernandez"
+        },
+        "tipoInmueble": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      }
+    ]
+  },
+  "query_id": "Q041",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

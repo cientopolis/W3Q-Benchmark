@@ -1,0 +1,79 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?broker ?town ?propertyType (COUNT(?listing) AS ?count)
+WHERE {
+  ?listing a io:RealEstateListing ;
+            io:hasTime ?time ;
+            io:curatedBy ?broker .
+  FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  
+  ?listing sioc:about ?space .
+  ?space rec:locatedIn ?town ;
+          io:hasRealEstateFeature ?propertyFeature .
+  FILTER EXISTS {
+    ?propertyFeature a io:RealEstateFeature ;
+                    io:curatedBy ?broker ;
+                    io:hasTime ?time .
+    FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  }
+  
+  OPTIONAL {
+    ?propertyFeature a io:House ;
+                    io:curatedBy ?broker ;
+                    io:hasTime ?time .
+    FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  }
+  
+  OPTIONAL {
+    ?propertyFeature a io:Apartment ;
+                    io:curatedBy ?broker ;
+                    io:hasTime ?time .
+    FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  }
+  
+  OPTIONAL {
+    ?propertyFeature a io:Condominium ;
+                    io:curatedBy ?broker ;
+                    io:hasTime ?time .
+    FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  }
+  
+  OPTIONAL {
+    ?propertyFeature a io:Land ;
+                    io:curatedBy ?broker ;
+                    io:hasTime ?time .
+    FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  }
+  
+  OPTIONAL {
+    ?propertyFeature a io:Store ;
+                    io:curatedBy ?broker ;
+                    io:hasTime ?time .
+    FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  }
+  
+  OPTIONAL {
+    ?propertyFeature a io:Warehouse ;
+                    io:curatedBy ?broker ;
+                    io:hasTime ?time .
+    FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  }
+  
+  OPTIONAL {
+    ?propertyFeature a io:ParkingLot ;
+                    io:curatedBy ?broker ;
+                    io:hasTime ?time .
+    FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  }
+  
+  OPTIONAL {
+    ?propertyFeature a io:Hotel ;
+                    io:curatedBy ?broker ;
+                    io:hasTime ?time .
+    FILTER (?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  }
+}
+GROUP BY ?broker ?town ?propertyType
+ORDER BY ?broker ?town ?propertyType

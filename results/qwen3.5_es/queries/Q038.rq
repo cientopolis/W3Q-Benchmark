@@ -1,0 +1,41 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?regionName WHERE {
+  OPTIONAL {
+    ?address io:municipality ?municipality ;
+             a io:Municipality .
+    BIND(STR(?municipality) AS ?regionName)
+  }
+  UNION {
+    ?address io:neighborhood ?neighborhood ;
+             a io:Neighborhood .
+    BIND(STR(?neighborhood) AS ?regionName)
+  }
+  UNION {
+    ?address io:province ?province ;
+             a io:Province .
+    BIND(STR(?province) AS ?regionName)
+  }
+  UNION {
+    ?address io:town ?town ;
+             a io:Town .
+    BIND(STR(?town) AS ?regionName)
+  }
+} GROUP BY ?regionName HAVING (COUNT(pronto:RealEstateListing) = 0)

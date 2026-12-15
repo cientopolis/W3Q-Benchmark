@@ -1,0 +1,49 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/prov#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <http://purl.org/vocab/recs#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?propertyTypeLabel ?roomsCategory ?ageCategory ?surfaceRange (COUNT(DISTINCT ?listing) AS ?count)
+WHERE {
+  # Reference point geometry in WGS84 coordinates
+  BIND("POINT(-57.943570 -34.909167)"^^geo:wktLiteral AS ?refPoint)
+
+  SELECT DISTINCT (STR(?listing)) AS ?listingIRI WHERE {
+    ?listing a pronto:RealEstateListing .
+
+    # Get geometry for distance calculation
+    OPTIONAL {
+      ?listing rec:includes ?geom .
+      FILTER EXISTS {
+        BIND(geof:wkt(?refPoint) AS ?refWKT)
+        BIND(geof:wkt(?geom) AS ?propWKT)
+        geof:distance(?refWKT, ?propWKT, uom:metre) <= "1000"^^xsd:integer .
+      }
+    }
+
+    # Get property type from real estate class hierarchy via hasFeature or direct a
+    OPTIONAL {
+      ?listing io:hasFeature [io:hasValue ?realEstate] .
+      FILTER(?realEstate a rec:RealEspace)
+    }
+
+    # Alternative approach - get the actual Real Estate entity through listing features
+    OPTIONAL {
+      ?listing io:hasFeature ?feature .
+      ?feature rdfs:subClassOf* rec:RealEstate .
+      BIND("otro" AS ?propertyTypeLabel)
+    }
+
+  }
+}

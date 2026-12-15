@@ -1,0 +1,32 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?listingIRI ?geometryWKT ?townName WHERE {
+  ?listing a pronto:RealEstateListing .
+  
+  # Get geometry if available via property features or directly on listing
+  OPTIONAL {
+    ?geoEntity geo:hasGeometry ?geom .
+    ?geom geo:asWKT ?geometryWKT .
+  }
+
+  # Get address and town information from the listing features
+  OPTIONAL {
+    ?listing io:hasFeature ?addressFeature .
+    ?addressFeature a io:Address ;
+                   io:hasAddressValue ?postalAddress .
+    ?postalAddress io:municipality ?municipality .
+    ?postalAddress io:town ?town .
+    
+    # Get town name from the Town entity (which is also a Region)
+    OPTIONAL {
+      ?town rdfs:label ?townName .
+    }
+  }
+
+}

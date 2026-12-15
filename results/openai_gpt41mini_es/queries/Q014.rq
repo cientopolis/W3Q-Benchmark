@@ -1,0 +1,18 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <https://karlhammar.com/owl2oas/o2o.owl#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?realEstate ?addressText WHERE {
+  ?realEstate a io:Land .
+  ?realEstate io:hasRealEstateFeature ?featureUndivided .
+  ?featureUndivided a io:UndividedLot .
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  OPTIONAL {
+    ?postalAddress io:address ?addressText .
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "head": {
+    "vars": [
+      "tipo",
+      "cantidadPrimerSemestre",
+      "cantidadSegundoSemestre",
+      "cambio"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "tipo": {
+          "type": "bnode",
+          "value": "node641369"
+        },
+        "cantidadPrimerSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "14"
+        },
+        "cantidadSegundoSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "7"
+        },
+        "cambio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "-7"
+        }
+      },
+      {
+        "tipo": {
+          "type": "bnode",
+          "value": "node641370"
+        },
+        "cantidadPrimerSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "14"
+        },
+        "cantidadSegundoSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "7"
+        },
+        "cambio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "-7"
+        }
+      },
+      {
+        "tipo": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "cantidadPrimerSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "9"
+        },
+        "cantidadSegundoSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "5"
+        },
+        "cambio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "-4"
+        }
+      },
+      {
+        "tipo": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "cantidadPrimerSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "cantidadSegundoSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        },
+        "cambio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "-3"
+        }
+      },
+      {
+        "tipo": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "cantidadPrimerSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        },
+        "cantidadSegundoSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        },
+        "cambio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        }
+      },
+      {
+        "tipo": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#Thing"
+        },
+        "cantidadPrimerSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "14"
+        },
+        "cantidadSegundoSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "7"
+        },
+        "cambio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "-7"
+        }
+      },
+      {
+        "tipo": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/Collection"
+        },
+        "cantidadPrimerSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "14"
+        },
+        "cantidadSegundoSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "7"
+        },
+        "cambio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "-7"
+        }
+      },
+      {
+        "tipo": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/SpaceCollection"
+        },
+        "cantidadPrimerSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "14"
+        },
+        "cantidadSegundoSemestre": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "7"
+        },
+        "cambio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "-7"
+        }
+      }
+    ]
+  },
+  "query_id": "Q042",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

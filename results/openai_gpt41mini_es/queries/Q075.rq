@@ -1,0 +1,31 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?locality ?localityLabel (AVG(?priceValue) AS ?avgPrice)
+WHERE {
+  ?locality a ter:Locality ;
+            rdfs:label ?localityLabel ;
+            ter:locatedIn* <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?realEstate a rec:RealEstate ;
+              io:hasRealEstateFeature/io:hasAddressValue/io:town ?locality .
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature ;
+           pronto:includes ?realEstate .
+
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                time:hasTime ?time .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?priceValue .
+
+  FILTER(?time >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?time <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}
+GROUP BY ?locality ?localityLabel
+ORDER BY DESC(?avgPrice)
+LIMIT 1

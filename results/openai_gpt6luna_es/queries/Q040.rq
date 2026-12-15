@@ -1,0 +1,68 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?inmueble ?promedioPrimeraCotizacionUSD ?promedioUltimaCotizacionUSD
+       (IF(?promedioUltimaCotizacionUSD > ?promedioPrimeraCotizacionUSD, "subió",
+           IF(?promedioUltimaCotizacionUSD < ?promedioPrimeraCotizacionUSD, "bajó", "se mantuvo")) AS ?tendencia)
+WHERE {
+  {
+    SELECT ?inmueble
+           (AVG(?primeraCotizacionUSD) AS ?promedioPrimeraCotizacionUSD)
+           (AVG(?ultimaCotizacionUSD) AS ?promedioUltimaCotizacionUSD)
+    WHERE {
+      {
+        SELECT ?inmueble ?aviso
+               (SAMPLE(?primerPrecio) AS ?primeraCotizacionUSD)
+               (SAMPLE(?ultimoPrecio) AS ?ultimaCotizacionUSD)
+        WHERE {
+          ?aviso a pronto:RealEstateListing ;
+                 <http://rdfs.org/sioc/ns#about> ?inmueble ;
+                 io:hasListingFeature ?precioInicial ;
+                 io:hasListingFeature ?precioFinal .
+          ?precioInicial a io:BasePrice ;
+                         io:hasPriceValue ?specInicial ;
+                         io:hasTime/time:inXSDDateTimeStamp ?fechaInicial .
+          ?specInicial gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?primerPrecio .
+          ?precioFinal a io:BasePrice ;
+                       io:hasPriceValue ?specFinal ;
+                       io:hasTime/time:inXSDDateTimeStamp ?fechaFinal .
+          ?specFinal gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?ultimoPrecio .
+          FILTER(?fechaInicial >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+                 ?fechaInicial <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          FILTER(?fechaFinal >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+                 ?fechaFinal <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          FILTER NOT EXISTS {
+            ?aviso io:hasListingFeature ?precioAnterior ;
+                   io:hasListingFeature ?precioPosterior .
+            ?precioAnterior a io:BasePrice ;
+                            io:hasPriceValue ?specAnterior ;
+                            io:hasTime/time:inXSDDateTimeStamp ?fechaAnterior .
+            ?specAnterior gr:hasCurrency "USD" .
+            ?precioPosterior a io:BasePrice ;
+                             io:hasPriceValue ?specPosterior ;
+                             io:hasTime/time:inXSDDateTimeStamp ?fechaPosterior .
+            ?specPosterior gr:hasCurrency "USD" .
+            FILTER(?fechaAnterior >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+                   ?fechaAnterior < ?fechaInicial)
+          }
+          FILTER NOT EXISTS {
+            ?aviso io:hasListingFeature ?precioPosterior .
+            ?precioPosterior a io:BasePrice ;
+                             io:hasPriceValue ?specPosterior ;
+                             io:hasTime/time:inXSDDateTimeStamp ?fechaPosterior .
+            ?specPosterior gr:hasCurrency "USD" .
+            FILTER(?fechaPosterior > ?fechaFinal &&
+                   ?fechaPosterior <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          }
+        }
+        GROUP BY ?inmueble ?aviso
+      }
+    }
+    GROUP BY ?inmueble
+  }
+}

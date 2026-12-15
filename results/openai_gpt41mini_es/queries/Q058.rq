@@ -1,0 +1,14 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?inmueble WHERE {
+  ?inmueble a rec:RealEstate .
+  ?listing a pronto:RealEstateListing ;
+           pronto:realEstate ?inmueble ;
+           time:hasTime ?timeEntry, ?timeExit .
+  ?timeEntry time:inXSDDateTimeStamp ?entryDate .
+  ?timeExit time:inXSDDateTimeStamp ?exitDate .
+  FILTER(?entryDate <= "2025-11-01T00:00:00-03:00"^^xsd:dateTime && ?exitDate >= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}

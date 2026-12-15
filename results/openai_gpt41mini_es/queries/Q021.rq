@@ -1,0 +1,26 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?locality ?listingCreator (COUNT(DISTINCT ?listing) AS ?activeListingsCount)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasListingFeature ?listingFeature ;
+           sioc:has_creator ?listingCreator .
+  ?listingFeature a io:Feature ;
+                  io:hasTime ?timeEntity .
+  ?timeEntity time:inXSDDateTimeStamp ?obsDate .
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  ?listing io:refersToRealEstate ?realEstate .
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                 io:town ?locality .
+  ?locality a io:Town .
+}
+GROUP BY ?locality ?listingCreator
+HAVING (COUNT(DISTINCT ?listing) >= 10)

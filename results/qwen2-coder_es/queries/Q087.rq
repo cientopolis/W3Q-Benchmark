@@ -1,0 +1,8 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?departmentLabel WHERE {
+  ?department a ter:Department ;
+    rdfs:label ?departmentLabel ;
+    ter:locatedIn <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> .
+}

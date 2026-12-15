@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?delegation (MAX(?price) AS ?maxPrice)
+WHERE {
+  ?listing io:hasRealEstateFeature ?realEstate .
+  ?realEstate io:municipality <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> .
+  ?realEstate io:neighborhood ?delegation .
+  ?listing io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD"^^xsd:string ;
+             gr:hasCurrencyValue ?price ;
+             gr:hasUnitOfMeasurement "USD"^^xsd:string .
+}
+GROUP BY ?delegation
+ORDER BY DESC(?maxPrice)
+LIMIT 1

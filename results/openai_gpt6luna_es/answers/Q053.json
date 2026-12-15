@@ -1,0 +1,20 @@
+{
+  "head": {
+    "vars": [
+      "propertyType",
+      "averagePrice2023",
+      "averagePrice2024",
+      "percentageVariation"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q053",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <https://w3id.org/rec/core/includes> declares domain <https://w3id.org/rec/core/Collection> (closed-world heuristic)"
+  ]
+}

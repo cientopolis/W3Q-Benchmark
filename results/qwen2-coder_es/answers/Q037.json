@@ -1,0 +1,22 @@
+{
+  "head": {
+    "vars": [
+      "location",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q037",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrency> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)",
+    "[DOMAIN_VIOLATION] ?value is explicitly typed as ['http://purl.org/goodrelations/v1#QuantitativeValue'] while <http://purl.org/goodrelations/v1#hasCurrencyValue> declares domain <http://purl.org/goodrelations/v1#PriceSpecification> (disjoint types)",
+    "[UNBOUND_VARIABLE] ?location is used in GROUP BY but is not in scope",
+    "[UNBOUND_VARIABLE] ?location is used in aggregate but is not in scope"
+  ]
+}

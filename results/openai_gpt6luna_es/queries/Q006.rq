@@ -1,0 +1,25 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?mes (COUNT(DISTINCT ?inmueble) AS ?stockOferta)
+WHERE {
+  VALUES (?mes ?inicioMes ?finMes) {
+    ("2026-02" "2026-02-01T00:00:00"^^xsd:dateTime "2026-03-01T00:00:00"^^xsd:dateTime)
+    ("2026-03" "2026-03-01T00:00:00"^^xsd:dateTime "2026-04-01T00:00:00"^^xsd:dateTime)
+    ("2026-04" "2026-04-01T00:00:00"^^xsd:dateTime "2026-05-01T00:00:00"^^xsd:dateTime)
+  }
+
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble ;
+         io:hasFeature ?precio .
+  ?precio a io:Price ;
+          io:hasTime ?instante .
+  ?instante time:inXSDDateTimeStamp ?fecha .
+
+  FILTER(?fecha >= ?inicioMes && ?fecha < ?finMes)
+}
+GROUP BY ?mes
+ORDER BY ?mes

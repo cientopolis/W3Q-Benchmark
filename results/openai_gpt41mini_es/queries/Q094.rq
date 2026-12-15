@@ -1,0 +1,36 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?neighborhood ?name ?populationStart ?populationEnd WHERE {
+  ?neighborhood a ter:PopularNeighborhood .
+  ?neighborhood rdfs:label ?name .
+
+  ?realEstate io:hasRealEstateFeature ?popFeatureStart .
+  ?popFeatureStart a io:RealEstateFeature .
+  ?popFeatureStart io:hasTime ?timeStart .
+  ?timeStart a time:Instant ;
+             time:inXSDDateTimeStamp ?dateStart .
+  FILTER(?dateStart = "2023-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  ?popFeatureStart io:hasLiteralValue ?populationStart .
+  FILTER(datatype(?populationStart) = xsd:integer || datatype(?populationStart) = xsd:decimal)
+
+  ?realEstate io:hasRealEstateFeature ?popFeatureEnd .
+  ?popFeatureEnd a io:RealEstateFeature .
+  ?popFeatureEnd io:hasTime ?timeEnd .
+  ?timeEnd a time:Instant ;
+           time:inXSDDateTimeStamp ?dateEnd .
+  FILTER(?dateEnd = "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  ?popFeatureEnd io:hasLiteralValue ?populationEnd .
+  FILTER(datatype(?populationEnd) = xsd:integer || datatype(?populationEnd) = xsd:decimal)
+
+  FILTER(xsd:decimal(?populationEnd) > xsd:decimal(?populationStart))
+
+  ?realEstate io:hasRealEstateFeature ?feature .
+  ?feature io:hasLiteralValue ?neighborhood .
+  FILTER(?neighborhood = ?neighborhood)
+}

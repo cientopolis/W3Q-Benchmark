@@ -1,0 +1,80 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/time#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?propertyType (AVG(?timeOnMarket) AS ?avgTimeOnMarket)
+WHERE {
+  # Get property types that are subclasses of RealEstate
+  OPTIONAL {
+    ?prop a io:Apartment ; rec:includes ?space . BIND("io:Apartment" AS ?propertyType)
+  }
+  OPTIONAL {
+    ?prop a io:CondominiumUnit ; rec:includes ?space . BIND("io:CondominiumUnit" AS ?propertyType)
+  }
+  OPTIONAL {
+    ?prop a io:House ; rec:includes ?space . BIND("io:House" AS ?propertyType)
+  }
+  OPTIONAL {
+    ?prop a io:Farm ; rec:includes ?space . BIND("io:Farm" AS ?propertyType)
+  }
+  OPTIONAL {
+    ?prop a io:Land ; rec:includes ?space . BIND("io:Land" AS ?propertyType)
+  }
+  OPTIONAL {
+    ?prop a io:ParkingLot ; rec:includes ?space . BIND("io:ParkingLot" AS ?propertyType)
+  }
+  OPTIONAL {
+    ?prop a io:Store ; rec:includes ?space . BIND("io:Store" AS ?propertyType)
+  }
+  OPTIONAL {
+    ?prop a io:Hotel ; rec:includes ?space . BIND("io:Hotel" AS ?propertyType)
+  }
+  OPTIONAL {
+    ?prop a io:Warehouse ; rec:includes ?space . BIND("io:Warehouse" AS ?propertyType)
+  }
+
+  # Find listings/offers for this property type with price observations in the activity window (3 months before reference date)
+  OPTIONAL {
+    ?listing pronto:RealEstateListing ; 
+              io:hasFeature [ a io:Price ] .
+    
+    # Get earliest observation time as entry into flow
+    ?priceSpec gr:hasValue ?earliestTimeEntry .
+    FILTER (time:inXSDDateTimeStamp(?earliestTimeEntry) <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+    # Get latest observation time as exit from flow 
+    ?priceSpec gr:hasValue ?latestTimeExit .
+    
+    BIND(STRDT(?earliestTimeEntry, "http://www.w3.org/2001/XMLSchema#date") AS ?entryDate)
+    BIND(STRDT(?latestTimeExit, "http://www.w3.org/2001/XMLSchema#dateTime") AS ?exitDateTime)
+
+    # Calculate time on market in days (use exit date as when it left the flow)
+    BIND(DATEDIFF("day", STRDT(?earliestTimeEntry, "http://www.w3.org/2001/XMLSchema#date"), 
+                    STRDT(?latestTimeExit, "http://www.w3.org/2001/XMLSchema#dateTime")) AS ?timeOnMarket)
+
+    # Filter for properties that exited in the last 3 months (no observations since ~Feb 2026)
+    FILTER (?exitDateTime >= "2025-12-01T00:00:00"^^xsd:dateTime && 
+            ?exitDateTime <= "2026-04-30T23:59:59"^^xsd:dateTime)
+
+    # Filter for time on market > one year (>= 365 days)
+    FILTER (?timeOnMarket >= 365)
+    
+    BIND(?propertyType AS ?propTypeForGrouping)
+  }
+
+  GROUP BY ?propTypeForGrouping
+}

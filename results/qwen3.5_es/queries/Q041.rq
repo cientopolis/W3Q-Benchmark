@@ -1,0 +1,69 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/dct#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <http://purl.org/vocab/recs#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+
+SELECT ?agencyName (GROUP_CONCAT(DISTINCT STR(?propertyType); separator=", ") AS ?types) 
+       (COUNT(?listing) AS ?countListings)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasTime ?timeFeature .
+  
+  OPTIONAL {
+    ?timeFeature time:inXSDDateTimeStamp ?timestamp .
+    FILTER (?timestamp <= "2026-05-01T00:00:00"^^xsd:dateTime)
+          AND (?timestamp >= "2026-03-01T00:00:00"^^xsd:dateTime))
+  }
+
+  OPTIONAL {
+    ?listing sioc:has_creator ?agencyAccount .
+    FILTER (isIRI(?agencyAccount))
+    
+    OPTIONAL {
+      ?agencyAccount foaf:name ?agencyName .
+      BIND(STRIF(?agencyName) AS ?agencyNameStr)
+    }
+  
+  OPTIONAL {
+    ?listing io:hasFeature ?addressFeature .
+    OPTIONAL {
+      ?addressFeature io:hasAddressValue ?postalAddress .
+      
+      OPTIONAL {
+        ?postalAddress io:municipality ?municipality .
+        BIND(STR(?municipality) AS ?localityName)
+      }
+
+      OPTIONAL {
+        ?postalAddress io:town ?town .
+        FILTER (!BOUND(?municipality))
+        BIND(STR(?town) AS ?localityName)
+      }
+    }
+  }
+
+  OPTIONAL {
+    ?listing io:hasFeature ?propertyTypeFeature .
+    
+    OPTIONAL {
+      ?propertyTypeFeature rdfs:type ?realEstateClass .
+      
+      FILTER (?realEstateClass a rec:RealEstate || STRSTARTS(STR(?realEstateClass), "io:") )
+      BIND(STRAFTER(STR(?realEstateClass), "#") AS ?propertyType)
+    }
+
+  OPTIONAL {
+    ?listing io:hasFeature ?typeDirect .
+    
+    FILTER (?typeDirect a rec:RealEstate || STRSTARTS(STR(?typeDirect), "io:") )
+    BIND(STRAFTER(STR(?typeDirect), "#") AS ?propertyType)
+  }
+
+} GROUP BY ?agencyNameStr (IF(BOUND(?localityName), STR(?localityName), "Unknown") AS ?localityName)

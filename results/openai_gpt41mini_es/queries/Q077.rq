@@ -1,0 +1,49 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?tipoBarrio (AVG(?precio) AS ?precioPromedioUSD)
+WHERE {
+  VALUES (?tipoBarrio ?tipoBarrioClass) {
+    ("Barrio Cerrado" ter:GatedNeighborhood)
+    ("Barrio Abierto" io:Neighborhood)
+  }
+
+  ?inmueble a io:House ;
+            io:hasRealEstateFeature ?featureRooms ;
+            io:hasRealEstateFeature ?featureAddress .
+
+  ?featureRooms a io:Feature ;
+                io:hasLiteralValue ?rooms .
+  FILTER(xsd:integer(?rooms) = 4)
+
+  ?featureAddress a io:Address ;
+                  io:hasAddressValue ?addressValue .
+  ?addressValue io:town <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires> ;
+                io:neighborhood ?neighborhood .
+
+  FILTER (
+    (?tipoBarrio = "Barrio Cerrado" && EXISTS { ?neighborhood a ter:GatedNeighborhood }) ||
+    (?tipoBarrio = "Barrio Abierto" && NOT EXISTS { ?neighborhood a ter:GatedNeighborhood })
+  )
+
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?priceFeature ;
+           io:hasFeature ?listingFeature ;
+           pronto:realEstate ?inmueble .
+
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                time:hasTime ?time .
+
+  ?priceSpec a gr:PriceSpecification ;
+             gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?precio .
+
+  FILTER (?time >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?time <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}
+GROUP BY ?tipoBarrio
+ORDER BY ?tipoBarrio

@@ -1,0 +1,62 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?tipoBarrio (AVG(?precio) AS ?precioPromedioUSD)
+WHERE {
+  VALUES ?cityBell {
+    <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires>
+    <http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell>
+  }
+  VALUES ?tipoBarrio { "cerrado" "abierto" }
+
+  ?casa a io:House ;
+        io:hasRealEstateFeature ?direccion ;
+        pronto:has_number_of_rooms 4 .
+
+  ?direccion a io:Address ;
+             io:hasAddressValue ?address .
+  ?address io:town ?cityBell .
+
+  FILTER(
+    (?tipoBarrio = "cerrado" &&
+      EXISTS {
+        ?address io:neighborhood ?barrio .
+        ?barrio a io:GatedNeighborhood .
+      })
+    ||
+    (?tipoBarrio = "abierto" &&
+      EXISTS {
+        ?address io:neighborhood ?barrio .
+        ?barrio a io:Neighborhood .
+        FILTER NOT EXISTS { ?barrio a io:GatedNeighborhood }
+      })
+  )
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?casa ;
+           io:hasListingFeature ?precioFeature .
+  ?precioFeature a io:BasePrice ;
+                 io:hasPriceValue ?priceSpec ;
+                 io:hasTime ?instant .
+  ?instant time:inXSDDateTimeStamp ?fecha .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?precio .
+
+  FILTER(?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+         ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?precioMasNuevo .
+    ?precioMasNuevo a io:BasePrice ;
+                    io:hasTime ?instantMasNuevo .
+    ?instantMasNuevo time:inXSDDateTimeStamp ?fechaMasNueva .
+    FILTER(?fechaMasNueva > ?fecha &&
+           ?fechaMasNueva <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  }
+}
+GROUP BY ?tipoBarrio

@@ -1,0 +1,69 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?surfaceValue) AS ?averageLandSurfaceInMetersSquared)
+WHERE {
+  # Find popular neighborhoods in La Plata municipality
+  OPTIONAL {
+    ?neighborhood a io:PopularNeighborhood ;
+                  rec:includes ?addressFeaturePop .
+    
+    ?addressFeaturePop io:hasAddressValue ?postalAddressPop .
+    ?postalAddressPop io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                      ter:locatedIn (ter:Departamento_06441_La_Plata || 
+                                    <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>) .
+  }
+
+  # Find land properties in these neighborhoods via address linkage
+  ?landProperty a io:Land ;
+                rec:includes ?addressForProperty .
+  
+  ?addressForProperty io:hasAddressValue ?postalAddressProp .
+  
+  FILTER EXISTS {
+    OPTIONAL {
+      ?neighborhood1 a io:PopularNeighborhood ;
+                     rec:includes ?addrFeaturePop1 .
+      ?addrFeaturePop1 io:hasAddressValue ?popPostalAddr1 .
+      ?popPostalAddr1 io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                      ter:locatedIn (ter:Departamento_06441_La_Plata || 
+                                    <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>) .
+      
+      FILTER (?postalAddressProp = ?popPostalAddr1)
+    }
+
+    OPTIONAL {
+      # Alternative: use ter namespace neighborhoods
+      ?neighborhood2 a ter:PopularNeighborhood ;
+                     rec:includes ?addrFeaturePop2 .
+      ?addrFeaturePop2 io:hasAddressValue ?popPostalAddr2 .
+      
+      FILTER (?postalAddressProp = ?popPostalAddr2)
+    }
+  }
+
+  # Get surface value for land properties
+  OPTIONAL {
+    ?landSurface a io:LandSurface ;
+                 io:hasSurfaceValue ?sizeSpec .
+    
+    ?sizeSpec gr:hasUnitOfMeasurement "m²"^^xsd:string ;
+              gr:hasValue ?surfaceValue .
+  }
+}

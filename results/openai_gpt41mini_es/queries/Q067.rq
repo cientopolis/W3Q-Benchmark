@@ -1,0 +1,68 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?category (AVG(?priceValue) AS ?avgPriceUSD)
+WHERE {
+  {
+    # Houses with swimming pool in City Bell or Gonnet
+    BIND("house_with_pool" AS ?category)
+    ?re a io:House ;
+        io:hasRealEstateFeature ?poolFeature ;
+        io:hasRealEstateFeature ?addressFeature .
+    ?poolFeature a io:SwimmingPool ;
+                 io:hasLiteralValue true .
+    ?addressFeature a io:Address ;
+                    io:hasAddressValue ?postalAddress .
+    ?postalAddress io:town ?town .
+    FILTER(?town IN (
+      <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires>,
+      <http://sw.cientopolis.org/inmontology#town_Gonnet_municipality_La_Plata_province_Buenos_Aires>
+    ))
+    ?listing a pronto:RealEstateListing ;
+             io:hasFeature ?listingFeature ;
+             pronto:includes ?re .
+    ?listingFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec .
+    ?priceSpec gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?priceValue .
+    ?listingFeature io:hasTime ?time .
+    ?time time:inXSDDateTimeStamp ?obsDate .
+    FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  }
+  UNION
+  {
+    # Apartments within 500 meters of La Plata Cathedral
+    BIND("apartment_near_cathedral" AS ?category)
+    ?re a io:Apartment ;
+        io:hasRealEstateFeature ?addressFeature .
+    ?addressFeature a io:Address ;
+                    io:hasAddressValue ?postalAddress .
+    ?postalAddress io:town ?town .
+    FILTER(?town IN (
+      <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires>,
+      <http://sw.cientopolis.org/inmontology#town_Gonnet_municipality_La_Plata_province_Buenos_Aires>
+    ))
+    ?re geo:hasGeometry ?geomRe .
+    ?geomRe geo:asWKT ?wktRe .
+    BIND("POINT(-57.9566035 -34.9228932)"^^geo:wktLiteral AS ?cathedralWKT)
+    FILTER(geof:distance(?wktRe, ?cathedralWKT, uom:metre) <= 500)
+    ?listing a pronto:RealEstateListing ;
+             io:hasFeature ?listingFeature ;
+             pronto:includes ?re .
+    ?listingFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec .
+    ?priceSpec gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?priceValue .
+    ?listingFeature io:hasTime ?time .
+    ?time time:inXSDDateTimeStamp ?obsDate .
+    FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  }
+}
+GROUP BY ?category

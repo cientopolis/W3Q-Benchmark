@@ -1,0 +1,28 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <https://karlhammar.com/owl2oas/o2o.owl#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?tipoInmueble (AVG(?duracionDias) / 30 AS ?promedioMeses)
+WHERE {
+  ?inmueble a ?tipoInmueble .
+  ?tipoInmueble rdfs:subClassOf io:RealEstate .
+  
+  ?listing a pronto:RealEstateListing ;
+           pronto:realEstate ?inmueble ;
+           pronto:hasOfferFlow ?offerFlow .
+  
+  ?offerFlow pronto:hasEntry ?entry .
+  ?offerFlow pronto:hasExit ?exit .
+  
+  ?entry time:inXSDDateTimeStamp ?fechaEntrada .
+  ?exit time:inXSDDateTimeStamp ?fechaSalida .
+  
+  BIND(xsd:dateTime(?fechaEntrada) AS ?entradaDT)
+  BIND(xsd:dateTime(?fechaSalida) AS ?salidaDT)
+  
+  BIND(xsd:integer(ofn:daysBetween(?entradaDT, ?salidaDT)) AS ?duracionDias)
+}
+GROUP BY ?tipoInmueble
+HAVING (AVG(?duracionDias) > 180)

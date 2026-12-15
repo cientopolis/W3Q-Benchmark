@@ -1,0 +1,27 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?pricePerSqMetersVillaElvira ?pricePerSqMetersCityBell
+WHERE {
+  VALUES ?towns (<http://sw.cientopolis.org/inmontology#town_Villa_Elvira_municipality_La_Plata_province_Buenos_Aires> <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires>)
+  
+  ?listing io:hasRealEstateFeature ?realEstate .
+  ?realEstate io:municipality ?towns .
+  ?realEstate a io:Land .
+  
+  ?listing io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD"^^xsd:string ;
+             gr:hasCurrencyValue ?price ;
+             gr:hasUnitOfMeasurement "m2"^^xsd:string .
+  
+  FILTER EXISTS {
+    ?realEstate io:municipality <http://sw.cientopolis.org/inmontology#town_Villa_Elvira_municipality_La_Plata_province_Buenos_Aires> .
+    BIND(?price / (SELECT ?area WHERE { ?realEstate io:hasSurfaceValue ?surfaceSpec ; io:surfaceArea ?area . }) AS ?pricePerSqMetersVillaElvira)
+  }
+  
+  FILTER EXISTS {
+    ?realEstate io:municipality <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires> .
+    BIND(?price / (SELECT ?area WHERE { ?realEstate io:hasSurfaceValue ?surfaceSpec ; io:surfaceArea ?area . }) AS ?pricePerSqMetersCityBell)
+  }
+}

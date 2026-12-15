@@ -1,0 +1,16 @@
+{
+  "head": {
+    "vars": [
+      "propertyType",
+      "averageDurationSeconds"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q059",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

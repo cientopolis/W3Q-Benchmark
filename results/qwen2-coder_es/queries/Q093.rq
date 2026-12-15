@@ -1,0 +1,13 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?realEstate
+WHERE {
+  ?realEstate a rec:RealEstate ;
+               io:hasTime ?time .
+  FILTER (NOT EXISTS {
+    ?realEstate io:hasTime ?time2 .
+    FILTER (?time2 > ?time)
+  })
+}

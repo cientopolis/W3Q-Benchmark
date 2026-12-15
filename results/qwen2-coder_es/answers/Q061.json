@@ -1,0 +1,20 @@
+{
+  "head": {
+    "vars": [
+      "agencyName",
+      "address"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q061",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://sw.cientopolis.org/inmontology#hasCreator>",
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://xmlns.com/foaf/0.1/name>",
+    "[DOMAIN_VIOLATION] ?listing is explicitly typed as ['http://sw.cientopolis.org/pronto#RealEstateListing'] while <http://sw.cientopolis.org/inmontology#hasRealEstateFeature> declares domain <https://w3id.org/rec/core/RealEstate> (closed-world heuristic)"
+  ]
+}

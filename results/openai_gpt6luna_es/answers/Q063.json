@@ -1,0 +1,39 @@
+{
+  "head": {
+    "vars": [
+      "tipo",
+      "cantidad"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "tipo": {
+          "type": "literal",
+          "value": "departamentos"
+        },
+        "cantidad": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "17"
+        }
+      },
+      {
+        "tipo": {
+          "type": "literal",
+          "value": "casas"
+        },
+        "cantidad": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "8"
+        }
+      }
+    ]
+  },
+  "query_id": "Q063",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

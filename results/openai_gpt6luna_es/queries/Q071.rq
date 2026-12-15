@@ -1,0 +1,61 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?delegacion (AVG(?precio) AS ?precioPromedioUSD) (AVG(?area) AS ?areaPromedioM2)
+WHERE {
+  {
+    SELECT ?delegacion ?listing ?precio ?area
+    WHERE {
+      ?inmueble a io:Land ;
+                io:hasRealEstateFeature ?direccion ;
+                io:hasRealEstateFeature ?terreno .
+      ?direccion a io:Address ;
+                 io:hasAddressValue ?direccionPostal .
+      ?direccionPostal io:town ?delegacion .
+      ?terreno a io:LandSurface ;
+               io:hasSurfaceValue ?areaSpec .
+      ?areaSpec gr:hasValue ?area .
+      FILTER(?area > 0)
+
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?inmueble ;
+               io:hasListingFeature ?precioFeature .
+      ?precioFeature a io:BasePrice ;
+                     io:hasPriceValue ?priceSpec ;
+                     io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?fecha .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?precio .
+      FILTER(?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+             ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+      FILTER NOT EXISTS {
+        ?precioFeature2 a io:BasePrice ;
+                        io:hasTime ?instant2 .
+        ?listing io:hasListingFeature ?precioFeature2 .
+        ?instant2 time:inXSDDateTimeStamp ?fecha2 .
+        FILTER(?fecha2 > ?fecha &&
+               ?fecha2 <= "2026-05-01T00:00:00"^^xsd:dateTime)
+      }
+    }
+    GROUP BY ?delegacion ?listing ?precio ?area
+  }
+  {
+    SELECT ?delegacion (COUNT(DISTINCT ?propiedad) AS ?cantidadInmuebles)
+    WHERE {
+      ?propiedad a rec:RealEstate ;
+                 io:hasRealEstateFeature ?direccion .
+      ?direccion a io:Address ;
+                 io:hasAddressValue ?direccionPostal .
+      ?direccionPostal io:town ?delegacion .
+    }
+    GROUP BY ?delegacion
+    HAVING(COUNT(DISTINCT ?propiedad) < 50)
+  }
+}
+GROUP BY ?delegacion

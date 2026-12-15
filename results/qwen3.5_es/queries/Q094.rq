@@ -1,0 +1,41 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?neighborhoodLabel (COUNT(?listing) AS ?countListings) WHERE {
+  OPTIONAL {
+    ?popularNeighborhood a io:PopularNeighborhood ;
+                         ter:label ?neighborhoodLabel .
+  }
+  OPTIONAL {
+    ?popularNeighborhood2 a ter:PopularNeighborhood ;
+                          rdfs:label ?neighborhoodLabel .
+  }
+  FILTER (BOUND(?neighborhoodLabel))
+  
+  # Find listings in this neighborhood during the activity window (3 months before reference date)
+  {
+    SELECT ?listing WHERE {
+      ?listing a pronto:RealEstateListing ;
+               io:hasFeature ?addressFeature .
+      ?addressFeature io:hasAddressValue ?postalAddress .
+      ?postalAddress ter:neighborhood ?popularNeighborhood2 .
+      
+      # Check if listing has price observation in the activity window (3 months before 2026-05-01)
+      OPTIONAL {
+        ?priceSpec a gr:PriceSpecification ;
+                   io:hasTime ?timeInstant .
+        FILTER (?listing = ?priceSpec || 
+                EXISTS { ?listing io:hasFeature ?priceFeature ;
+                                 ?priceFeature io:hasPriceValue ?priceSpec } )
+        
+        BIND(STRACESTR(?timeInstant) AS ?timeStr)
+      }
+    }
+  }
+  
+} GROUP BY ?neighborhoodLabel

@@ -1,0 +1,44 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?company (COUNT(DISTINCT ?listing) AS ?activePropertyCount) WHERE {
+  # Find active listings in La Plata municipality within the activity window
+  
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature [ 
+             rdfs:type rec:Region ;
+               ter:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+            ] .
+  
+  # Check for activity within the 3-month window before reference date (2026-05-01)
+  ?listing io:hasFeature [ 
+             time:inXSDDateTimeStamp ?obsTime ;
+               rdfs:type io:ListingFeature .
+           ] .
+  FILTER (?obsTime <= "2026-04-30T23:59:59"^^xsd:dateTime)
+  
+  # Try to find company/agent information through curated/reviewed relationships on features
+  OPTIONAL { ?listing io:hasFeature [ 
+                 time:inXSDDateTimeStamp ?obsTime ;
+                   rdfs:type io:ListingFeature .
+               ] .
+            ?feature io:curatedBy ?company }
+  
+  UNION
+  
+  OPTIONAL { ?listing io:hasFeature [ 
+                 time:inXSDDateTimeStamp ?obsTime ;
+                   rdfs:type io:ListingFeature .
+               ] .
+            ?feature io:reviewedBy ?company }
+} GROUP BY ?company ORDER BY DESC(?activePropertyCount) LIMIT 10

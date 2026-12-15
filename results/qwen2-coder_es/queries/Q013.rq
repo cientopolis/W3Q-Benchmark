@@ -1,0 +1,18 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?neighborhoodName (AVG(?pricePerSquareMeter) AS ?averagePricePerSquareMeter)
+WHERE {
+  ?listing io:hasRealEstateFeature ?realEstateFeature .
+  ?realEstateFeature a io:Land ;
+    io:hasRealEstateFeature ?neighborhoodFeature .
+  ?neighborhoodFeature a io:GatedNeighborhood ;
+    io:hasLiteralValue "La Plata"^^xsd:string .
+  ?listing io:hasPriceValue ?priceSpecification .
+  ?priceSpecification gr:hasCurrency "USD" ;
+    gr:hasCurrencyValue ?price ;
+    gr:hasUnitOfMeasurement "m2" .
+  BIND(?price / ?area AS ?pricePerSquareMeter)
+}
+GROUP BY ?neighborhoodName

@@ -1,0 +1,26 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?location WHERE {
+  ?realEstate a rec:RealEstate ;
+              io:hasListingFeature ?priceFeature ;
+              io:hasRealEstateFeature ?realEstateFeature .
+  ?priceFeature a io:Price ;
+                io:hasTime ?time1 .
+  ?time1 time:inXSDDateTimeStamp ?obsDate1 .
+  FILTER (?obsDate1 >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate1 <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  FILTER NOT EXISTS {
+    ?realEstate io:hasListingFeature ?priceFeaturePrev .
+    ?priceFeaturePrev a io:Price ;
+                      io:hasTime ?time0 .
+    ?time0 time:inXSDDateTimeStamp ?obsDate0 .
+    FILTER (?obsDate0 >= "2025-11-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate0 < "2026-02-01T00:00:00-03:00"^^xsd:dateTime)
+  }
+
+  ?realEstateFeature a io:Address ;
+                     io:hasAddressValue ?postalAddress .
+  ?postalAddress io:address ?location .
+}

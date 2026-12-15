@@ -1,0 +1,30 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?delegacion (AVG(?precioUSD) AS ?precioPromedioUSD)
+WHERE {
+  ?inmueble io:hasRealEstateFeature ?direccionFeature .
+  ?direccionFeature a io:Address ;
+                    io:hasAddressValue ?direccion .
+  ?direccion io:town ?delegacion ;
+             io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble ;
+         io:hasListingFeature ?precioFeature .
+  ?precioFeature a io:BasePrice ;
+                 io:hasPriceValue ?precioSpec ;
+                 io:hasTime/time:inXSDDateTimeStamp ?fecha .
+  ?precioSpec gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?precioUSD .
+
+  FILTER(?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+         ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+}
+GROUP BY ?delegacion
+ORDER BY DESC(?precioPromedioUSD)
+LIMIT 1

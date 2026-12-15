@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+SELECT ?matches
+WHERE {
+  VALUES ?realEstateSite "real_estate_site2_A1245132811"
+  VALUES ?targetGeometry "POINT(-57.9364690 -34.9227906)"^^geo:wktLiteral
+
+  ?realEstate io:hasRealEstateFeature ?address .
+  ?address io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality ?municipality .
+  ?postalAddress io:province ?province .
+  ?postalAddress io:town ?town .
+
+  ?realEstate io:hasGeometry ?geom .
+  FILTER (geof:sfWithin(?geom, ?targetGeometry))
+}

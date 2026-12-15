@@ -1,0 +1,39 @@
+{
+  "head": {
+    "vars": [
+      "period",
+      "listingCount"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "period": {
+          "type": "literal",
+          "value": "ahora"
+        },
+        "listingCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "43"
+        }
+      },
+      {
+        "period": {
+          "type": "literal",
+          "value": "2023"
+        },
+        "listingCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "4"
+        }
+      }
+    ]
+  },
+  "query_id": "Q079",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

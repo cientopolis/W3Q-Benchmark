@@ -1,0 +1,47 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT DISTINCT ?locality (COUNT(?listing) AS ?propertyCount) WHERE {
+  {
+    SELECT ?recRealEstateListing ?timeInstant WHERE {
+      ?recRealEstateListing a pronto:RealEstateListing ;
+        time:hasTime [a time:Interval; 
+          time:inXSDDateTimeStamp (xsd:dateTime >= "2026-01-31T00:00:00"^^xsd:dateTime && xsd:dateTime <= "2026-05-01T00:00:00"^^xsd:dateTime) .
+        ] .
+    }
+  }
+  
+  OPTIONAL { ?recRealEstateListing io:hasFeature [a io:Address ; 
+      rec:includes ?postalAddress .
+    ] .
+    
+    OPTIONAL { ?postalAddress ter:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> }
+  }
+  
+  FILTER EXISTS {
+    SELECT ?recRealEstateListing WHERE {
+      VALUES ?localityIRI {
+        <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>
+      }
+      
+      OPTIONAL { 
+        ?postalAddress io:neighborhood ?loc .
+        FILTER (?loc IN (VALUES ?localityIRI))
+      }
+    }
+  }
+} GROUP BY ?recRealEstateListing HAVING (COUNT(?listing) >= 5)

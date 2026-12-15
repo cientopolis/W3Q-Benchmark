@@ -1,0 +1,49 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType ?numRooms ?ageRange ?totalSurface
+WHERE {
+  VALUES ?referencePoint "POINT(-57.943570 -34.909167)"^^geo:wktLiteral
+  VALUES ?distance "1"^^xsd:float
+
+  ?property io:hasRealEstateFeature ?address ;
+             io:hasRealEstateFeature ?dimensions ;
+             io:hasRealEstateFeature ?age ;
+             io:hasRealEstateFeature ?surface .
+  
+  ?address io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality ?municipality ;
+                  io:province ?province ;
+                  io:town ?town ;
+                  io:neighborhood ?neighborhood .
+
+  ?dimensions io:hasFrontSide ?frontSide ;
+               io:hasDepthSide ?depthSide .
+  
+  ?frontSide io:hasLength ?frontLength ;
+              io:dimensionExpression ?frontDimension .
+  ?depthSide io:hasLength ?depthLength ;
+             io:dimensionExpression ?depthDimension .
+
+  FILTER (geof:sfWithin(?referencePoint, ?property, "1"^^xsd:float, "kilometre"))
+
+  BIND ((?frontLength + ?depthLength) AS ?totalSurface)
+  BIND (IF(?numRooms = 1, "1 habitación", IF(?numRooms = 2, "2 habitaciones", "3 o más")) AS ?numRooms)
+  BIND (CASE
+          WHEN ?age < 6 THEN "0–5 años"
+          WHEN ?age < 11 THEN "6–10 años"
+          WHEN ?age < 21 THEN "11–20 años"
+          ELSE "más de 20 años"
+        END AS ?ageRange)
+  BIND (CASE
+          WHEN ?totalSurface < 50 THEN "menos de 50 m²"
+          WHEN ?totalSurface < 100 THEN "50 a menos de 100 m²"
+          WHEN ?totalSurface < 150 THEN "100 a menos de 150 m²"
+          WHEN ?totalSurface < 200 THEN "150 a menos de 200 m²"
+          ELSE "200 m² o más"
+        END AS ?propertyType)
+}
+GROUP BY ?propertyType ?numRooms ?ageRange ?totalSurface
+ORDER BY DESC(COUNT(?property))
+LIMIT 1

@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "locality",
+      "currentCount",
+      "previousCount",
+      "increase"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q054",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 3,
+  "validation_errors": []
+}

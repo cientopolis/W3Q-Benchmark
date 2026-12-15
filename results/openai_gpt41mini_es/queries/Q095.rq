@@ -1,0 +1,55 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <https://karlhammar.com/owl2oas/o2o.owl#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT ?type ?areaRange ?roomsRange ?ageRange (COUNT(DISTINCT ?property) AS ?count)
+WHERE {
+  ?property a rec:RealEstate ;
+            io:hasRealEstateFeature ?featureNeighborhood ;
+            io:hasRealEstateFeature ?featureArea ;
+            io:hasRealEstateFeature ?featureRooms ;
+            io:hasRealEstateFeature ?featureAge .
+  
+  ?featureNeighborhood a io:Neighborhood ;
+                       io:hasAddressValue ?address .
+  ?address io:neighborhood ?neighborhoodRegion .
+  ?neighborhoodRegion a io:PopularNeighborhood .
+  
+  ?property a ?type .
+  FILTER(?type IN (io:Apartment, io:House, io:Condominium, io:CondominiumUnit, io:Land, io:Store, io:Warehouse, io:Hotel, io:Farm, io:ParkingLot))
+  
+  # Area classification
+  ?featureArea a io:TotalSurface ;
+               io:hasSurfaceValue ?areaValue .
+  ?areaValue gr:hasValue ?areaLiteral .
+  BIND(xsd:float(?areaLiteral) AS ?area)
+  BIND(
+    IF(?area < 50, "less than 50 m2",
+      IF(?area < 100, "50 to less than 100 m2",
+        IF(?area < 150, "100 to less than 150 m2",
+          IF(?area < 200, "150 to less than 200 m2",
+            "200 m2 or more")))) AS ?areaRange)
+  
+  # Rooms classification
+  ?featureRooms a io:RealEstateFeature ;
+                pronto:has_number_of_rooms ?rooms .
+  BIND(
+    IF(?rooms = 1, "1 room",
+      IF(?rooms = 2, "2 rooms",
+        "3 or more rooms")) AS ?roomsRange)
+  
+  # Age classification
+  ?featureAge a io:PropertyAge ;
+              io:hasLiteralValue ?ageLiteral .
+  BIND(xsd:integer(?ageLiteral) AS ?age)
+  BIND(
+    IF(?age <= 5, "0-5 years",
+      IF(?age <= 10, "6-10 years",
+        IF(?age <= 20, "11-20 years",
+          "more than 20 years"))) AS ?ageRange)
+}
+GROUP BY ?type ?areaRange ?roomsRange ?ageRange
+ORDER BY DESC(?count)
+LIMIT 1

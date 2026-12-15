@@ -1,0 +1,42 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?condition (AVG(?pricePerM2) AS ?avgPricePerM2)
+WHERE {
+  {
+    SELECT ?listing ?condition ?pricePerM2 WHERE {
+      ?listing a rec:RealEstate .
+      ?listing io:hasRealEstateFeature ?featureRooms, ?featureSurface, ?featureAge .
+      ?featureRooms a io:Feature ;
+                    pronto:has_number_of_rooms 2 ;
+                    io:hasLiteralValue 2 .
+      ?featureSurface a io:TotalSurface ;
+                      io:hasSurfaceValue ?surfaceSpec .
+      ?surfaceSpec gr:hasCurrencyValue ?surfaceValue .
+      ?listing io:hasListingFeature ?featurePrice .
+      ?featurePrice a io:Price ;
+                    io:hasPriceValue ?priceSpec .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?priceValue .
+      BIND((?priceValue / ?surfaceValue) AS ?pricePerM2)
+      OPTIONAL {
+        ?listing io:hasListingFeature ?featurePreSale .
+        ?featurePreSale a io:PreSale .
+      }
+      OPTIONAL {
+        ?featureAge a io:PropertyAge ;
+                    io:hasLiteralValue ?ageValue .
+      }
+      BIND(
+        IF(BOUND(?featurePreSale), "PreSale",
+          IF(BOUND(?ageValue) && xsd:integer(?ageValue) = 10, "10 years", "Other")
+        ) AS ?condition
+      )
+      FILTER(?condition IN ("PreSale", "10 years"))
+    }
+  }
+}
+GROUP BY ?condition
+ORDER BY ?condition

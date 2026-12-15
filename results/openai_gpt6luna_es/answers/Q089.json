@@ -1,0 +1,58 @@
+{
+  "head": {
+    "vars": [
+      "inmueble"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        }
+      }
+    ]
+  },
+  "query_id": "Q089",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

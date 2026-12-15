@@ -1,0 +1,699 @@
+{
+  "head": {
+    "vars": [
+      "inmueble",
+      "promedioPrimeraCotizacionUSD",
+      "promedioUltimaCotizacionUSD",
+      "tendencia"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1275704602"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "33000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "bajó"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1159949234"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "41900.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "41900.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "53500.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "53500.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "110000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "110000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "54000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "54000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360186513"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "43000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "43000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "320000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "320000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_57057642"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360031980"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "400000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "400000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364843133"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55500.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55500.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55500.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55500.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "79500.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "79500.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398753499"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "79000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "79000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1375914402"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "77000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "77000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "315000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "315000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "420000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "420000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51537136"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "90000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "90000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401309277"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "82000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "82000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "122000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "122000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50363180"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1198286680"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "34000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "34000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1366297189"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "62000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "62000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360237432"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51838202"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1245132811"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_59631486"
+        },
+        "promedioPrimeraCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "45000.0"
+        },
+        "promedioUltimaCotizacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "45000.0"
+        },
+        "tendencia": {
+          "type": "literal",
+          "value": "se mantuvo"
+        }
+      }
+    ]
+  },
+  "query_id": "Q040",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

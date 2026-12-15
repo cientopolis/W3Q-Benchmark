@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "stage": "execution",
+  "query_id": "Q065",
+  "category": "syntax_error",
+  "error": "HTTP 400: MALFORMED QUERY: Encountered \" \"avg\" \"AVG \"\" at line 4, column 8.\nWas expecting one of:\n    \"(\" ...\n    \"*\" ...\n    \"distinct\" ...\n    \"reduced\" ...\n    <VAR1> ...\n    <VAR2> ...\n    ",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[SYNTAX_ERROR] Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'A'  (at char 108), (line:4, col:8)"
+  ]
+}

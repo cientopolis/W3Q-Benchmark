@@ -1,0 +1,32 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+
+SELECT ?listingIri (AVG(?durationMonths) AS ?avgDurationMonths) WHERE {
+  SELECT DISTINCT ?recRealEstateListing 
+    MINOF(time:inXSDDateTimeStamp(?entryTime)) AS ?earliestEntry
+    MAXOF(time:inXSDDateTimeStamp(?exitTime)) AS ?latestExit
+    (ofn:duration(?earliestEntry, ?latestExit) / ofn:daysPerMonth() ) AS ?durationMonths
+  WHERE {
+    ?recRealEstateListing rdf:type pronto:RealEstateListing .
+    
+    OPTIONAL { 
+      ?observation io:hasValue ?priceSpec ;
+                   time:inXSDDateTimeStamp ?entryTime .
+    }
+    
+    OPTIONAL { 
+      ?observation2 io:hasValue ?priceSpec2 ;
+                    time:inXSDDateTimeStamp ?exitTime .
+    }
+  }
+  
+  GROUP BY ?recRealEstateListing
+  
+  HAVING (AVG(?durationMonths) > 6)
+}

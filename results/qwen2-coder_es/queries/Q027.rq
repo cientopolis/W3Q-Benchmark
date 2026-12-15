@@ -1,0 +1,48 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType (AVG(?priceUSD) AS ?avgPriceLonger) (AVG(?priceUSD) AS ?avgPriceShorter)
+WHERE {
+  VALUES ?municipalityUri { <http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires> }
+  
+  ?property io:locatedIn ?municipalityUri ;
+             a [ a io:Apartment, io:Condominium ] ;
+             io:hasRealEstateFeature ?realEstateFeature .
+  
+  ?realEstateFeature io:hasPriceValue ?priceSpec ;
+                      io:hasTime ?time .
+  
+  FILTER (gr:hasCurrency(?priceSpec) = "USD")
+  
+  BIND (gr:hasCurrencyValue(?priceSpec) AS ?priceUSD)
+  
+  ?property io:hasRealEstateFeature ?ageFeature ;
+             io:hasRealEstateFeature ?surfaceFeature .
+  
+  ?ageFeature a io:PropertyAge ;
+               io:hasLiteralValue ?ageYears .
+  
+  ?surfaceFeature a io:TotalSurface ;
+                  io:hasSurfaceValue ?totalSurfaceSpec .
+  
+  FILTER (gr:hasUnitOfMeasurement(?totalSurfaceSpec) = "m²")
+  
+  BIND (gr:hasCurrencyValue(?totalSurfaceSpec) AS ?totalSurface)
+  
+  OPTIONAL {
+    ?property io:hasRealEstateFeature ?maintenanceFee ;
+               io:hasMaintenanceFee ?maintenanceFeeSpec .
+    
+    FILTER (gr:hasCurrency(?maintenanceFeeSpec) = "USD")
+    
+    BIND (gr:hasCurrencyValue(?maintenanceFeeSpec) AS ?maintenanceFeeUSD)
+  }
+  
+  BIND (?priceUSD - IF(BOUND(?maintenanceFeeUSD), ?maintenanceFeeUSD, 0) AS ?netPrice)
+  
+  FILTER (xsd:dateTime(?time) <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  
+  BIND (IF(?ageYears > 1, "Longer", "Shorter") AS ?durationGroup)
+}
+GROUP BY ?propertyType ?durationGroup

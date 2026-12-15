@@ -1,0 +1,66 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://purl.org/dc/terms/> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?listingIRI (MIN(?priceUSD) AS ?firstPriceUSD) (MAX(?priceUSD) AS ?lastPriceUSD) 
+       (IF(MIN(?priceUSD) > MAX(?priceUSD), "bajó", IF(MAX(?priceUSD) > MIN(?priceUSD), "subió", "sin cambio")) AS ?priceChangeDirection)
+WHERE {
+  # Find real estate listings with active price observations in the activity window
+  ?listing a pronto:RealEstateListing .
+  
+  OPTIONAL {
+    ?prop rdfs:label ?propertyLabel .
+    FILTER(?prop = ?listing || ?prop rec:includes ?listing)
+  }
+
+  # Get USD price specifications linked to listings through features with time observations in activity window (Feb-April 2026)
+  {
+    SELECT DISTINCT ?listingIRI 
+           (MIN(STRDT(time:?instant, "http://www.w3.org/2001/XMLSchema#dateTime")) AS ?firstDate)
+           (MAX(STRDT(time:?instant, "http://www.w3.org/2001/XMLSchema#dateTime")) AS ?lastDate)
+      WHERE {
+        # Link listing to price feature through hasPriceValue or similar path
+        OPTIONAL {
+          ?listing io:hasFeature ?priceFeature .
+          ?priceFeature a io:BasePrice || ?priceFeature a io:MaintenanceFee .
+          
+          # Get time instant for the observation
+          OPTIONAL {
+            ?priceFeature io:hasTime ?timeInstant .
+            BIND(STRDT(?timeInstant, "http://www.w3.org/2001/XMLSchema#dateTime") AS ?obsDateTime)
+            
+            # Filter for observations within activity window (Feb 1 to Apr 30, 2026 in UTC+0)
+            FILTER (?obsDateTime >= "2026-02-01T00:00:00Z"^^xsd:dateTime && 
+                    ?obsDateTime <= "2026-04-30T23:59:59Z"^^xsd:dateTime)
+          }
+
+          # Get USD price specifications linked to the listing through features
+          OPTIONAL {
+            ?priceFeature io:hasPriceValue ?grPriceSpec .
+            ?grPriceSpec gr:hasCurrency "USD"^^xsd:string .
+            ?grPriceSpec gr:hasCurrencyValue ?priceUSD .
+            
+            # Get time instant from price specification if available
+            OPTIONAL {
+              ?grPriceSpec time:inXSDDateTimeStamp ?instant .
+            }
+          }
+        }
+      } GROUP BY ?listingIRI ORDER BY ?firstDate
+  }
+
+}

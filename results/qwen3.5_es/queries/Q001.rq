@@ -1,0 +1,44 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2004/02/rdf-schema#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT (AVG(?priceValue) AS ?averagePriceUSD) WHERE {
+  # Find real estate listings in Berisso municipality
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature .
+  
+  # Feature must be linked to an address that points to Berisso municipality
+  ?feature io:hasValue ?addressVal .
+  ?addressVal a io:Address ;
+              io:municipality <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires> .
+  
+  # The feature should be associated with the property type (House) through RealEstateFeature or directly linked to a House real estate entity
+  ?feature io:hasRealEstateFeature ?houseFeat .
+  FILTER (?houseFeat IN { SELECT DISTINCT ?f WHERE { ?f a io:House } })
+  
+  # Get price observations within the activity window (3 months before reference date)
+  # Reference date is 2026-05-01, so one year ago centers around 2025-05-01 with a 3-month window
+  ?feature io:hasTime ?timeVal .
+  
+  OPTIONAL {
+    ?priceFeat io:hasPriceValue ?grSpec ;
+               time:hasTime ?obsTime .
+    FILTER (STRDT(?obsTime, "http://www.w3.org/2001/XMLSchema#dateTime") >= 
+             STRDT("2025-01-16T00:00:00", "http://www.w3.org/2001/XMLSchema#date")) .
+    FILTER (STRDT(?obsTime, "http://www.w3.org/2001/XMLSchema#dateTime") <= 
+             STRDT("2025-08-16T00:00:00", "http://www.w3.org/2001/XMLSchema#date")) .
+    ?grSpec gr:hasCurrency "USD"^^xsd:string ;
+            gr:hasCurrencyValue ?priceValue .
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "query_id": "Q012",
+  "status": "VALID",
+  "input_tokens": 32771,
+  "output_tokens": 2480,
+  "attempt_count": 3,
+  "attempts": [
+    {
+      "input_tokens": 10314,
+      "output_tokens": 819,
+      "finish_reason": "stop"
+    },
+    {
+      "input_tokens": 11220,
+      "output_tokens": 822,
+      "finish_reason": "stop"
+    },
+    {
+      "input_tokens": 11237,
+      "output_tokens": 839,
+      "finish_reason": "stop"
+    }
+  ],
+  "run_config": {
+    "language": "es",
+    "context_mode": "full_ontology",
+    "reference_now": "2026-05-01T00:00:00",
+    "activity_window": "P3M",
+    "price_currency": "USD",
+    "context_policy_version": "real-estate-text2sparql-v2",
+    "context_chars": 35302,
+    "context_sha256": "72e1bf707b7a78e0afb72b889c51f274e55a61196b6f7736a79f45030570c8ea",
+    "system_prompt_sha256": "cd87e64122e3ef917af2a39808cacf2a07c01cf81164ae8f1d2b6e9fdda5e0ce",
+    "ontology_sha256": "298d056c989dec0bf73201ddd7c85d2e8daaa99002a6addc3fdfc797a0cc7dc7",
+    "model_name": "gpt-6-luna",
+    "reasoning_effort": "none",
+    "ollama_num_ctx": null,
+    "max_output_tokens": 2048
+  }
+}

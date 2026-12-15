@@ -1,0 +1,53 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?localidad ?cantidadActual ?cantidadAnterior (?cantidadActual - ?cantidadAnterior AS ?aumento)
+WHERE {
+  {
+    SELECT ?localidad (COUNT(DISTINCT ?inmuebleActual) AS ?cantidadActual)
+    WHERE {
+      ?inmuebleActual a rec:RealEstate ;
+                      io:hasRealEstateFeature ?direccion .
+      ?direccion a io:Address ;
+                 io:hasAddressValue ?valorDireccion .
+      ?valorDireccion io:town ?localidad .
+      FILTER EXISTS {
+        ?avisoActual a pronto:RealEstateListing ;
+                     io:hasFeature ?inmuebleActual ;
+                     io:hasListingFeature ?precioActual .
+        ?precioActual a io:Price ;
+                      io:hasTime ?instanteActual .
+        ?instanteActual time:inXSDDateTimeStamp ?fechaActual .
+        FILTER(?fechaActual >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+               ?fechaActual < "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      }
+    }
+    GROUP BY ?localidad
+  }
+  {
+    SELECT ?localidad (COUNT(DISTINCT ?inmuebleAnterior) AS ?cantidadAnterior)
+    WHERE {
+      ?inmuebleAnterior a rec:RealEstate ;
+                        io:hasRealEstateFeature ?direccionAnterior .
+      ?direccionAnterior a io:Address ;
+                         io:hasAddressValue ?valorDireccionAnterior .
+      ?valorDireccionAnterior io:town ?localidad .
+      FILTER EXISTS {
+        ?avisoAnterior a pronto:RealEstateListing ;
+                       io:hasFeature ?inmuebleAnterior ;
+                       io:hasListingFeature ?precioAnterior .
+        ?precioAnterior a io:Price ;
+                        io:hasTime ?instanteAnterior .
+        ?instanteAnterior time:inXSDDateTimeStamp ?fechaAnterior .
+        FILTER(?fechaAnterior >= "2025-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+               ?fechaAnterior < "2025-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      }
+    }
+    GROUP BY ?localidad
+  }
+  FILTER(?cantidadActual > ?cantidadAnterior)
+}
+ORDER BY DESC(?aumento) ?localidad

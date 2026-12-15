@@ -1,0 +1,67 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rec: <https://w3id.org/rec/core/> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+
+SELECT ?propertyTypeLabel (AVG(?timeOnMarket) AS ?avgTimeOnMarket) WHERE {
+  VALUES ?propClass { io:Apartment io:Condominium io:House io:Land io:Farm io:Hotel io:ParkingLot io:Store io:Warehouse }
+  
+  # Get property type label from rdfs:label or use class name directly
+  OPTIONAL {
+    ?propertyType a owl:Class ; 
+                  rdfs:subClassOf rec:RealEstate .
+    FILTER (?propClass = STR(?propertyType))
+    BIND(STR(?propertyType) AS ?propertyTypeLabel)
+  }
+
+  # Link listing to property type through features or direct relationship
+  {
+    SELECT DISTINCT (GROUP_CONCAT(DISTINCT ?typeStr) ; 
+                     GROUP_CONCAT(DISTINCT ?propClass) AS ?typesFound) WHERE {
+      ?listing a pronto:RealEstateListing .
+      
+      OPTIONAL {
+        ?propertyType rdfs:subClassOf rec:RealEstate .
+        
+        # Link through hasFeature or direct association to property type features
+        ?listing io:hasFeature [ 
+          a io:ListingFeature ;
+          (rdfs:typeOf|io:includes) ?realEstateEntity .
+        ]
+      }
+
+      OPTIONAL {
+        ?listing rec:includes ?realEstateEntity .
+        ?realEstanceEntity rdfs:typeOf ?propertyType .
+      }
+    }
+  }
+
+  # Get observations within activity window (3 months before reference date)
+  FILTER EXISTS {
+    ?observation time:inXSDDateTimeStamp ?obsTime .
+    BIND("2026-04-01T00:00:00"^^xsd:dateTime AS ?windowStart)
+    BIND("2026-05-01T00:00:00"^^xsd:dateTime AS ?referenceDate)
+    FILTER (?obsTime >= ?windowStart && ?obsTime <= ?referenceDate)
+  }
+
+  # Calculate time on market as duration between first and last observation for this listing
+  {
+    SELECT (MIN(?firstObs) - MAX(?lastObs)) AS ?timeOnMarket WHERE {
+      ?listing io:hasFeature [ 
+        a io:ListingFeature ;
+        hasProperty ?p .
+        OPTIONAL { ?feature time:inXSDDateTimeStamp ?obsTime }
+      ]
+    }
+  }
+
+} GROUP BY ?propertyType

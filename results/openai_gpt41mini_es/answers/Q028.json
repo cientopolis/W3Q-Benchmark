@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "town",
+      "countNewProperties"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q028",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[DOMAIN_VIOLATION] ?town is explicitly typed as ['http://sw.cientopolis.org/inmontology#Town'] while <http://sw.cientopolis.org/inmontology/ter#locatedIn> declares domain <http://sw.cientopolis.org/inmontology/ter#Region> (closed-world heuristic)"
+  ]
+}

@@ -1,0 +1,14 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?location (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+  ?realEstate a rec:RealEstate .
+  ?realEstate io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?postalAddress .
+  ?postalAddress io:neighborhood|io:town|io:municipality|io:province ?location .
+}
+GROUP BY ?location
+HAVING (COUNT(DISTINCT ?realEstate) > 5)

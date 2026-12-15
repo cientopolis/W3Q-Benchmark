@@ -1,0 +1,13 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+
+SELECT DISTINCT ?listing ?agency ?addressText WHERE {
+  ?listing a pronto:RealEstateListing .
+  ?listing sioc:has_creator ?agency .
+  ?agency sioc:name ?agencyName .
+  ?listing io:hasFeature ?addressFeature .
+  ?addressFeature a io:Address .
+  ?addressFeature io:hasAddressValue ?addressValue .
+  ?addressValue io:address ?addressText .
+} ORDER BY ?agency ?listing

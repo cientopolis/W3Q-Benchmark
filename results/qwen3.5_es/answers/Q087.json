@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "location"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q087",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_CLASS] Class not found in ontology: <http://sw.cientoplus.org/pronto#RealEstateListing>",
+    "[UNBOUND_VARIABLE] ?location is projected but not in scope"
+  ]
+}

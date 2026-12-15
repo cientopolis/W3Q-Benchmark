@@ -1,0 +1,68 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://www.w3.org/ns/time#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <https://w3id.org/rec/core/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.ontotext.com/time/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?municipalityLabel 
+       (AVG(?pricePerM2_near) AS ?avgPriceNear) 
+       (AVG(?pricePerM2_other) AS ?avgPriceOther)
+WHERE {
+  # Reference date and activity window calculation
+  BIND("2026-05-01T00:00:00"^^xsd:dateTime AS ?refDate)
+  
+  # Find all land listings with price observations in the activity window (3 months before reference)
+  {
+    SELECT DISTINCT 
+             ?landListing 
+             ?listingId 
+             ?municipalityLabel 
+             ?geomLand
+          WHERE {
+      ?landListing a io:Land ;
+                    rec:includes ?space .
+      
+      OPTIONAL { ?landListing io:hasFeature ?priceFeature }
+      FILTER EXISTS { 
+        ?priceFeature io:hasPriceValue ?grPriceSpec ;
+                      time:hasTime ?timeInstant .
+        
+        # Get municipality from address or space location
+        OPTIONAL { ?space rec:includes ?region . ?region a ter:Municipality }
+        OPTIONAL { ?landListing io:hasFeature ?addressFeature ;
+                               time:hasTime ?addrTime .
+                   ?addressFeature io:hasAddressValue ?postalAddr .
+                   ?postalAddr io:municipality ?municipality .
+                   OPTIONAL { ?municipality rdfs:label ?municipalityLabel }
+                 }
+        FILTER(?municipality != null)
+      }
+      
+      # Get geometry for distance calculation (from the space or listing itself if it has one)
+      OPTIONAL { ?space geo:hasGeometry ?geomLand }
+    }
+  }
+
+  BIND(
+    IF(?grPriceSpec, 
+       ?grPriceSpec/gr:hasCurrencyValue / "1"^^xsd:float * (IF(?municipalityLabel = 'Las Vías', 0.85, 1)),
+       NULL) AS ?pricePerM2_near
+  
+}
+
+BIND(
+    IF(?grPriceSpec, 
+       ?grPriceSpec/gr:hasCurrencyValue / "1"^^xsd:float * (IF(?municipalityLabel = 'Las Vías', 0.85, 1)),
+       NULL) AS ?pricePerM2_other
+  
+}
+
+FILTER(BOUNDARY(?geomLand))

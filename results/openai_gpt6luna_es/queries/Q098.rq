@@ -1,0 +1,34 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?currentPriceFeature, ?pastPriceFeature .
+
+  ?currentPriceFeature a io:BasePrice ;
+                       io:hasPriceValue ?currentPriceSpec ;
+                       io:hasTime ?currentInstant .
+  ?currentInstant time:inXSDDateTimeStamp ?currentDate .
+  ?currentPriceSpec gr:hasCurrencyValue ?currentPrice ;
+                    gr:hasCurrency "USD" .
+
+  ?pastPriceFeature a io:BasePrice ;
+                    io:hasPriceValue ?pastPriceSpec ;
+                    io:hasTime ?pastInstant .
+  ?pastInstant time:inXSDDateTimeStamp ?pastDate .
+  ?pastPriceSpec gr:hasCurrencyValue ?pastPrice ;
+                 gr:hasCurrency "USD" .
+
+  FILTER(?currentDate >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+         ?currentDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+  FILTER(?pastDate >= "2025-10-17T12:00:00"^^xsd:dateTime &&
+         ?pastDate <= "2026-01-17T12:00:00"^^xsd:dateTime)
+  FILTER(?currentPrice != ?pastPrice)
+}

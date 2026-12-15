@@ -1,0 +1,7 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT DISTINCT ?region WHERE {
+  <http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell> ter:locatedIn ?region .
+}

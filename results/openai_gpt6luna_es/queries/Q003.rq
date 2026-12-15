@@ -1,0 +1,94 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (?villaElviraPricePerM2 - ?cityBellPricePerM2 AS ?pricePerM2DifferenceUSD)
+WHERE {
+  {
+    SELECT (AVG(?listingPricePerM2) AS ?villaElviraPricePerM2)
+    WHERE {
+      {
+        SELECT ?listing (SAMPLE(?latestPriceValue) AS ?latestPrice)
+               (SAMPLE(?areaValue) AS ?area)
+        WHERE {
+          {
+            SELECT ?listing (MAX(?observedAt) AS ?latestObservation)
+            WHERE {
+              ?listing a pronto:RealEstateListing ;
+                       sioc:about ?property ;
+                       io:hasFeature ?priceFeature .
+              ?property a io:Land ;
+                        io:hasRealEstateFeature ?addressFeature .
+              ?addressFeature a io:Address ;
+                              io:hasAddressValue ?address .
+              ?address io:town <http://sw.cientopolis.org/inmontology#town_Villa_Elvira_municipality_La_Plata_province_Buenos_Aires> .
+              ?priceFeature a io:BasePrice ;
+                            io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+              FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                     ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+            }
+            GROUP BY ?listing
+          }
+          ?listing io:hasFeature ?priceFeature .
+          ?priceFeature a io:BasePrice ;
+                        io:hasPriceValue ?priceSpec ;
+                        io:hasTime/time:inXSDDateTimeStamp ?latestObservation .
+          ?priceSpec gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?latestPriceValue .
+          ?listing sioc:about ?property .
+          ?property io:hasRealEstateFeature ?surfaceFeature .
+          ?surfaceFeature a io:TotalSurface ;
+                          io:hasSurfaceValue ?sizeSpec .
+          ?sizeSpec gr:hasValue ?areaValue .
+        }
+        GROUP BY ?listing
+      }
+      BIND(?latestPrice / ?area AS ?listingPricePerM2)
+    }
+  }
+  {
+    SELECT (AVG(?listingPricePerM2) AS ?cityBellPricePerM2)
+    WHERE {
+      {
+        SELECT ?listing (SAMPLE(?latestPriceValue) AS ?latestPrice)
+               (SAMPLE(?areaValue) AS ?area)
+        WHERE {
+          {
+            SELECT ?listing (MAX(?observedAt) AS ?latestObservation)
+            WHERE {
+              ?listing a pronto:RealEstateListing ;
+                       sioc:about ?property ;
+                       io:hasFeature ?priceFeature .
+              ?property a io:Land ;
+                        io:hasRealEstateFeature ?addressFeature .
+              ?addressFeature a io:Address ;
+                              io:hasAddressValue ?address .
+              ?address io:town <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires> .
+              ?priceFeature a io:BasePrice ;
+                            io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+              FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                     ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+            }
+            GROUP BY ?listing
+          }
+          ?listing io:hasFeature ?priceFeature .
+          ?priceFeature a io:BasePrice ;
+                        io:hasPriceValue ?priceSpec ;
+                        io:hasTime/time:inXSDDateTimeStamp ?latestObservation .
+          ?priceSpec gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?latestPriceValue .
+          ?listing sioc:about ?property .
+          ?property io:hasRealEstateFeature ?surfaceFeature .
+          ?surfaceFeature a io:TotalSurface ;
+                          io:hasSurfaceValue ?sizeSpec .
+          ?sizeSpec gr:hasValue ?areaValue .
+        }
+        GROUP BY ?listing
+      }
+      BIND(?latestPrice / ?area AS ?listingPricePerM2)
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "listing",
+      "agency",
+      "addressText"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q061",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[UNKNOWN_PROPERTY] Property not found in ontology: <http://rdfs.org/sioc/ns#name>"
+  ]
+}

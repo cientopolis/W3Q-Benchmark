@@ -1,0 +1,79 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?preSaleAvgPricePerM2 ?nonPreSaleAvgPricePerM2 WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTime AS ?refDate)
+  BIND("P3M"^^xsd:duration AS ?activityWindow)
+
+  BIND("POLYGON((-57.973481 -34.949876, -57.966465 -34.954888, -57.965499 -34.954114, -57.972408 -34.948996, -57.973481 -34.949876))"^^geo:wktLiteral AS ?zoneWKT)
+
+  {
+    SELECT (AVG(?pricePerM2) AS ?preSaleAvgPricePerM2) WHERE {
+      ?re a io:Apartment ;
+          io:hasRealEstateFeature ?surfFeature .
+      ?surfFeature a io:TotalSurface ;
+                   io:hasSurfaceValue ?surfSize .
+      ?surfSize gr:hasUnitOfMeasurement "mt2" ;
+                gr:hasValue ?surfaceValue .
+
+      ?listing a pronto:RealEstateListing ;
+               io:hasFeature ?preSaleFeature, ?priceFeature ;
+               pronto:includes ?re .
+      ?preSaleFeature a io:PreSale ;
+                      io:hasLiteralValue true .
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    time:hasTime ?priceTime .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?priceValue .
+      ?priceTime time:inXSDDateTimeStamp ?priceDate .
+      FILTER(?priceDate >= xsd:dateTime(?refDate) - xsd:duration(?activityWindow) && ?priceDate <= ?refDate)
+
+      ?re geo:hasGeometry ?geom .
+      ?geom geo:asWKT ?geomWKT .
+      FILTER(geof:sfWithin(?geomWKT, ?zoneWKT))
+
+      BIND((?priceValue / ?surfaceValue) AS ?pricePerM2)
+    }
+  }
+
+  {
+    SELECT (AVG(?pricePerM2) AS ?nonPreSaleAvgPricePerM2) WHERE {
+      ?re a io:Apartment ;
+          io:hasRealEstateFeature ?surfFeature .
+      ?surfFeature a io:TotalSurface ;
+                   io:hasSurfaceValue ?surfSize .
+      ?surfSize gr:hasUnitOfMeasurement "mt2" ;
+                gr:hasValue ?surfaceValue .
+
+      ?listing a pronto:RealEstateListing ;
+               io:hasFeature ?priceFeature ;
+               pronto:includes ?re .
+      FILTER NOT EXISTS {
+        ?listing io:hasFeature ?preSaleFeature .
+        ?preSaleFeature a io:PreSale ;
+                        io:hasLiteralValue true .
+      }
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    time:hasTime ?priceTime .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?priceValue .
+      ?priceTime time:inXSDDateTimeStamp ?priceDate .
+      FILTER(?priceDate >= xsd:dateTime(?refDate) - xsd:duration(?activityWindow) && ?priceDate <= ?refDate)
+
+      ?re geo:hasGeometry ?geom .
+      ?geom geo:asWKT ?geomWKT .
+      FILTER(geof:sfWithin(?geomWKT, ?zoneWKT))
+
+      BIND((?priceValue / ?surfaceValue) AS ?pricePerM2)
+    }
+  }
+}

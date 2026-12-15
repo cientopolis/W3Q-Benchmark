@@ -1,0 +1,49 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/time#> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <https://w3id.org/rec/core/> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX sioc: <http://rdfs.org/sioc/ns#> .
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#> .
+PREFIX time: <http://www.ontotext.com/time/> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+SELECT ?municipalityName (COUNT(DISTINCT ?listing) AS ?count) WHERE {
+  VALUES ?candidateMun {
+    <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires>
+    <http://sw.cientopolis.org/inmontology/ter#Departamento_06245_Ensenada>
+  }
+
+  ?candidateMun rdfs:label ?municipalityName .
+
+  {
+    SELECT DISTINCT (STR(?listing)) AS ?listingIRI WHERE {
+      ?listing a pronto:RealEstateListing ;
+               io:hasFeature ?feature .
+
+      OPTIONAL {
+        ?feature time:inXSDDateTimeStamp ?timeValue .
+        FILTER (?timeValue >= "2026-02-01T00:00:00"^^xsd:dateTime && 
+                 ?timeValue <= "2026-04-30T23:59:59"^^xsd:dateTime)
+      }
+
+      OPTIONAL {
+        ?feature io:municipality ?muni .
+        FILTER (?muni IN (VALUES ?candidateMun))
+      }
+
+      UNION
+
+      OPTIONAL {
+        ?listing gr:hasOfferingSpecification ?spec ;
+                 rdfs:label ?lbl .
+
+        ?spec a gr:PriceSpecification ;
+              io:municipality ?muni2 .
+        FILTER (?muni2 IN (VALUES ?candidateMun))
+      }
+    }
+  }
+} GROUP BY ?listingIRI

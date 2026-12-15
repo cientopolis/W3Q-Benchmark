@@ -1,0 +1,20 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+
+SELECT DISTINCT ?realEstate WHERE {
+  ?realEstate a rec:RealEstate ;
+              io:hasRealEstateFeature ?addressFeature ;
+              geo:hasGeometry ?geomFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:town ?town .
+  ?geomFeature geo:asWKT ?wkt .
+  ?town geo:hasGeometry ?townGeom .
+  ?townGeom geo:asWKT ?townWKT .
+  
+  BIND(geof:distance(?wkt, ?townWKT, uom:metre) AS ?dist)
+  FILTER(?dist > 1000)
+}

@@ -1,0 +1,21 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?townName (COUNT(?property) AS ?count)
+WHERE {
+  VALUES ?municipalityIRI 
+    "<http://sw.cientopolis.org/inmontology/municipality_La_Plata_province_Buenos_Aires>" .
+  
+  OPTIONAL {
+    ?property a io:Condominium ;
+              rec:includes ?region .
+
+    FILTER (?region = ?municipalityIRI || 
+            STR(?region) LIKE "%La Plata%")
+    
+    ?property/io:hasFeature/io:Address/io:t看own ?townNode .
+  }
+  
+}

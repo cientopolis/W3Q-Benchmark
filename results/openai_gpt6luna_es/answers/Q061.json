@@ -1,0 +1,816 @@
+{
+  "head": {
+    "vars": [
+      "agencia",
+      "aviso",
+      "direccion"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_12554293"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Barrio Norte, 8 E/ 41 Y 42"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1104254670"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "47 1047"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1112420858"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Diag. 80 Esq. 49 (piso 1º1)"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1155951623"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Calle 637 & Diagonal 130, Villa Elvira, Provincia de Buenos Aires, Argentina"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1288002399"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "66  1105"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1401309277"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "8  490"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1634139242"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "10  al 3800. Entre 160  y 161"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1649874558"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "CALLE 35 ENTRE 20 Y 21"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_47186970"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Calle 48 e/ 14 y 15 . Entre 14 y 15"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_50280715"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "32 y 232"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_51537136"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "42 Bis Entre 123 y 124 0"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_10094969"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Avenida 1 entre 48 y 49"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1156210373"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "66 entre 18 y Plaza Sarmiento 1162"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1159949234"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "17 e/ 66 y 67 s/n"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1198286680"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "11 esq 38"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1245132811"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Calle 6 1524 (entre 63 Y 64) PB DC"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1275704602"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "70 e/ 15 y 16"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1306306296"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "9 69 y 70"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1335394264"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "496 E/28 y 29"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360031980"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "132 e/ 9 y 10"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360186513"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "449 y 31"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360237432"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "132 e/ 9 y 10"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1364176873"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Calle 21c al 400"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1364843133"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Calle 17 Entre 667 y 668 S/N"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1366297189"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "11 esq 38"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1399775127"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "C. 18 6090, B1900 La Plata, Provincia de Buenos Aires, Argentina"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1401601250"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "6 Entre 63 y 64"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1467741842"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "635 esquina 12 ."
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1487525660"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "35 e/20 y 21 200"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1637713102"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "ERL, C. 12 1814, B1906 La Plata, Provincia de Buenos Aires, Argentina"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A897933909"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "467 e/ 142 y 148 0"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_46718948"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "RIOJA 428. Entre MuÑiz y Santa fe"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_50363180"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "44 N° 306"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_51165451"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "3 1027 e/ 53 y 54 - 2°A"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_51838202"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Calle 14 entre 660 y 661"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_53405729"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "458 0"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_57057642"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "65 Entre 136 y 137 2070"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_59631486"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "67 entre 135 y 136 2034"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_11158191"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "calle 139 y 508"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1123810522"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "411 1975"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1287054352"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "13y98  (8,12 Has)"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1330681289"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "C. 454 3057, City Bell, Provincia de Buenos Aires, Argentina"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1375914402"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "PH en La Plata (22 Entre 69 y 70)"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1398753499"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Genova (calle 7) al 3000. Entre Calle 152 y Calle 153"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1398824211"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1456716006"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "18 e/ 66 y 67"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1547558598"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "30 e/ 500 y 501 0"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52237274"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52636900"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52636900"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52746595"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Edgar Aschieri 4101"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_53746595"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Av. Montevideo e/ 17 y 18"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1389383093"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Calle 133 Esq. 88 La Raquela"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1655265194"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1655265194"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_43420096"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "35 y 20"
+        }
+      },
+      {
+        "agencia": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "aviso": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_46639008"
+        },
+        "direccion": {
+          "type": "literal",
+          "value": "56 1100"
+        }
+      }
+    ]
+  },
+  "query_id": "Q061",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

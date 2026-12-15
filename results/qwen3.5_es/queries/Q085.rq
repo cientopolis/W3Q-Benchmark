@@ -1,0 +1,37 @@
+PREFIX dc: <http://purl.org/dc/elements/1.1/> .
+PREFIX dcterms: <http://www.w3.org/ns/dct#> .
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> .
+PREFIX geo: <http://www.opengis.net/ont/geosparql#> .
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/> .
+PREFIX gr: <http://purl.org/goodrelations/v1#> .
+PREFIX io: <http://sw.cientopolis.org/inmontology#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+SELECT DISTINCT ?listing WHERE {
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?feature1 .
+  
+  OPTIONAL { ?feature1 geo:hasGeometry ?geom1 }
+  
+  FILTER EXISTS {
+    SELECT (COUNT(DISTINCT ?other_listing) AS ?count)
+    WHERE {
+      ?other_listing a pronto:RealEstateListing ;
+                     io:hasFeature ?f2 .
+      
+      OPTIONAL { ?f2 geo:hasGeometry ?geom2 }
+      
+      FILTER (?listing != ?other_listing)
+      
+      BIND(geof:wktLiteral(?geom1, uom:metre) AS ?wkt1)
+      BIND(geof:wktLiteral(?geom2, uom:metre) AS ?wkt2)
+      
+      OPTIONAL { geof:distance(?geom1, ?geom2, uom:metre) ?dist }
+      
+      FILTER (?dist <= 30.0 || (BOUNDARY(?geom1) = BOUNDARY(?geom2)))
+    }
+  }
+}

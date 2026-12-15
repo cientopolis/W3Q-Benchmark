@@ -1,0 +1,12 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT DISTINCT ?place WHERE {
+  ?place a rec:Region .
+  FILTER NOT EXISTS {
+    ?re rec:locatedIn+ ?place .
+    ?re a rec:RealEstate .
+    ?re io:hasRealEstateFeature ?feature .
+  }
+}

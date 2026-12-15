@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?apartment WHERE {
+  ?apartment a io:Apartment ;
+             io:hasRealEstateFeature ?ageFeature , ?addressFeature .
+  ?ageFeature a io:PropertyAge ;
+              io:hasLiteralValue ?ageValue .
+  FILTER(?ageValue = 0)
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+}

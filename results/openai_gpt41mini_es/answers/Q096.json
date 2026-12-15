@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "type",
+      "areaRange",
+      "roomsRange",
+      "ageRange",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q096",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 3,
+  "validation_errors": []
+}

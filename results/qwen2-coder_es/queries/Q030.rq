@@ -1,0 +1,18 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?month (AVG(?priceValue) AS ?averagePrice)
+WHERE {
+  ?listing a io:RealEstateListing ;
+    io:hasRealEstateFeature ?realEstate ;
+    io:hasTime ?time .
+  ?realEstate io:locatedIn <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  ?price a io:UnitPriceSpecification ;
+    gr:hasCurrency "USD" ;
+    gr:hasCurrencyValue ?priceValue ;
+    gr:hasUnitOfMeasurement "USD" ;
+    io:hasTime ?time .
+  FILTER(?time >= xsd:dateTime("2024-05-01T00:00:00Z") && ?time < xsd:dateTime("2026-05-01T00:00:00Z"))
+}
+GROUP BY ?month
+ORDER BY DESC(?averagePrice)

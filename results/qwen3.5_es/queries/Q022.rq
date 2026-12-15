@@ -1,0 +1,19 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX time: <http://www.w3.org/2006/time#> .
+PREFIX pronto: <http://sw.cientopolis.org/pronto#> .
+
+SELECT ?quarter (COUNT(?listing) AS ?count)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           time:hasTime ?temporalEntity .
+  
+  OPTIONAL {
+    ?temporalEntity rdf:type time:Instant .
+    ?temporalEntity time:inXSDDateTimeStamp ?dateTime .
+  }
+}
+
+GROUP BY (FLOOR((MONTH(?dateTime) - 1) / 3.0 + 1)) AS ?quarterNum
+ORDER BY DESC(?count), ?quarterNum

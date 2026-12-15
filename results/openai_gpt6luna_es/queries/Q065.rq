@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT (AVG(?area) AS ?areaPromedio)
+WHERE {
+  ?property a io:Land ;
+            io:hasRealEstateFeature ?surfaceFeature ;
+            rec:locatedIn ?neighborhood .
+  ?neighborhood a ter:PopularNeighborhood ;
+                ter:locatedIn <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata> .
+  ?surfaceFeature a io:LandSurface ;
+                  io:hasSurfaceValue ?size .
+  ?size gr:hasValue ?area .
+}

@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?inmueble WHERE {
+  ?inmueble a rec:RealEstate .
+  ?inmueble io:hasRealEstateFeature ?feature .
+  ?feature a geo:Geometry .
+  ?feature geo:asWKT ?wkt .
+  BIND(STRAFTER(STRAFTER(?wkt, "POINT("), "(") AS ?coords) 
+  BIND(STRBEFORE(?coords, ")") AS ?coordString)
+  BIND(STRDT(STRBEFORE(?coordString, " "), xsd:decimal) AS ?lon)
+  BIND(STRDT(STRAFTER(?coordString, " "), xsd:decimal) AS ?lat)
+  FILTER(?lon < -180 || ?lon > 180 || ?lat < -90 || ?lat > 90)
+}

@@ -1,0 +1,44 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?inmuebleTipo (AVG(?duracionDias) AS ?permanenciaPromedioDias)
+WHERE {
+  ?inmueble a rec:RealEstate .
+  ?inmueble a ?inmuebleTipo .
+  FILTER(?inmuebleTipo IN (io:Apartment, io:Condominium, io:CondominiumUnit, io:Farm, io:Hotel, io:House, io:Land, io:ParkingLot, io:Store, io:Warehouse))
+
+  ?inmueble io:hasRealEstateFeature ?feature .
+  ?feature a io:Feature .
+  ?feature io:hasTime ?interval .
+  ?interval time:hasTime ?timeEntity .
+  ?timeEntity a time:Instant ;
+              time:inXSDDateTimeStamp ?obsDate .
+
+  FILTER(?obsDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?obsDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  # Find listings that ended in the last 3 months (left the flow)
+  ?listing a pronto:RealEstateListing ;
+           io:hasFeature ?listingFeature ;
+           io:hasTime ?listingInterval ;
+           gr:includes ?inmueble .
+  ?listingInterval time:hasTime ?listingTimeEntity .
+  ?listingTimeEntity a time:Instant ;
+                     time:inXSDDateTimeStamp ?listingEndDate .
+
+  FILTER(?listingEndDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime && ?listingEndDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  # Calculate duration of presence in the flow for each inmueble
+  ?listing io:hasTime ?listingStartInterval .
+  ?listingStartInterval time:hasTime ?listingStartTimeEntity .
+  ?listingStartTimeEntity a time:Instant ;
+                          time:inXSDDateTimeStamp ?listingStartDate .
+
+  BIND((xsd:dateTime(?listingEndDate) - xsd:dateTime(?listingStartDate)) AS ?duration)
+  BIND((?duration / "P1D"^^xsd:duration) AS ?duracionDias)
+
+  FILTER(?duracionDias > 365)
+}
+GROUP BY ?inmuebleTipo
+HAVING (AVG(?duracionDias) > 365)

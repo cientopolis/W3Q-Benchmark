@@ -1,0 +1,15 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+SELECT ?geom
+WHERE {
+  ?lot a io:Land ;
+        io:hasRealEstateFeature ?feature ;
+        io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  ?feature a io:UndividedLot ;
+            io:hasTime ?time .
+  FILTER(?time <= xsd:dateTime("2026-05-01T00:00:00-03:00"))
+  OPTIONAL {
+    ?lot geo:hasGeometry ?geom .
+  }
+}

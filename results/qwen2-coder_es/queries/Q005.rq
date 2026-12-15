@@ -1,0 +1,17 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?year (COUNT(?listing) AS ?count)
+WHERE {
+  VALUES ?referenceGeometry "POLYGON ((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))"
+  ?listing a io:RealEstateListing ;
+           io:hasTime ?time ;
+           io:hasRealEstateFeature ?feature .
+  ?feature a io:Location ;
+            geo:asWKT ?geom .
+  FILTER (geof:sfWithin(?geom, ?referenceGeometry))
+  BIND (YEAR(?time) AS ?year)
+}
+GROUP BY ?year
+ORDER BY ?year

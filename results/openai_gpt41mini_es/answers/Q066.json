@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "land"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q066",
+  "category": "empty",
+  "generation_status": "INVALID",
+  "attempt_count": 3,
+  "validation_errors": [
+    "[RANGE_VIOLATION] ?neighborhood is explicitly typed as ['http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood'] while <http://sw.cientopolis.org/inmontology#neighborhood> declares range <http://sw.cientopolis.org/inmontology#Neighborhood> (closed-world heuristic)"
+  ]
+}

@@ -1,0 +1,27 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?delegacion (COUNT(DISTINCT ?inmueble) AS ?cantidadInmuebles)
+WHERE {
+  ?inmueble a rec:RealEstate ;
+            io:hasRealEstateFeature ?direccionFeature .
+  ?direccionFeature a io:Address ;
+                    io:hasAddressValue ?direccion .
+  ?direccion io:town ?delegacion ;
+             io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?aviso a pronto:RealEstateListing ;
+         <http://rdfs.org/sioc/ns#about> ?inmueble ;
+         io:hasFeature ?feature .
+  ?feature io:hasTime ?instante .
+  ?instante <http://www.w3.org/2006/time#inXSDDateTimeStamp> ?fecha .
+
+  FILTER(?fecha >= "2026-01-01T00:00:00Z"^^xsd:dateTime &&
+         ?fecha < "2027-01-01T00:00:00Z"^^xsd:dateTime)
+}
+GROUP BY ?delegacion
+HAVING(COUNT(DISTINCT ?inmueble) > 5)
+ORDER BY DESC(?cantidadInmuebles)

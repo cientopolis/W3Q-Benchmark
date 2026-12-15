@@ -1,0 +1,20 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?inmueble WHERE {
+  ?inmueble a rec:RealEstate .
+  ?inmueble geo:hasGeometry ?geom .
+  ?geom geo:asWKT ?wkt .
+  
+  ?inmueble io:hasRealEstateFeature ?feature .
+  ?feature io:hasTime ?time .
+  ?time time:inXSDDateTimeStamp ?timeInstant .
+  FILTER (?timeInstant >= "2026-01-16T00:00:00-03:00"^^xsd:dateTime && ?timeInstant <= "2026-03-16T23:59:59-03:00"^^xsd:dateTime)
+  
+  FILTER(geof:distance(?wkt, "POINT(-57.935726 -34.923507)"^^geo:wktLiteral, uom:metre) <= 150)
+}

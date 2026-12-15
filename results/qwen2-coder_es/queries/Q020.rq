@@ -1,0 +1,23 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?apartmentInZone (AVG(?pricePerSquareMeter) AS ?averagePricePerSquareMeter)
+WHERE {
+  VALUES ?zonePolygon "POLYGON ((-57.973481 -34.949876, -57.966465 -34.954888, -57.965499 -34.954114, -57.972408 -34.948996, -57.973481 -34.949876))"^^geo:wktLiteral
+  ?apartment io:hasRealEstateFeature ?address ;
+             io:hasPriceValue ?priceSpec .
+  ?address io:municipality <http://sw.cientopolis.org/inmontology/ter#BarrioPopular_1129_Los_Hornos> ;
+            io:municipality <http://sw.cientopolis.org/inmontology/ter#BarrioPopular_193_Los_Hornos> ;
+            io:neighborhood <http://sw.cientopolis.org/inmontology/ter#Localidad_776_Los_Hornos> .
+  ?priceSpec a gr:UnitPriceSpecification ;
+             gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?price ;
+             gr:hasUnitOfMeasurement uom:metre .
+  ?apartment io:TotalSurface ?totalSurface ;
+              io:CoveredSurface ?coveredSurface .
+  BIND(?price / (xsd:float(?coveredSurface) * xsd:float(uom:1)) AS ?pricePerSquareMeter)
+  FILTER(geo:sfWithin(?address, ?zonePolygon))
+}
+GROUP BY ?apartmentInZone

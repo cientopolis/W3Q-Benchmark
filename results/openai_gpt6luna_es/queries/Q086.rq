@@ -1,0 +1,16 @@
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT ?localidad (COUNT(DISTINCT ?listing) AS ?cantidadOfertas)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property .
+  ?property rec:locatedIn ?localidad .
+  ?localidad a ter:Locality ;
+             ter:locatedIn <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata> .
+}
+GROUP BY ?localidad
+ORDER BY DESC(?cantidadOfertas)
+LIMIT 3
