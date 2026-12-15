@@ -1,0 +1,85 @@
+SELECT ?type ?avgLong ?avgShort (?avgLong - ?avgShort AS ?difference)
+       (?avgLong > ?avgShort AS ?longerAreMoreExpensive)
+WHERE {
+  {
+    SELECT ?type (AVG(?adPrice) AS ?avgLong)
+    WHERE {
+      {
+        SELECT DISTINCT ?type ?listing ?adPrice
+        WHERE {
+          BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+          ?re a ?type ; rec:includes ?space .
+          ?type rdfs:subClassOf+ rec:RealEstate .
+          FILTER NOT EXISTS { ?re a ?subtype . ?subtype rdfs:subClassOf+ ?type . FILTER(?subtype != ?type) }
+          ?space geo:hasGeometry/geo:asWKT ?wkt .
+          ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+          FILTER(geof:sfWithin(?wkt, ?polygon))
+          { SELECT ?re (MIN(?seen) AS ?firstSeen) (MAX(?seen) AS ?lastSeen)
+            WHERE {
+              { ?re io:hasRealEstateFeature ?f . } UNION
+              { ?l sioc:about ?re ; io:hasListingFeature ?f . }
+              ?f io:hasTime/time:inXSDDateTimeStamp ?seen .
+              FILTER(?seen <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+            } GROUP BY ?re
+          }
+          BIND((?lastSeen + "P3M"^^xsd:duration) AS ?exitDate)
+          FILTER(?lastSeen >= (?now - "P6M"^^xsd:duration) && ?lastSeen <= (?now - "P3M"^^xsd:duration))
+          FILTER((?exitDate - ?firstSeen) > "P365D"^^xsd:duration)
+          { SELECT ?listing (MAX(?priceTs) AS ?latestTs)
+            WHERE {
+              BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+              ?listing sioc:about ?re ; io:hasListingFeature ?pf .
+              ?pf a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?priceTs .
+              FILTER(?priceTs >= (?now - "P6M"^^xsd:duration) &&
+                     ?priceTs <= (?now - "P3M"^^xsd:duration))
+            } GROUP BY ?listing
+          }
+          ?listing sioc:about ?re ; io:hasListingFeature ?pf2 .
+          ?pf2 a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?latestTs ; io:hasPriceValue ?spec .
+          ?spec gr:hasCurrency "USD" ; gr:hasCurrencyValue ?adPrice .
+        }
+      }
+    } GROUP BY ?type
+  }
+  {
+    SELECT ?type (AVG(?adPrice) AS ?avgShort)
+    WHERE {
+      {
+        SELECT DISTINCT ?type ?listing ?adPrice
+        WHERE {
+          BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+          ?re a ?type ; rec:includes ?space .
+          ?type rdfs:subClassOf+ rec:RealEstate .
+          FILTER NOT EXISTS { ?re a ?subtype . ?subtype rdfs:subClassOf+ ?type . FILTER(?subtype != ?type) }
+          ?space geo:hasGeometry/geo:asWKT ?wkt .
+          ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+          FILTER(geof:sfWithin(?wkt, ?polygon))
+          { SELECT ?re (MIN(?seen) AS ?firstSeen) (MAX(?seen) AS ?lastSeen)
+            WHERE {
+              { ?re io:hasRealEstateFeature ?f . } UNION
+              { ?l sioc:about ?re ; io:hasListingFeature ?f . }
+              ?f io:hasTime/time:inXSDDateTimeStamp ?seen .
+              FILTER(?seen <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+            } GROUP BY ?re
+          }
+          BIND((?lastSeen + "P3M"^^xsd:duration) AS ?exitDate)
+          FILTER(?lastSeen >= (?now - "P6M"^^xsd:duration) && ?lastSeen <= (?now - "P3M"^^xsd:duration))
+          FILTER((?exitDate - ?firstSeen) < "P365D"^^xsd:duration)
+          { SELECT ?listing (MAX(?priceTs) AS ?latestTs)
+            WHERE {
+              BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+              ?listing sioc:about ?re ; io:hasListingFeature ?pf .
+              ?pf a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?priceTs .
+              FILTER(?priceTs >= (?now - "P6M"^^xsd:duration) &&
+                     ?priceTs <= (?now - "P3M"^^xsd:duration))
+            } GROUP BY ?listing
+          }
+          ?listing sioc:about ?re ; io:hasListingFeature ?pf2 .
+          ?pf2 a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?latestTs ; io:hasPriceValue ?spec .
+          ?spec gr:hasCurrency "USD" ; gr:hasCurrencyValue ?adPrice .
+        }
+      }
+    } GROUP BY ?type
+  }
+}
+ORDER BY ?type

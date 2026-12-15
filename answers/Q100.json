@@ -1,0 +1,24 @@
+{
+  "head": {
+    "vars": [
+      "averageDaysInFlow",
+      "numberOfProperties"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "averageDaysInFlow": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "104"
+        },
+        "numberOfProperties": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      }
+    ]
+  }
+}

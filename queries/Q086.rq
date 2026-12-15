@@ -1,0 +1,34 @@
+SELECT ?place ?polygon (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    FILTER EXISTS {
+
+        {
+            ?realEstate io:hasRealEstateFeature ?f .
+        }
+        UNION {
+            ?listing io:hasListingFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+
+    ?realEstate rec:includes ?space .
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+    ?place a ter:Locality ;
+           ter:locatedIn ter:Departamento_06441_La_Plata ;
+           geo:hasGeometry/geo:asWKT ?polygon .
+
+    FILTER(geof:sfWithin(?wkt, ?polygon))
+
+}
+GROUP BY ?place ?polygon
+ORDER BY DESC (COUNT(DISTINCT ?realEstate))
+LIMIT 3

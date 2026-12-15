@@ -1,0 +1,34 @@
+{
+  "head": {
+    "vars": [
+      "period",
+      "avgPrice"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "period": {
+          "type": "literal",
+          "value": "DESPUES"
+        },
+        "avgPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "471115.34"
+        }
+      },
+      {
+        "period": {
+          "type": "literal",
+          "value": "ANTES"
+        },
+        "avgPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "44333.332"
+        }
+      }
+    ]
+  }
+}

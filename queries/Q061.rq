@@ -1,0 +1,33 @@
+SELECT DISTINCT ?agent ?realEstate ?wkt ?address  ?neighborhoodName ?townName ?cityName
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+    sioc:has_creator ?agent ;
+    sioc:about ?realEstate .
+
+    FILTER EXISTS {
+        { ?realEstate io:hasRealEstateFeature ?activityFeature . }
+        UNION
+        { ?listing io:hasListingFeature ?activityFeature . }
+        ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+        FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) &&
+               ?activityTs <= ?now)
+    }
+
+    ?realEstate rec:includes ?space ;
+    io:hasRealEstateFeature ?addressFeature .
+    ?addressFeature io:hasAddressValue ?addressValue .
+    ?addressValue io:address ?address .
+    OPTIONAL { ?addressValue io:municipality ?city . ?city rdfs:label ?cityName }
+    OPTIONAL { ?addressValue io:neighborhood ?neighborhood . ?neighborhood rdfs:label ?neighborhoodName }
+    OPTIONAL { ?addressValue io:town ?town . ?town rdfs:label ?townName }
+
+    ?space geo:hasGeometry ?geom .
+    ?geom geo:asWKT ?wkt .
+
+
+
+}
+
+ORDER BY ?agent

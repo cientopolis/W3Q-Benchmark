@@ -1,0 +1,287 @@
+{
+  "head": {
+    "vars": [
+      "realEstate"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_10094969"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53746595"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52746595"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1287054352"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398753499"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1375914402"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1456716006"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51537136"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1389383093"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401309277"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50363180"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1275704602"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1159949234"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1198286680"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1366297189"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1245132811"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360186513"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360237432"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360031980"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51838202"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364843133"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_57057642"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_59631486"
+        }
+      }
+    ]
+  }
+}

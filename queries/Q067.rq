@@ -1,0 +1,135 @@
+SELECT
+    ?avgPriceHouses
+    ?avgPriceApartments
+    (?avgPriceHouses > ?avgPriceApartments AS ?housesAreMoreExpensive)
+WHERE {
+
+    {
+        SELECT (AVG(?price) AS ?avgPriceHouses)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+
+            ?realEstate a io:House ;
+                        rec:includes ?space ;
+                        io:hasRealEstateFeature ?poolFeature .
+
+            ?poolFeature a io:SwimmingPool ;
+                         io:hasLiteralValue true .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            VALUES ?zone {
+                ter:Localidad_765_City_Bell
+                ter:Localidad_766_Manuel_B_Gonnet
+            }
+
+            ?zone geo:hasGeometry/geo:asWKT ?polygon .
+
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+
+            FILTER EXISTS {
+                {
+                    ?listing io:hasListingFeature ?f .
+                }
+                UNION
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            {
+                SELECT ?listing (MAX(?priceTs) AS ?latestPriceDate)
+                WHERE {
+
+                    ?listing io:hasListingFeature ?pf .
+
+                    ?pf a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?priceTs .
+                    FILTER(?priceTs >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTs <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+                }
+                GROUP BY ?listing
+            }
+
+            ?listing io:hasListingFeature ?priceFeature .
+
+            ?priceFeature a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                          io:hasPriceValue ?priceSpec .
+
+            ?priceSpec
+                gr:hasCurrency "USD" ;
+                gr:hasCurrencyValue ?price .
+        }
+    }
+
+    {
+        SELECT (AVG(?price) AS ?avgPriceApartments)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+
+            ?realEstate a io:Apartment ;
+                        rec:includes ?space .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            FILTER(
+                geof:distance(
+                    ?wkt,
+                    "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932)"^^geo:wktLiteral,
+                    uom:metre
+                ) <= 500
+            )
+
+            FILTER EXISTS {
+                {
+                    ?listing io:hasListingFeature ?f .
+                }
+                UNION
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            {
+                SELECT ?listing (MAX(?priceTs) AS ?latestPriceDate)
+                WHERE {
+
+                    ?listing io:hasListingFeature ?pf .
+
+                    ?pf a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?priceTs .
+                    FILTER(?priceTs >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTs <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+                }
+                GROUP BY ?listing
+            }
+
+            ?listing io:hasListingFeature ?priceFeature .
+
+            ?priceFeature a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                          io:hasPriceValue ?priceSpec .
+
+            ?priceSpec
+                gr:hasCurrency "USD" ;
+                gr:hasCurrencyValue ?price .
+        }
+    }
+}

@@ -1,0 +1,19 @@
+SELECT ?re (COUNT(DISTINCT ?site) AS ?numSites)
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?re ;
+           sioc:has_space ?site
+
+  FILTER EXISTS {
+    { ?re io:hasRealEstateFeature ?activityFeature . }
+    UNION
+    { ?listing io:hasListingFeature ?activityFeature . }
+    ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+    FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) &&
+           ?activityTs <= ?now)
+  }
+}
+GROUP BY ?re
+HAVING (COUNT(DISTINCT ?site) > 1)

@@ -1,0 +1,874 @@
+{
+  "head": {
+    "vars": [
+      "realEstate",
+      "firstPrice",
+      "lastPrice",
+      "cambio"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53746595"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "60500.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "60500.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "79500.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "75500.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "BAJO"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1287054352"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "720000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "720000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398753499"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "79000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78500.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "BAJO"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1375914402"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "77000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "77000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1456716006"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "315000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "312000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "BAJO"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "420000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "420000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51537136"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "90000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "90000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1389383093"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "10000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "10000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401309277"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "82000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "82000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "122000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "122000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "52000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "52000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "65000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "65000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50363180"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1275704602"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "33000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "BAJO"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1159949234"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "41900.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "41900.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "53500.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "53500.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1198286680"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "34000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "34000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1366297189"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "62000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "62000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1245132811"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "110000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "110000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "54000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "54000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360186513"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "43000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "43000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "320000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "320000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_57057642"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360237432"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360031980"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "400000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "400000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51838202"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364843133"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_59631486"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "45000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "45000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52746595"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "100000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "100000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55500.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55500.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "firstPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55500.0"
+        },
+        "lastPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55500.0"
+        },
+        "cambio": {
+          "type": "literal",
+          "value": "IGUAL"
+        }
+      }
+    ]
+  }
+}

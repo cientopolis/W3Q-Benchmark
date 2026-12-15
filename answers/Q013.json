@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "priceAVG"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "priceAVG": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "152.58722"
+        }
+      }
+    ]
+  }
+}

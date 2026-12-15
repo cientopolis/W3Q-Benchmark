@@ -1,0 +1,32 @@
+SELECT ?year ?month
+WHERE {
+    {
+        SELECT ?listing ?realEstate ?year ?month (MAX(?ts) AS ?latestTs)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate ;
+                     io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?ts .
+            ?realEstate rec:includes ?space .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+            ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+            FILTER(?ts >= (?now - "P24M"^^xsd:duration) && ?ts <= ?now)
+            BIND(YEAR(?ts) AS ?year)
+            BIND(MONTH(?ts) AS ?month)
+        }
+        GROUP BY ?listing ?realEstate ?year ?month
+    }
+    ?listing io:hasListingFeature ?feature .
+    ?feature a io:BasePrice ;
+             io:hasTime/time:inXSDDateTimeStamp ?latestTs ;
+             io:hasPriceValue ?spec .
+    ?spec a gr:UnitPriceSpecification ;
+          gr:hasCurrency "USD" ;
+          gr:hasCurrencyValue ?price .
+}
+GROUP BY ?year ?month
+ORDER BY DESC(AVG(?price))
+LIMIT 1

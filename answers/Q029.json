@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "agent"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        }
+      }
+    ]
+  }
+}

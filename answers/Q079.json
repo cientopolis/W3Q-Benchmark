@@ -1,0 +1,36 @@
+{
+  "head": {
+    "vars": [
+      "moreRealEstateNow",
+      "diff",
+      "nowCount",
+      "count2023"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "moreRealEstateNow": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        },
+        "diff": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "40"
+        },
+        "nowCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "44"
+        },
+        "count2023": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "4"
+        }
+      }
+    ]
+  }
+}

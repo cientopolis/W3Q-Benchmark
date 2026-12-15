@@ -1,0 +1,16 @@
+SELECT DISTINCT ?realEstate
+WHERE {
+    ?realEstate rec:includes ?space ;
+                io:hasRealEstateFeature ?addressFeature .
+
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+    ?addressFeature io:hasAddressValue ?address .
+    ?address io:municipality ?city .
+
+    FILTER NOT EXISTS {
+        ?city geo:hasGeometry/geo:asWKT ?polygon .
+
+        FILTER(geof:sfWithin(?wkt, ?polygon))
+    }
+}

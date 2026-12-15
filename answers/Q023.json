@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "city",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "city": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "count": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "39"
+        }
+      }
+    ]
+  }
+}

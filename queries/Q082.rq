@@ -1,0 +1,54 @@
+SELECT (AVG(?price) AS ?avgPrice)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+    sioc:about ?realEstate .
+
+    ?realEstate a io:Apartment ;
+     rec:includes ?space .
+    ?space geo:hasGeometry/ geo:asWKT ?wkt .
+    {
+        ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+    }
+
+    FILTER(
+        geof:sfWithin(?wkt, ?polygon)
+    )
+
+    FILTER EXISTS {
+
+        {
+            ?realEstate io:hasRealEstateFeature ?f .
+        }
+        UNION {
+            ?listing sioc:about ?realEstate .
+            ?listing io:hasListingFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+    ?listing io:hasListingFeature ?preF .
+    ?preF a io:PreSale ;
+    io:hasLiteralValue true .
+
+    {
+        SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+        WHERE {
+            ?listing io:hasListingFeature ?latestPriceFeature .
+            ?latestPriceFeature a io:BasePrice ;
+                                io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+            FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration))
+            FILTER(?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+        }
+        GROUP BY ?listing
+    }
+    ?listing io:hasListingFeature ?priceF .
+    ?priceF a io:BasePrice ;
+            io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+            io:hasPriceValue ?priceSpec .
+    ?priceSpec gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?price .
+}

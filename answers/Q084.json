@@ -1,0 +1,30 @@
+{
+  "head": {
+    "vars": [
+      "avgPriceEstacion",
+      "avgPriceCentro",
+      "centroIsCheaper"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "avgPriceEstacion": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "avgPriceCentro": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "102000.0"
+        },
+        "centroIsCheaper": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "false"
+        }
+      }
+    ]
+  }
+}

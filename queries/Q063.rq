@@ -1,0 +1,23 @@
+SELECT ?type (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+  VALUES ?type { io:House io:Apartment }
+  ?realEstate a ?type ; rec:includes ?space .
+  ?space geo:hasGeometry/geo:asWKT ?wkt .
+  ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+  FILTER(geof:sfWithin(?wkt, ?polygon))
+  {
+    SELECT ?realEstate (MAX(?ts) AS ?lastSeen)
+    WHERE {
+      { ?realEstate io:hasRealEstateFeature ?f . }
+      UNION { ?listing sioc:about ?realEstate ; io:hasListingFeature ?f . }
+      ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+      FILTER(?ts <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+    }
+    GROUP BY ?realEstate
+  }
+  FILTER(?lastSeen >= (?now - "P6M"^^xsd:duration) && ?lastSeen <= (?now - "P3M"^^xsd:duration))
+}
+GROUP BY ?type
+ORDER BY DESC(?count)
+LIMIT 1

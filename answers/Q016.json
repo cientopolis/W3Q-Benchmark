@@ -1,0 +1,36 @@
+{
+  "head": {
+    "vars": [
+      "avgDepto",
+      "avgCasa",
+      "diffPrice",
+      "aptAreMoreExpensive"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "avgDepto": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "54245.0"
+        },
+        "avgCasa": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "120500.0"
+        },
+        "diffPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "-66255.0"
+        },
+        "aptAreMoreExpensive": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "false"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "head": {
+    "vars": [
+      "re",
+      "oldPrice",
+      "currentPrice",
+      "difference"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52746595"
+        },
+        "oldPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "110000.0"
+        },
+        "currentPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "100000.0"
+        },
+        "difference": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "-10000.0"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "oldPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "64000.0"
+        },
+        "currentPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "65000.0"
+        },
+        "difference": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1000.0"
+        }
+      }
+    ]
+  }
+}

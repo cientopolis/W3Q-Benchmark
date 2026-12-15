@@ -1,0 +1,55 @@
+SELECT ?berissoCount ?ensenadaCount (?berissoCount - ?ensenadaCount AS ?diff) (?berissoCount > ?ensenadaCount AS ?berissoHasMoreRE)
+WHERE {
+    {
+        SELECT (COUNT(DISTINCT ?realEstate) AS ?ensenadaCount)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            {
+                ?realEstate a rec:RealEstate .
+                ?realEstate io:hasRealEstateFeature ?f1 .
+            } UNION {
+                ?listing sioc:about ?realEstate ;
+                io:hasListingFeature ?f1 .
+            }
+
+            ?f1 io:hasTime/time:inXSDDateTimeStamp ?t1 .
+
+            FILTER(?t1 >= (?now - "P3M"^^xsd:duration) && ?t1 <= ?now)
+            ?realEstate rec:includes ?space .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+            {
+                ter:Departamento_06245_Ensenada geo:hasGeometry/geo:asWKT ?polygonEnsenada .
+            }
+            FILTER (
+                geof:sfWithin(
+                    ?wkt, ?polygonEnsenada
+                ))
+
+        }
+    }
+
+    {
+        SELECT (COUNT(DISTINCT ?realEstate) AS ?berissoCount)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            {
+                ?realEstate a rec:RealEstate .
+                ?realEstate io:hasRealEstateFeature ?f1 .
+            } UNION {
+                ?listing sioc:about ?realEstate ;
+                io:hasListingFeature ?f1 .
+            }
+
+            ?f1 io:hasTime/time:inXSDDateTimeStamp ?t1 .
+
+            FILTER(?t1 >= (?now - "P3M"^^xsd:duration) && ?t1 <= ?now)
+            ?realEstate rec:includes ?space .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+            {
+                ter:Departamento_06098_Berisso geo:hasGeometry/geo:asWKT ?polygonBerisso .
+            }
+            FILTER (geof:sfWithin(?wkt, ?polygonBerisso))
+        }
+    }
+
+}

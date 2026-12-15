@@ -1,0 +1,33 @@
+SELECT ?year ?month (AVG(?price) AS ?avgPrice)
+WHERE {
+    {
+        SELECT ?listing ?year ?month (MAX(?priceTimestamp) AS ?latestTimestamp)
+        WHERE {
+            ?listing io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+            FILTER(?priceTimestamp >= "2025-01-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                   ?priceTimestamp < "2026-01-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+            BIND(YEAR(?priceTimestamp) AS ?year)
+            BIND(MONTH(?priceTimestamp) AS ?month)
+            ?listing sioc:about ?realEstate .
+            ?realEstate rec:includes ?space .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+            ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+        }
+        GROUP BY ?listing ?year ?month
+    }
+
+    ?listing sioc:about ?realEstate ;
+             io:hasListingFeature ?latestFeature .
+    ?latestFeature a io:BasePrice ;
+                   io:hasTime/time:inXSDDateTimeStamp ?latestTimestamp ;
+                   io:hasPriceValue ?priceSpec .
+    ?priceSpec a gr:UnitPriceSpecification ;
+               gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?price .
+}
+GROUP BY ?year ?month
+ORDER BY ?avgPrice
+LIMIT 1

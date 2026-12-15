@@ -1,0 +1,119 @@
+{
+  "head": {
+    "vars": [
+      "town",
+      "avg0",
+      "avg1",
+      "avg2",
+      "recovery"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "avg0": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "avg1": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "avg2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "255666.67"
+        },
+        "recovery": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "223666.67"
+        }
+      },
+      {
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "avg0": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "avg1": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "avg2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "255666.67"
+        },
+        "recovery": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "223666.67"
+        }
+      },
+      {
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Abasto_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "avg0": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "avg1": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9000.0"
+        },
+        "avg2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "recovery": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "2000.0"
+        }
+      },
+      {
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_763_Abasto"
+        },
+        "avg0": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "avg1": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9000.0"
+        },
+        "avg2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "recovery": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "2000.0"
+        }
+      }
+    ]
+  }
+}

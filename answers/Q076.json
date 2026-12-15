@@ -1,0 +1,24 @@
+{
+  "head": {
+    "vars": [
+      "year",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "year": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2024"
+        },
+        "count": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "30"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+SELECT ?period (AVG(?price) AS ?avgPrice)
+WHERE {
+    {
+        SELECT ?listing ?period (MAX(?ts) AS ?latestTs)
+        WHERE {
+            ?listing a pronto:RealEstateListing ;
+                     io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?ts .
+            BIND(
+                IF(?ts >= "2023-09-12T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                   ?ts <  "2023-12-12T00:00:00-03:00"^^xsd:dateTimeStamp,
+                   "ANTES",
+                   IF(?ts >= "2023-12-12T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                      ?ts <  "2024-03-12T00:00:00-03:00"^^xsd:dateTimeStamp,
+                      "DESPUES", "OUT")
+            ) AS ?period)
+            FILTER(?period != "OUT")
+        }
+        GROUP BY ?listing ?period
+    }
+    ?listing io:hasListingFeature ?feature .
+    ?feature a io:BasePrice ;
+             io:hasTime/time:inXSDDateTimeStamp ?latestTs ;
+             io:hasPriceValue ?spec .
+    ?spec a gr:UnitPriceSpecification ;
+          gr:hasCurrency "USD" ;
+          gr:hasCurrencyValue ?price .
+}
+GROUP BY ?period

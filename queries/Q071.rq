@@ -1,0 +1,83 @@
+SELECT ?place
+       (AVG(?price) AS ?avgPrice)
+       (AVG(?surface) AS ?avgSurface)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    {
+        SELECT ?place
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?realEstate rec:includes ?countedSpace .
+            ?countedSpace geo:hasGeometry/geo:asWKT ?countedPoint .
+
+            ?place a ter:Locality ;
+                   ter:locatedIn ter:Departamento_06441_La_Plata ;
+                   geo:hasGeometry/geo:asWKT ?placePolygon .
+
+            FILTER(geof:sfWithin(?countedPoint, ?placePolygon))
+
+            FILTER EXISTS {
+                {
+                    ?realEstate io:hasRealEstateFeature ?activityFeature .
+                }
+                UNION
+                {
+                    ?activityListing sioc:about ?realEstate ;
+                                     io:hasListingFeature ?activityFeature .
+                }
+                ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTimestamp .
+                FILTER(?activityTimestamp >= (?now - "P3M"^^xsd:duration) && ?activityTimestamp <= ?now)
+            }
+        }
+        GROUP BY ?place
+        HAVING(COUNT(DISTINCT ?realEstate) < 50)
+    }
+
+    ?realEstate a io:Land ;
+                rec:includes ?space .
+    ?space geo:hasGeometry/geo:asWKT ?point .
+    ?place geo:hasGeometry/geo:asWKT ?polygon .
+    FILTER(geof:sfWithin(?point, ?polygon))
+
+    FILTER EXISTS {
+        {
+            ?realEstate io:hasRealEstateFeature ?landActivityFeature .
+        }
+        UNION
+        {
+            ?landActivityListing sioc:about ?realEstate ;
+                                 io:hasListingFeature ?landActivityFeature .
+        }
+        ?landActivityFeature io:hasTime/time:inXSDDateTimeStamp ?landActivityTimestamp .
+        FILTER(?landActivityTimestamp >= (?now - "P3M"^^xsd:duration) && ?landActivityTimestamp <= ?now)
+    }
+
+    {
+        SELECT ?priceListing (MAX(?priceTimestamp) AS ?latestPriceTimestamp)
+        WHERE {
+            ?priceListing io:hasListingFeature ?priceFeature .
+            ?priceFeature a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+            FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration))
+            FILTER(?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+        }
+        GROUP BY ?priceListing
+    }
+
+    ?listing sioc:about ?realEstate ;
+             io:hasListingFeature ?latestPriceFeature .
+    ?latestPriceFeature a io:BasePrice ;
+                       io:hasTime/time:inXSDDateTimeStamp ?latestPriceTimestamp ;
+                       io:hasPriceValue ?priceSpec .
+    ?priceSpec a gr:UnitPriceSpecification ;
+               gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?price .
+
+    ?realEstate io:hasRealEstateFeature ?surfaceFeature .
+    ?surfaceFeature a io:TotalSurface ;
+                    io:hasSurfaceValue ?surfaceSpec .
+    ?surfaceSpec gr:hasValue ?surface .
+}
+GROUP BY ?place

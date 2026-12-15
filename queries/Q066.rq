@@ -1,0 +1,44 @@
+SELECT
+    (COUNT(DISTINCT ?realEstate) AS ?total)
+    (SUM(?isRegular) AS ?numRegular)
+    (SUM(?isRegular) / COUNT(DISTINCT ?realEstate) AS ?ratioRegular)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?barrio a ter:PopularNeighborhood ;
+            geo:hasGeometry/geo:asWKT ?barrioWKT .
+
+    ?realEstate a io:Land ;
+                rec:includes ?space .
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+    FILTER(geof:sfWithin(?wkt, ?barrioWKT))
+
+    FILTER EXISTS {
+        {
+            ?listing sioc:about ?realEstate ;
+                     io:hasListingFeature ?activityFeature .
+        }
+        UNION
+        {
+            ?realEstate io:hasRealEstateFeature ?activityFeature .
+        }
+        ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?ts .
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+
+    {
+        FILTER NOT EXISTS {
+            ?realEstate io:hasRealEstateFeature ?irregularFeature .
+            ?irregularFeature a io:IrregularLot .
+        }
+        BIND(1 AS ?isRegular)
+    }
+    UNION
+    {
+        ?realEstate io:hasRealEstateFeature ?irregularFeature .
+        ?irregularFeature a io:IrregularLot ;
+                          io:hasLiteralValue true .
+        BIND(0 AS ?isRegular)
+    }
+}

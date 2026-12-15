@@ -1,0 +1,24 @@
+{
+  "head": {
+    "vars": [
+      "avgPriceBefore2024",
+      "avgPriceAfter2024"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "avgPriceBefore2024": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "46333.332"
+        },
+        "avgPriceAfter2024": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "39400.0"
+        }
+      }
+    ]
+  }
+}

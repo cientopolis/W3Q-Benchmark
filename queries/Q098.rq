@@ -1,0 +1,69 @@
+SELECT ?re ?oldPrice ?currentPrice (?currentPrice - ?oldPrice AS ?difference)
+WHERE {
+    {
+        SELECT ?re (AVG(?price) AS ?oldPrice)
+        WHERE {
+            {
+                SELECT ?listing ?re (MAX(?ts) AS ?oldTs)
+                WHERE {
+                    ?listing a pronto:RealEstateListing ;
+                             sioc:about ?re ;
+                             io:hasListingFeature ?feature .
+                    ?feature a io:BasePrice ;
+                             io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts >= "2025-03-16T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                           ?ts <  "2025-06-16T00:00:00-03:00"^^xsd:dateTimeStamp)
+                }
+                GROUP BY ?listing ?re
+            }
+            ?listing io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?oldTs ;
+                     io:hasPriceValue ?spec .
+            ?spec a gr:UnitPriceSpecification ;
+                  gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?price .
+        }
+        GROUP BY ?re
+    }
+    {
+        SELECT ?re (AVG(?price) AS ?currentPrice)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            {
+                SELECT ?listing ?re (MAX(?ts) AS ?currentTs)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    ?listing a pronto:RealEstateListing ;
+                             sioc:about ?re ;
+                             io:hasListingFeature ?feature .
+                    ?feature a io:BasePrice ;
+                             io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts <= ?now)
+                }
+                GROUP BY ?listing ?re
+            }
+            ?listing io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?currentTs ;
+                     io:hasPriceValue ?spec .
+            ?spec a gr:UnitPriceSpecification ;
+                  gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?price .
+            FILTER EXISTS {
+                {
+                    ?re io:hasRealEstateFeature ?activityFeature .
+                }
+                UNION {
+                    ?listing sioc:about ?re ;
+                             io:hasListingFeature ?activityFeature .
+                }
+                ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+                FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) && ?activityTs <= ?now)
+            }
+        }
+        GROUP BY ?re
+    }
+    FILTER(?currentPrice != ?oldPrice)
+}
+ORDER BY DESC(ABS(?currentPrice - ?oldPrice))

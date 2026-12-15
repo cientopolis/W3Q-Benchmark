@@ -1,0 +1,70 @@
+SELECT ?barrio ?countBefore ?countNow (?countNow - ?countBefore AS ?growth)
+WHERE {
+    ?barrio a ter:PopularNeighborhood ;
+            geo:hasGeometry/geo:asWKT ?polygon .
+
+    OPTIONAL {
+      {
+        SELECT ?barrio (COUNT(DISTINCT ?realEstateBefore) AS ?before)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            ?barrio a ter:PopularNeighborhood ;
+                    geo:hasGeometry/geo:asWKT ?polygonBefore .
+            ?listingBefore a pronto:RealEstateListing ;
+                           sioc:about ?realEstateBefore .
+            ?realEstateBefore rec:includes ?spaceBefore .
+            ?spaceBefore geo:hasGeometry/geo:asWKT ?wktBefore .
+            FILTER(geof:sfWithin(?wktBefore, ?polygonBefore))
+
+            FILTER EXISTS {
+                {
+                    ?realEstateBefore io:hasRealEstateFeature ?featureBefore .
+                }
+                UNION
+                {
+                    ?listingBefore io:hasListingFeature ?featureBefore .
+                }
+                ?featureBefore io:hasTime/time:inXSDDateTimeStamp ?timestampBefore .
+                FILTER(?timestampBefore >= (?now - "P39M"^^xsd:duration) &&
+                       ?timestampBefore <= (?now - "P36M"^^xsd:duration))
+            }
+        }
+        GROUP BY ?barrio
+      }
+    }
+
+    OPTIONAL {
+      {
+        SELECT ?barrio (COUNT(DISTINCT ?realEstateNow) AS ?current)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            ?barrio a ter:PopularNeighborhood ;
+                    geo:hasGeometry/geo:asWKT ?polygonNow .
+            ?listingNow a pronto:RealEstateListing ;
+                        sioc:about ?realEstateNow .
+            ?realEstateNow rec:includes ?spaceNow .
+            ?spaceNow geo:hasGeometry/geo:asWKT ?wktNow .
+            FILTER(geof:sfWithin(?wktNow, ?polygonNow))
+
+            FILTER EXISTS {
+                {
+                    ?realEstateNow io:hasRealEstateFeature ?featureNow .
+                }
+                UNION
+                {
+                    ?listingNow io:hasListingFeature ?featureNow .
+                }
+                ?featureNow io:hasTime/time:inXSDDateTimeStamp ?timestampNow .
+                FILTER(?timestampNow >= (?now - "P3M"^^xsd:duration) &&
+                       ?timestampNow <= ?now)
+            }
+        }
+        GROUP BY ?barrio
+      }
+    }
+
+    BIND(COALESCE(?before, 0) AS ?countBefore)
+    BIND(COALESCE(?current, 0) AS ?countNow)
+    FILTER(?countNow > ?countBefore)
+}
+ORDER BY DESC(?growth)

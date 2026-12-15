@@ -1,0 +1,36 @@
+SELECT ?town (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    ?realEstate rec:includes ?space .
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+    ?town a ter:Locality ;
+          ter:locatedIn ter:Departamento_06441_La_Plata ;
+          geo:hasGeometry/geo:asWKT ?polygon .
+
+    FILTER(geof:sfWithin(?wkt, ?polygon))
+
+    FILTER EXISTS {
+        {
+            ?listing io:hasListingFeature ?feature .
+        }
+        UNION
+        {
+            ?realEstate io:hasRealEstateFeature ?feature .
+        }
+
+        ?feature io:hasTime/time:inXSDDateTimeStamp ?timestamp .
+        FILTER(?timestamp >= (?now - "P3M"^^xsd:duration) &&
+               ?timestamp <= ?now)
+    }
+}
+GROUP BY ?town
+HAVING (?count > 10)
+ORDER BY DESC(?count)
+
+
+

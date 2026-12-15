@@ -1,0 +1,41 @@
+{
+  "head": {
+    "vars": [
+      "type",
+      "avgLong",
+      "avgShort",
+      "difference",
+      "longerAreMoreExpensive"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Store"
+        },
+        "avgLong": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "47000.0"
+        },
+        "avgShort": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "20000.0"
+        },
+        "difference": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "27000.0"
+        },
+        "longerAreMoreExpensive": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  }
+}

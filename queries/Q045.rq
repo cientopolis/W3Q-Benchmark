@@ -1,0 +1,19 @@
+SELECT ?site (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+    ?listing a pronto:RealEstateListing ;
+    sioc:has_space ?site ;
+    sioc:about ?realEstate .
+
+    ?realEstate rec:includes ?space .
+    ?space geo:hasGeometry/ geo:asWKT ?wkt .
+    {
+        ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+    }
+
+    FILTER(
+        geof:sfWithin(?wkt, ?polygon)
+    )
+}
+GROUP BY ?site
+HAVING (?count > 10)
+ORDER BY DESC(?count)

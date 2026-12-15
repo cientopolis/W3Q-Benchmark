@@ -1,0 +1,80 @@
+SELECT ?distanceBand (AVG(?price) AS ?avgPrice)
+WHERE {
+
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    ?realEstate a io:Apartment ;
+                rec:includes ?space .
+
+    FILTER EXISTS {
+        {
+            ?realEstate io:hasRealEstateFeature ?f .
+        }
+        UNION
+        {
+            ?listing io:hasListingFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+    ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+
+    FILTER(geof:sfWithin(?wkt, ?polygon))
+
+    BIND(
+        geof:distance(
+            ?wkt,
+            "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932)"^^geo:wktLiteral,
+            uom:metre
+        ) AS ?dist
+    )
+
+    BIND(
+        IF(
+            ?dist <= 300,
+            "Hasta 300 m",
+            IF(
+                ?dist <= 1000,
+                "Más de 300 m y hasta 1 km",
+                "Más de 1 km y hasta 3 km"
+            )
+        ) AS ?distanceBand
+    )
+    FILTER(?dist <= 3000)
+
+    {
+        SELECT ?listing (MAX(?priceTs) AS ?latestPriceDate)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?priceNow)
+
+            ?listing io:hasListingFeature ?pf .
+
+            ?pf a io:BasePrice ;
+                io:hasTime/time:inXSDDateTimeStamp ?priceTs .
+            FILTER(?priceTs >= (?priceNow - "P3M"^^xsd:duration) && ?priceTs <= ?priceNow)
+
+        }
+        GROUP BY ?listing
+    }
+
+    ?listing io:hasListingFeature ?priceF .
+
+    ?priceF a io:BasePrice ;
+            io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+            io:hasPriceValue ?priceSpec .
+
+    ?priceSpec gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?price .
+
+}
+GROUP BY ?distanceBand
+ORDER BY ?distanceBand

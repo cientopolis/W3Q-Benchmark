@@ -1,0 +1,29 @@
+SELECT ?listing ?latestFeature ?price ?latestDate
+WHERE {
+
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    {
+        SELECT ?listing (MAX(?ts) AS ?latestDate)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            ?listing io:hasListingFeature ?f .
+
+            ?f a io:BasePrice ;
+               io:hasTime/time:inXSDDateTimeStamp ?ts .
+            FILTER(?ts <= ?now)
+        }
+        GROUP BY ?listing
+    }
+
+    ?listing io:hasListingFeature ?latestFeature .
+
+    ?latestFeature a io:BasePrice ;
+                   io:hasTime/time:inXSDDateTimeStamp ?latestDate ;
+                   io:hasPriceValue ?priceSpec .
+
+    ?priceSpec gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?price .
+
+    FILTER(?latestDate >= (?now - "P1M"^^xsd:duration) && ?latestDate <= ?now)
+}

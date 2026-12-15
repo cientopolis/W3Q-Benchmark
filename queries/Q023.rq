@@ -1,0 +1,37 @@
+
+SELECT ?city (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    FILTER EXISTS {
+        {
+            ?listing sioc:about ?realEstate .
+            ?listing io:hasListingFeature ?f .
+        }
+        UNION
+        {
+            ?realEstate a rec:RealEstate .
+            ?realEstate io:hasRealEstateFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+
+    ?realEstate rec:includes ?space .
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+    ?city a ter:Department ;
+          geo:hasGeometry/geo:asWKT ?polygon .
+
+    FILTER(
+        geof:sfWithin(?wkt, ?polygon)
+    )
+
+}
+GROUP BY ?city
+ORDER BY DESC(?count)
+LIMIT 1

@@ -1,0 +1,57 @@
+SELECT DISTINCT ?realEstate ?wkt ?address ?cityName ?townName ?neighborhoodName WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?realEstate a io:Apartment ;
+    io:hasRealEstateFeature ?ageFeature .
+    FILTER EXISTS {
+        {
+            ?listing io:hasListingFeature ?f .
+            ?listing sioc:about ?realEstate .
+        }
+        UNION
+        {
+            ?realEstate a rec:RealEstate .
+            ?realEstate io:hasRealEstateFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+    ?ageFeature a io:PropertyAge;
+    io:hasLiteralValue ?ageValue ;
+    io:hasTime ?timeInstance .
+    ?timeInstance time:inXSDDateTimeStamp ?ageTimestamp.
+    ?realEstate rec:includes ?space .
+    ?space geo:hasGeometry ?geom .
+    ?geom geo:asWKT ?wkt .
+
+    FILTER(xsd:integer(?ageValue) = 0)
+
+    {
+        ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+    }
+    FILTER(
+        geof:sfWithin(?wkt, ?polygon)
+    )
+    OPTIONAL {
+        ?realEstate io:hasRealEstateFeature ?addressFeature .
+        ?addressFeature io:hasAddressValue ?addressValue .
+        ?addressValue io:municipality/rdfs:label ?cityName .
+    }
+    OPTIONAL {
+        ?realEstate io:hasRealEstateFeature ?addressFeature .
+        ?addressFeature io:hasAddressValue ?addressValue .
+        ?addressValue io:address ?address .
+    }
+    OPTIONAL {
+        ?realEstate io:hasRealEstateFeature ?addressFeature .
+        ?addressFeature io:hasAddressValue ?addressValue .
+        ?addressValue io:town/rdfs:label ?townName .
+    }
+    OPTIONAL {
+        ?realEstate io:hasRealEstateFeature ?addressFeature .
+        ?addressFeature io:hasAddressValue ?addressValue .
+        ?addressValue io:neighborhood/rdfs:label ?neighborhoodName .
+    }
+}

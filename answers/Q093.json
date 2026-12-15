@@ -1,0 +1,1022 @@
+{
+  "head": {
+    "vars": [
+      "re",
+      "lastSeenBeforeGap",
+      "firstSeenAfterGap",
+      "daysAbsent"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1287054352"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "819"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1389383093"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-04-12T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "749"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "731"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "731"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51537136"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "731"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50363180"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "731"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-05-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "641"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360237432"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-06-11T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "601"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-07-09T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "573"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360237432"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2023-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-06-11T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "495"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52746595"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-04-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "394"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1245132811"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-01T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-03-01T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "393"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "366"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "366"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "366"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52746595"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-04-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-04-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "365"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "365"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "365"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "365"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "365"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398753499"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "365"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-05-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "364"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-11-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-09-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "304"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-11-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "274"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-05-07T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "271"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2023-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2023-10-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "242"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-06-11T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "236"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-09-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "212"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-09-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "212"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-10-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-05-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "212"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-07-08T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "209"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-08-04T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-04T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "184"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-04T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-08-04T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "182"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-02-04T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-08-04T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "181"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-07-09T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "158"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-07-08T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "157"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-05-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-10-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "153"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53746595"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-12-05T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "147"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-06-11T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "130"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2023-10-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "123"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-09-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-01-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "122"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-09-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-01-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "122"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-09-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-01-02T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "122"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-01-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "119"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-01-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "119"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-01-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "119"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-08-04T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-11-29T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "117"
+        }
+      },
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "lastSeenBeforeGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        },
+        "firstSeenAfterGap": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-05-07T00:00:00-03:00"
+        },
+        "daysAbsent": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "95"
+        }
+      }
+    ]
+  }
+}

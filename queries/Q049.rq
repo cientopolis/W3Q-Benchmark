@@ -1,0 +1,15 @@
+SELECT ?gatedNeighborhood ?neighborhoodName
+       (COUNT(DISTINCT ?realEstate) AS ?realEstateCount)
+WHERE {
+    ?gatedNeighborhood a ter:GatedNeighborhood ;
+                       rdfs:label ?neighborhoodName ;
+                       ter:locatedIn ter:Departamento_06441_La_Plata ;
+                       geo:hasGeometry/geo:asWKT ?neighborhoodPolygon .
+
+    ?realEstate rec:includes ?space .
+    ?space geo:hasGeometry/geo:asWKT ?realEstateWkt .
+
+    FILTER(geof:sfWithin(?realEstateWkt, ?neighborhoodPolygon))
+}
+GROUP BY ?gatedNeighborhood ?neighborhoodName
+ORDER BY DESC(?realEstateCount)

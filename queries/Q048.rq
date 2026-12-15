@@ -1,0 +1,16 @@
+SELECT DISTINCT ?listing ?realEstate ?wkt
+WHERE {
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    ?realEstate io:hasRealEstateFeature/io:hasAddressValue ?addressSpec .
+    ?addressSpec io:municipality ?declaredMunicipality .
+
+    ?declaredMunicipality owl:sameAs ?municipality .
+    ?municipality a ter:Department ;
+                  geo:hasGeometry/geo:asWKT ?polygon .
+
+    ?realEstate rec:includes/geo:hasGeometry/geo:asWKT ?wkt .
+
+    FILTER(!geof:sfWithin(?wkt, ?polygon))
+}

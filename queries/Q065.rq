@@ -1,0 +1,43 @@
+SELECT (AVG(?totalSurface) AS ?avgSurface)
+WHERE {
+    {
+        SELECT ?realEstate (SUM(?surface) AS ?totalSurface)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?barrio a ter:PopularNeighborhood ;
+                     geo:hasGeometry/geo:asWKT ?barrioWKT .
+
+            ?realEstate a io:Land ;
+                        rec:includes ?space .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            FILTER(geof:sfWithin(?wkt, ?barrioWKT))
+
+            FILTER EXISTS {
+                {
+                    ?listing sioc:about ?realEstate ;
+                             io:hasListingFeature ?f .
+                }
+                UNION
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            ?realEstate io:hasRealEstateFeature ?sf .
+
+            ?sf a io:TotalSurface ;
+                io:hasSurfaceValue ?ss .
+
+            ?ss gr:hasValue ?surface .
+        }
+        GROUP BY ?realEstate
+    }
+}

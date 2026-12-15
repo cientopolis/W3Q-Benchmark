@@ -1,0 +1,4 @@
+SELECT DISTINCT ?wkt ?location WHERE {
+    ter:Localidad_765_City_Bell ter:locatedIn ?location ;
+    geo:hasGeometry/geo:asWKT ?wkt .
+}

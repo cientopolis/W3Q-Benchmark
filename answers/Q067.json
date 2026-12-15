@@ -1,0 +1,30 @@
+{
+  "head": {
+    "vars": [
+      "avgPriceHouses",
+      "avgPriceApartments",
+      "housesAreMoreExpensive"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "avgPriceHouses": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "188000.0"
+        },
+        "avgPriceApartments": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "102000.0"
+        },
+        "housesAreMoreExpensive": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  }
+}

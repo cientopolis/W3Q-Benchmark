@@ -1,0 +1,30 @@
+{
+  "head": {
+    "vars": [
+      "priceOld",
+      "priceNew",
+      "difference"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "priceOld": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "987.8296"
+        },
+        "priceNew": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1001.4286"
+        },
+        "difference": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "13.598999"
+        }
+      }
+    ]
+  }
+}

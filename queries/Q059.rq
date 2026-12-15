@@ -1,0 +1,43 @@
+SELECT ?type (AVG(?daysInFlow) AS ?averageDaysInFlow)
+WHERE {
+    {
+        SELECT ?re ?type ?sixMonthDays
+               (ofn:secondsBetween(?first, ?now) / 86400 AS ?daysInFlow)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            BIND(ofn:secondsBetween((?now - "P6M"^^xsd:duration), ?now) / 86400 AS ?sixMonthDays)
+
+            ?re a rec:RealEstate, ?type .
+            FILTER(?type != rec:RealEstate)
+            ?type rdfs:subClassOf+ rec:RealEstate .
+            FILTER NOT EXISTS {
+                ?re a ?subtype .
+                ?subtype rdfs:subClassOf+ ?type .
+                FILTER(?subtype != ?type)
+            }
+
+            {
+                SELECT ?re (MIN(?ts) AS ?first) (MAX(?ts) AS ?last)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    {
+                        ?re io:hasRealEstateFeature ?f .
+                    }
+                    UNION
+                    {
+                        ?listing sioc:about ?re ;
+                                 io:hasListingFeature ?f .
+                    }
+                    ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts <= ?now)
+                }
+                GROUP BY ?re
+            }
+
+            FILTER(?last >= (?now - "P3M"^^xsd:duration) && ?last <= ?now)
+        }
+    }
+}
+GROUP BY ?type ?sixMonthDays
+HAVING(AVG(?daysInFlow) > ?sixMonthDays)
+ORDER BY DESC(?averageDaysInFlow)

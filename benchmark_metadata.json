@@ -1,0 +1,402 @@
+[
+  {
+    "Question NL": "¿Cuánto valía una casa en Berisso hace un año?",
+    "query_file": "Q001.rq"
+  },
+  {
+    "Question NL": "¿Cuál es el precio en dólares por metro cuadrado de los terrenos en La Plata?",
+    "query_file": "Q002.rq"
+  },
+  {
+    "Question NL": "¿Qué diferencia de precio por m2 existe entre los terrenos de Villa Elvira (La Plata) y City Bell (La Plata)?",
+    "query_file": "Q003.rq"
+  },
+  {
+    "Question NL": "¿Cuál es el precio promedio de los departamentos que están a menos de 5 km de la Universidad Nacional de La Plata (polígono de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.92902 -34.897688, -57.945414 -34.90698, -57.930307 -34.919156, -57.913313 -34.907472, -57.92902 -34.897688)))?",
+    "query_file": "Q004.rq"
+  },
+  {
+    "Question NL": "¿Cómo varió la oferta de inmuebles alrededor de la Facultad de Humanidades (área de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))) desde su construcción, en febrero de 2014, hasta la actualidad?",
+    "query_file": "Q005.rq"
+  },
+  {
+    "Question NL": "¿Cómo evolucionó el stock de oferta de inmuebles en los últimos tres meses?",
+    "query_file": "Q006.rq"
+  },
+  {
+    "Question NL": "¿Cuánto sale un terreno cerca del Arroyo El Pescado en Villa Garibaldi (polígono de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.827143 -35.007034, -57.826799 -35.005135, -57.830748 -35.003448, -57.835726 -35.000425, -57.838129 -35.001058, -57.838472 -35.002253, -57.836069 -35.004924, -57.836584 -35.005768, -57.83976 -35.004362, -57.841047 -35.004854, -57.842678 -35.00633, -57.848085 -35.006049, -57.84963 -35.007104, -57.849373 -35.009705, -57.84903 -35.0109, -57.848085 -35.012587, -57.848686 -35.014063, -57.849459 -35.014907, -57.849373 -35.016032, -57.850746 -35.016735, -57.851347 -35.017648, -57.85375 -35.017719, -57.855639 -35.016946, -57.858471 -35.015961, -57.861904 -35.016735, -57.857012 -35.020038, -57.854094 -35.022288, -57.85169 -35.020038, -57.849201 -35.019898, -57.843021 -35.016524, -57.840361 -35.010478, -57.839159 -35.009986, -57.836241 -35.009635, -57.83461 -35.009705, -57.831606 -35.00858, -57.831434 -35.007666, -57.829546 -35.007877, -57.829289 -35.008932, -57.8274 -35.010056, -57.825512 -35.009072, -57.825512 -35.006752, -57.827143 -35.007034)))?",
+    "query_file": "Q007.rq"
+  },
+  {
+    "Question NL": "¿Cómo evolucionó el precio de los departamentos en La Plata en los últimos 3 meses?",
+    "query_file": "Q008.rq"
+  },
+  {
+    "Question NL": "¿En qué mes de 2025 los inmuebles estuvieron más baratos en La Plata?",
+    "query_file": "Q009.rq"
+  },
+  {
+    "Question NL": "¿Son más baratos los departamentos en Berisso que en La Plata?",
+    "query_file": "Q010.rq"
+  },
+  {
+    "Question NL": "¿Dónde hay departamentos a estrenar en La Plata?",
+    "query_file": "Q011.rq"
+  },
+  {
+    "Question NL": "¿Cuál es la diferencia de precio por m2 entre los departamentos a estrenar y usados en barrio Meridiano V (polígono de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941809 -34.932351, -57.950563 -34.93988, -57.942967 -34.94579, -57.933226 -34.936995, -57.938461 -34.933195, -57.939491 -34.934145, -57.941809 -34.932351)))?",
+    "query_file": "Q012.rq"
+  },
+  {
+    "Question NL": "¿Cuál es el precio en dólares por m2 de los lotes en barrios cerrado o clubes de campo en La Plata?",
+    "query_file": "Q013.rq"
+  },
+  {
+    "Question NL": "¿Dónde se encuentran los terrenos que se escrituran por parte indivisa en La Plata?",
+    "query_file": "Q014.rq"
+  },
+  {
+    "Question NL": "¿Cómo evoluciona el precio en dólares por m2 de los terrenos en urbanizaciones cerradas (clubes de campo y barrios cerrados) entre febrero de 2025 y febrero de 2026 en Gran La Plata?",
+    "query_file": "Q015.rq"
+  },
+  {
+    "Question NL": "En La Plata, ¿son más caros los departamentos de 2 ambientes que las casas de 2 ambientes?",
+    "query_file": "Q016.rq"
+  },
+  {
+    "Question NL": "¿Cuál es la media en USD/m2 de un terreno de entre 300 a 500 m2 a 500 metros a la redonda en calle 659 y 11 en Parque Sicardi (punto de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT (-57.856544 -34.9916103))?",
+    "query_file": "Q017.rq"
+  },
+  {
+    "Question NL": "¿Cuál es la media en USD/m² de un departamento usado de 30 a 40 años de antigüedad, de 2 dormitorios, dentro del polígono delimitado por las avenidas 38, 7, 13 y 32 en La Plata (polígono de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.968545 -34.900609, -57.975368 -34.906276, -57.96833 -34.911273, -57.961807 -34.905572, -57.968545 -34.900609)))?",
+    "query_file": "Q018.rq"
+  },
+  {
+    "Question NL": "¿Cómo varió el precio promedio de los inmuebles entre el período de la política de blanqueo de capitales de octubre de 2024 y el mismo período un año después?",
+    "query_file": "Q019.rq"
+  },
+  {
+    "Question NL": "En la zona céntrica de Los Hornos (delimitada por el polígono <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.973481 -34.949876, -57.966465 -34.954888, -57.965499 -34.954114, -57.972408 -34.948996, -57.973481 -34.949876))), ¿son más baratos por metro cuadrado los departamentos en preventa que el resto?",
+    "query_file": "Q020.rq"
+  },
+  {
+    "Question NL": "¿En qué localidades del partido de La Plata se destaca la oferta activa de cada inmobiliaria, considerando las que tienen al menos 10 avisos con actividad en los últimos tres meses?",
+    "query_file": "Q021.rq"
+  },
+  {
+    "Question NL": "¿En qué época del año se publican más avisos?",
+    "query_file": "Q022.rq"
+  },
+  {
+    "Question NL": "¿En qué ciudad de Buenos Aires hay más inmuebles en venta?",
+    "query_file": "Q023.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles había hace 3 meses en un radio de 150 metros del punto POINT(-57.935726 -34.923507)?",
+    "query_file": "Q024.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles cambiaron de precios de oferta en los últimos seis meses?",
+    "query_file": "Q025.rq"
+  },
+  {
+    "Question NL": "¿Cuáles eran los precios de inmuebles en el trimestre previo y posterior a la devaluación del tipo de cambio oficial del 12 de diciembre de 2023?",
+    "query_file": "Q026.rq"
+  },
+  {
+    "Question NL": "En La Plata, ¿los inmuebles que salieron del flujo en los últimos tres meses y permanecieron más de un año son más caros que los de su mismo tipo que permanecieron menos de un año?",
+    "query_file": "Q027.rq"
+  },
+  {
+    "Question NL": "¿En qué localidades de La Plata aparecieron al menos cinco inmuebles nuevos en los últimos tres meses?",
+    "query_file": "Q028.rq"
+  },
+  {
+    "Question NL": "¿Qué inmobiliarias tienen al menos cinco avisos activos cuyo último precio registrado en dólares es menor que el primero?",
+    "query_file": "Q029.rq"
+  },
+  {
+    "Question NL": "¿En qué mes del año fueron más caros los inmuebles en La Plata durante el último bienio?",
+    "query_file": "Q030.rq"
+  },
+  {
+    "Question NL": "¿Son más caros por metro cuadrado los terrenos cerca de las vías del tren que los demás terrenos del mismo partido?",
+    "query_file": "Q031.rq"
+  },
+  {
+    "Question NL": "¿En qué barrios los precios promedio bajaron y luego repuntaron durante los últimos nueve meses?",
+    "query_file": "Q032.rq"
+  },
+  {
+    "Question NL": "¿Cuáles son las localidades de La Plata que concentran más de 10 inmuebles?",
+    "query_file": "Q033.rq"
+  },
+  {
+    "Question NL": "En el aviso que anuncia el inmueble :real_estate_site2_A1245132811, ¿coinciden las coordenadas reportadas con la dirección geocodificada: POINT(-57.9364690 -34.9227906)?",
+    "query_file": "Q034.rq"
+  },
+  {
+    "Question NL": "¿Qué avisos activos tienen un precio de oferta que se desvía de la media de su tipo de inmueble en más de una desviación estándar?",
+    "query_file": "Q035.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles presentan inconsistencias entre sus coordenadas geográficas y la ciudad registrada?",
+    "query_file": "Q036.rq"
+  },
+  {
+    "Question NL": "¿En qué ubicaciones se observan concentraciones de más de 5 inmuebles que figuran en el histórico de avisos?",
+    "query_file": "Q037.rq"
+  },
+  {
+    "Question NL": "¿En qué lugares no hay muestra?",
+    "query_file": "Q038.rq"
+  },
+  {
+    "Question NL": "¿En qué lugares aparecen ofertas que no estaban en la observación anterior?",
+    "query_file": "Q039.rq"
+  },
+  {
+    "Question NL": "Para cada inmueble con avisos activos actualmente, ¿subió o bajó el promedio de sus precios de oferta en USD durante los últimos tres meses, comparando la primera y la última cotización de cada aviso?",
+    "query_file": "Q040.rq"
+  },
+  {
+    "Question NL": "¿Cómo se distribuyen los avisos publicados históricamente por cada inmobiliaria según la localidad y el tipo de inmueble?",
+    "query_file": "Q041.rq"
+  },
+  {
+    "Question NL": "¿Cambió la cantidad de inmuebles ofertados de cada tipo entre el primer y el segundo semestre de 2025?",
+    "query_file": "Q042.rq"
+  },
+  {
+    "Question NL": "Hay picos de tiempo en donde haya mas inmuebles que en el resto del año?",
+    "query_file": "Q043.rq"
+  },
+  {
+    "Question NL": "¿Qué tipo de inmueble es ofrecido con mayor frecuencia la inmobiliaria Deanna Watts?",
+    "query_file": "Q044.rq"
+  },
+  {
+    "Question NL": "¿En qué sitios se han publicado anuncios de más de diez inmuebles en La Plata?",
+    "query_file": "Q045.rq"
+  },
+  {
+    "Question NL": "En La Plata, ¿en qué punto se concentran los inmuebles con coordenadas mal cargadas (el «agujero negro»), considerando un radio de 50 metros?",
+    "query_file": "Q046.rq"
+  },
+  {
+    "Question NL": "¿Qué inmobiliarias concentran más inmuebles activos en La Plata?",
+    "query_file": "Q047.rq"
+  },
+  {
+    "Question NL": "¿Qué avisos publican inmuebles mal ubicados, teniendo en cuenta las coordenadas geográficas y la ciudad reportada?",
+    "query_file": "Q048.rq"
+  },
+  {
+    "Question NL": "¿Qué barrios cerrados de La Plata reúnen más inmuebles registrados?",
+    "query_file": "Q049.rq"
+  },
+  {
+    "Question NL": "¿En dónde hay más inmuebles en venta, Berisso o Ensenada?",
+    "query_file": "Q050.rq"
+  },
+  {
+    "Question NL": "¿En qué sitios hay más avisos de inmuebles en oferta?",
+    "query_file": "Q051.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles tienen avisos publicados actualmente en más de un sitio?",
+    "query_file": "Q052.rq"
+  },
+  {
+    "Question NL": "¿Qué tipo de inmueble tuvo la mayor variación porcentual en su precio promedio al comparar el período del 10 de septiembre al 9 de diciembre de 2023, previo al cambio de gobierno, con el mismo período de 2024?",
+    "query_file": "Q053.rq"
+  },
+  {
+    "Question NL": "¿En qué localidades aumentó más la cantidad de inmuebles en oferta respecto del mismo período del año anterior?",
+    "query_file": "Q054.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles tienen una superficie que se desvía de la media de su tipo de inmueble y tipo de superficie en más de una desviación estándar?",
+    "query_file": "Q055.rq"
+  },
+  {
+    "Question NL": "¿Qué porcentaje de los inmuebles activos de cada localidad tiene la dirección incompleta?",
+    "query_file": "Q056.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles tienen coordenadas inválidas?",
+    "query_file": "Q057.rq"
+  },
+  {
+    "Question NL": "¿Cuáles inmuebles están hace más de 6 meses en el flujo de ofertas?",
+    "query_file": "Q058.rq"
+  },
+  {
+    "Question NL": "¿Qué tipos de inmuebles tienen una permanencia promedio superior a 6 meses en el flujo de ofertas?",
+    "query_file": "Q059.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles ubicados a menos de 1 km de 1 y 50 (punto de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.943570 -34.909167)) corresponden al perfil inmobiliario más frecuente, definido por tipo, categoría de habitaciones (1 habitación, 2 habitaciones o 3 o más), rango de antigüedad y rango de superficie total?",
+    "query_file": "Q060.rq"
+  },
+  {
+    "Question NL": "¿Qué avisos tienen publicados las distintas agencias y dónde están?",
+    "query_file": "Q061.rq"
+  },
+  {
+    "Question NL": "¿Cuánto tardaron en promedio en salir del flujo los inmuebles en La Plata el último año?",
+    "query_file": "Q062.rq"
+  },
+  {
+    "Question NL": "En La Plata, ¿se venden más casas o departamentos?",
+    "query_file": "Q063.rq"
+  },
+  {
+    "Question NL": "En los registros históricos de inmuebles ubicados en barrios populares, ¿qué tipo aparece con mayor frecuencia?",
+    "query_file": "Q064.rq"
+  },
+  {
+    "Question NL": "¿Cuánto miden en promedio los terrenos en los barrios populares de La Plata?",
+    "query_file": "Q065.rq"
+  },
+  {
+    "Question NL": "Los terrenos en barrios populares, ¿son regulares?",
+    "query_file": "Q066.rq"
+  },
+  {
+    "Question NL": "¿Son más caras las casas con pileta en City Bell y Gonnet que los departamentos a 500 metros de la Catedral de La Plata (punto de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932))?",
+    "query_file": "Q067.rq"
+  },
+  {
+    "Question NL": "¿Qué tipos de inmuebles que salieron del flujo en los últimos tres meses tienen una permanencia promedio superior a un año?",
+    "query_file": "Q068.rq"
+  },
+  {
+    "Question NL": "¿Dónde queda City Bell?",
+    "query_file": "Q069.rq"
+  },
+  {
+    "Question NL": "¿En qué delegaciones de La Plata aparecieron más de 5 inmuebles en 2026?",
+    "query_file": "Q070.rq"
+  },
+  {
+    "Question NL": "¿En las delegaciones que hay menos de 50 inmuebles, ¿cuánto sale un terreno y cuántos m2 es el promedio?",
+    "query_file": "Q071.rq"
+  },
+  {
+    "Question NL": "¿Cuáles son los tipos de inmuebles que más rápido salieron del flujo de oferta en La Plata el año pasado?",
+    "query_file": "Q072.rq"
+  },
+  {
+    "Question NL": "¿Cómo se comparan los precios promedio de los departamentos en tres zonas alrededor del punto central de La Plata (punto de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932)): hasta 300 m, de 300 m a 1 km y de 1 a 3 km?",
+    "query_file": "Q073.rq"
+  },
+  {
+    "Question NL": "¿Qué localidad tiene ofertados los terrenos más grandes?",
+    "query_file": "Q074.rq"
+  },
+  {
+    "Question NL": "¿Cuál es la delegación más cara de la plata?",
+    "query_file": "Q075.rq"
+  },
+  {
+    "Question NL": "Entre 2023 y 2025, ¿en qué año hubo más inmuebles en oferta?",
+    "query_file": "Q076.rq"
+  },
+  {
+    "Question NL": "¿Cuánto sale una casa de 4 habitaciones en un barrio cerrado y en un barrio abierto en City Bell?",
+    "query_file": "Q077.rq"
+  },
+  {
+    "Question NL": "¿Cómo se distribuye la oferta inmobiliaria reciente de La Plata por tipo de inmueble y qué superficie, cantidad de habitaciones y antigüedad promedio presenta cada tipo?",
+    "query_file": "Q078.rq"
+  },
+  {
+    "Question NL": "¿Hay más inmuebles publicados ahora que en 2023?",
+    "query_file": "Q079.rq"
+  },
+  {
+    "Question NL": "¿Cuál es el producto inmobiliario típico de La Plata?",
+    "query_file": "Q080.rq"
+  },
+  {
+    "Question NL": "¿Cuál es la antigüedad promedio de los departamentos de La PLata?",
+    "query_file": "Q081.rq"
+  },
+  {
+    "Question NL": "¿Cuánto sale un departamento en preventa en La Plata?",
+    "query_file": "Q082.rq"
+  },
+  {
+    "Question NL": "¿Cuál es la diferencia de precio por m2 de un departamento de 2 habitaciones en preventa y uno con 10 años de antiguedad?",
+    "query_file": "Q083.rq"
+  },
+  {
+    "Question NL": "¿Sale lo mismo un departamento cerca de la estación de tren de La Plata que en el centro (punto de referencia: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT (-57.953439 -34.920528))?",
+    "query_file": "Q084.rq"
+  },
+  {
+    "Question NL": "¿Qué avisos publican inmuebles que están exactamente en el mismo lugar?",
+    "query_file": "Q085.rq"
+  },
+  {
+    "Question NL": "¿Cuáles son las 3 localidades más ofertadas de La Plata?",
+    "query_file": "Q086.rq"
+  },
+  {
+    "Question NL": "¿Donde hay departamentos en La Plata?",
+    "query_file": "Q087.rq"
+  },
+  {
+    "Question NL": "¿Hay inmuebles que hayan salido del flujo y luego reaparecieron?",
+    "query_file": "Q088.rq"
+  },
+  {
+    "Question NL": "¿Donde hay inmuebles con pileta?",
+    "query_file": "Q089.rq"
+  },
+  {
+    "Question NL": "¿Cuáles son los inmuebles que están en el flujo?",
+    "query_file": "Q090.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles actualizaron su precio el ultimo mes?",
+    "query_file": "Q091.rq"
+  },
+  {
+    "Question NL": "¿Hay épocas del año donde se publiquen más avisos que en otras?",
+    "query_file": "Q092.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles que hayan salido del flujo y luego reaparecieron siguen activos?",
+    "query_file": "Q093.rq"
+  },
+  {
+    "Question NL": "¿Qué barrios populares crecieron en los últimos 3 años?",
+    "query_file": "Q094.rq"
+  },
+  {
+    "Question NL": "¿Cuál es el producto inmobiliario típico de los barrios populares?",
+    "query_file": "Q095.rq"
+  },
+  {
+    "Question NL": "¿Cuál es el producto inmobiliario típico del casco urbano platense?",
+    "query_file": "Q096.rq"
+  },
+  {
+    "Question NL": "El producto inmobiliario típico del casco urbano platense, ¿es el mismo ahora que hace 2 años?",
+    "query_file": "Q097.rq"
+  },
+  {
+    "Question NL": "¿Qué inmuebles tienen un precio distinto al que tenían hace 1 año?",
+    "query_file": "Q098.rq"
+  },
+  {
+    "Question NL": "¿Qué barrios hay cercanos a vías ferroviarias?",
+    "query_file": "Q099.rq"
+  },
+  {
+    "Question NL": "¿Cuál es el tiempo promedio de publicación de los terrenos, teniendo en cuenta los últimos dos años?",
+    "query_file": "Q100.rq"
+  }
+]

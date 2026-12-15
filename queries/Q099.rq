@@ -1,0 +1,22 @@
+SELECT DISTINCT ?barrio ?polygonBarrio ?polygonVia WHERE {
+
+    {
+        ?barrio a ter:Neighborhood ;
+        geo:hasGeometry/geo:asWKT ?polygonBarrio .
+    }
+
+    {
+        ?vias a rail:RailwayLine ;
+        geo:hasGeometry/geo:asWKT ?polygonVia .
+    }
+
+    FILTER(
+        geof:distance(
+            ?polygonBarrio,
+            ?polygonVia,
+            <http://www.opengis.net/def/uom/OGC/1.0/metre>
+        ) <= 1000
+    )
+
+
+}

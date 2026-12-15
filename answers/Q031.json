@@ -1,0 +1,77 @@
+{
+  "head": {
+    "vars": [
+      "city",
+      "avgNear",
+      "avgOther",
+      "nearPlotsAreMoreExpensive"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "city": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "avgNear": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "96.466255"
+        },
+        "avgOther": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "61.665974"
+        },
+        "nearPlotsAreMoreExpensive": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      },
+      {
+        "city": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "avgNear": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "96.466255"
+        },
+        "avgOther": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "61.665974"
+        },
+        "nearPlotsAreMoreExpensive": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      },
+      {
+        "city": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "avgNear": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "96.466255"
+        },
+        "avgOther": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "61.665974"
+        },
+        "nearPlotsAreMoreExpensive": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  }
+}

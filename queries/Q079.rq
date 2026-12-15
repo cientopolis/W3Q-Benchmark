@@ -1,0 +1,44 @@
+SELECT
+    (?nowCount > ?count2023 AS ?moreRealEstateNow)
+    (?nowCount - ?count2023 AS ?diff)
+    ?nowCount
+    ?count2023
+WHERE {
+    {
+        SELECT (COUNT(DISTINCT ?realEstate) AS ?nowCount)
+        WHERE {
+            {
+                ?realEstate io:hasRealEstateFeature ?activityFeature .
+            }
+            UNION
+            {
+                ?listing sioc:about ?realEstate ;
+                         io:hasListingFeature ?activityFeature .
+            }
+
+            ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) && ?activityTs <= ?now)
+        }
+    }
+
+    {
+        SELECT (COUNT(DISTINCT ?realEstate) AS ?count2023)
+        WHERE {
+            {
+                ?realEstate io:hasRealEstateFeature ?activityFeature .
+            }
+            UNION
+            {
+                ?listing sioc:about ?realEstate ;
+                         io:hasListingFeature ?activityFeature .
+            }
+
+            ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+            FILTER(
+                ?activityTs >= "2023-01-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                ?activityTs < "2024-01-01T00:00:00-03:00"^^xsd:dateTimeStamp
+            )
+        }
+    }
+}

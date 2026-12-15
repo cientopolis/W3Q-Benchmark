@@ -1,0 +1,64 @@
+SELECT ?type ?roomRange ?ageRange ?surfaceRange (COUNT(DISTINCT ?re) AS ?count)
+WHERE {
+
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?barrio a ter:PopularNeighborhood ;
+             geo:hasGeometry/geo:asWKT ?polygon .
+
+
+    VALUES ?type { io:Apartment io:House io:Land io:Store io:CondominiumUnit }
+    ?re a ?type .
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?re .
+
+    ?re rec:includes ?space ;
+        rec:includes ?building ;
+        io:hasRealEstateFeature ?surfaceFeature .
+
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+    FILTER(geof:sfWithin(?wkt, ?polygon))
+
+    ?building pronto:has_number_of_rooms ?rooms .
+    BIND(IF(?rooms = 1, "1", IF(?rooms = 2, "2", "3 o más")) AS ?roomRange)
+
+    ?re io:hasRealEstateFeature ?ageFeature .
+    ?ageFeature a io:PropertyAge ;
+                io:hasLiteralValue ?age .
+    BIND(
+        IF(?age <= 5, "0-5",
+            IF(?age <= 10, "6-10",
+                IF(?age <= 20, "11-20", "20+")))
+        AS ?ageRange
+    )
+
+    ?surfaceFeature a io:TotalSurface ;
+                    io:hasSurfaceValue/gr:hasValue ?surface .
+
+    BIND(
+        IF(?surface < 50, "<50 m²",
+            IF(?surface < 100, "50-99 m²",
+                IF(?surface < 150, "100-149 m²",
+                    IF(?surface < 200, "150-199 m²",
+                        "200+ m²"))))
+        AS ?surfaceRange
+    )
+
+    FILTER EXISTS {
+        {
+            ?re io:hasRealEstateFeature ?f .
+        }
+        UNION {
+            ?listing sioc:about ?re ;
+                     io:hasListingFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+}
+GROUP BY ?type ?roomRange ?ageRange ?surfaceRange
+ORDER BY DESC(?count)
+LIMIT 1

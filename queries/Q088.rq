@@ -1,0 +1,57 @@
+SELECT DISTINCT ?re ?lastSeen ?reappeared ?gapDays
+WHERE {
+
+  ?re a rec:RealEstate .
+
+  {
+    ?re io:hasRealEstateFeature ?f1 .
+  }
+  UNION
+  {
+    ?listing1 sioc:about ?re ;
+              io:hasListingFeature ?f1 .
+  }
+
+  ?f1 io:hasTime/time:inXSDDateTimeStamp ?lastSeen .
+
+  {
+    ?re io:hasRealEstateFeature ?f2 .
+  }
+  UNION
+  {
+    ?listing2 sioc:about ?re ;
+              io:hasListingFeature ?f2 .
+  }
+
+  ?f2 io:hasTime/time:inXSDDateTimeStamp ?reappeared .
+
+  FILTER(?reappeared > ?lastSeen)
+
+  FILTER NOT EXISTS {
+
+    {
+      ?re io:hasRealEstateFeature ?fMiddle .
+    }
+    UNION
+    {
+      ?listingMiddle sioc:about ?re ;
+                     io:hasListingFeature ?fMiddle .
+    }
+
+    ?fMiddle io:hasTime/time:inXSDDateTimeStamp ?middleTs .
+
+    FILTER(
+      ?middleTs > ?lastSeen &&
+      ?middleTs < ?reappeared
+    )
+  }
+
+  BIND(
+    ofn:secondsBetween(?lastSeen, ?reappeared) / 86400
+    AS ?gapDays
+  )
+
+  FILTER(?reappeared - ?lastSeen >= "P3M"^^xsd:duration)
+
+}
+ORDER BY DESC(?gapDays)

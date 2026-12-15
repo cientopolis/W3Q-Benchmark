@@ -1,0 +1,45 @@
+{
+  "head": {
+    "vars": [
+      "type",
+      "averageDaysInFlow"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "averageDaysInFlow": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "619.818181818181818181818182"
+        }
+      },
+      {
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "averageDaysInFlow": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "445"
+        }
+      },
+      {
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "averageDaysInFlow": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "407.380952380952380952380952"
+        }
+      }
+    ]
+  }
+}

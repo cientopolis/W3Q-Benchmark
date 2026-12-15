@@ -1,0 +1,45 @@
+SELECT DISTINCT ?wkt ?re
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?re a rec:RealEstate ;
+    rec:includes ?space .
+
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+
+    FILTER EXISTS {
+
+        {
+            ?re a rec:RealEstate .
+            ?re io:hasRealEstateFeature ?f2 .
+
+        } UNION {
+            ?listing sioc:about ?re ;
+            io:hasListingFeature ?f2 .
+        }
+
+        ?f2 io:hasTime/time:inXSDDateTimeStamp ?ts2 .
+        FILTER(?ts2 >= (?now - "P3M"^^xsd:duration) && ?ts2 <= ?now)
+    }
+
+
+    FILTER NOT EXISTS {
+
+        {
+            ?re a rec:RealEstate .
+            ?re io:hasRealEstateFeature ?f1 .
+        } UNION {
+            ?listing1 sioc:about ?re ;
+            io:hasListingFeature ?f1 .
+        }
+
+        ?f1 io:hasTime/time:inXSDDateTimeStamp ?ts1 .
+
+        FILTER(
+
+            ?ts1 <  ?now - "P3M"^^xsd:duration
+        )
+    }
+
+}

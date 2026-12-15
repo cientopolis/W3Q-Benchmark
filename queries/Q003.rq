@@ -1,0 +1,152 @@
+SELECT
+    ?priceVillaElvira
+    ?priceCityBell
+    (?priceVillaElvira - ?priceCityBell AS ?difference)
+WHERE {
+
+    {
+        SELECT (AVG(?price / ?surface) AS ?priceVillaElvira)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+
+            ?realEstate a io:Land ;
+                        rec:includes ?space .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            ter:Localidad_773_Villa_Elvira
+                geo:hasGeometry/geo:asWKT ?polygon .
+
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+
+            FILTER EXISTS {
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+                UNION {
+                    ?listing io:hasListingFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                WHERE {
+
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+                    ?listing io:hasListingFeature ?priceFeature .
+
+                    ?priceFeature a io:BasePrice ;
+                                  io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+
+                    FILTER(?priceTimestamp >= (?now - "P3M"^^xsd:duration) && ?priceTimestamp <= ?now)
+
+                }
+                GROUP BY ?listing
+            }
+
+            ?listing io:hasListingFeature ?latestPriceFeature .
+
+            ?latestPriceFeature
+                a io:BasePrice ;
+                io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                io:hasPriceValue ?priceSpec .
+
+            ?priceSpec
+                a gr:UnitPriceSpecification ;
+                gr:hasCurrency "USD" ;
+                gr:hasCurrencyValue ?price .
+
+            ?realEstate io:hasRealEstateFeature ?surfaceFeature .
+
+            ?surfaceFeature
+                a io:TotalSurface ;
+                io:hasSurfaceValue ?surfaceSpec .
+
+            ?surfaceSpec
+                a pronto:SizeSpecification ;
+                gr:hasValue ?surface .
+        }
+    }
+
+    {
+        SELECT (AVG(?price / ?surface) AS ?priceCityBell)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+
+            ?realEstate a io:Land ;
+                        rec:includes ?space .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            ter:Localidad_765_City_Bell
+                geo:hasGeometry/geo:asWKT ?polygon .
+
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+
+            FILTER EXISTS {
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+                UNION {
+                    ?listing io:hasListingFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                WHERE {
+
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+                    ?listing io:hasListingFeature ?priceFeature .
+
+                    ?priceFeature a io:BasePrice ;
+                                  io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+
+                    FILTER(?priceTimestamp >= (?now - "P3M"^^xsd:duration) && ?priceTimestamp <= ?now)
+
+                }
+                GROUP BY ?listing
+            }
+
+            ?listing io:hasListingFeature ?latestPriceFeature .
+
+            ?latestPriceFeature
+                a io:BasePrice ;
+                io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                io:hasPriceValue ?priceSpec .
+
+            ?priceSpec
+                a gr:UnitPriceSpecification ;
+                gr:hasCurrency "USD" ;
+                gr:hasCurrencyValue ?price .
+
+            ?realEstate io:hasRealEstateFeature ?surfaceFeature .
+
+            ?surfaceFeature
+                a io:TotalSurface ;
+                io:hasSurfaceValue ?surfaceSpec .
+
+            ?surfaceSpec
+                a pronto:SizeSpecification ;
+                gr:hasValue ?surface .
+        }
+    }
+}

@@ -1,0 +1,36 @@
+{
+  "head": {
+    "vars": [
+      "type",
+      "typeLabel",
+      "avgBefore",
+      "avgAfter",
+      "avgChange"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "avgBefore": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "avgAfter": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "avgChange": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9.375"
+        }
+      }
+    ]
+  }
+}

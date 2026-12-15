@@ -1,0 +1,402 @@
+[
+  {
+    "Question NL": "How much was a house in Berisso worth one year ago?",
+    "query_file": "Q001.rq"
+  },
+  {
+    "Question NL": "What is the price per square meter, in US dollars, of plots of land in La Plata?",
+    "query_file": "Q002.rq"
+  },
+  {
+    "Question NL": "What is the price difference per square meter between plots of land in Villa Elvira (La Plata) and City Bell (La Plata)?",
+    "query_file": "Q003.rq"
+  },
+  {
+    "Question NL": "What is the average price of apartments located less than 5 km from the National University of La Plata (reference polygon: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.92902 -34.897688, -57.945414 -34.90698, -57.930307 -34.919156, -57.913313 -34.907472, -57.92902 -34.897688)))?",
+    "query_file": "Q004.rq"
+  },
+  {
+    "Question NL": "How did the supply of properties around the Faculty of Humanities (reference area: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))) change from its construction in February 2014 to the present?",
+    "query_file": "Q005.rq"
+  },
+  {
+    "Question NL": "How has the stock of properties on offer changed over the last three months?",
+    "query_file": "Q006.rq"
+  },
+  {
+    "Question NL": "How much does a plot of land near Arroyo El Pescado in Villa Garibaldi (reference polygon: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.827143 -35.007034, -57.826799 -35.005135, -57.830748 -35.003448, -57.835726 -35.000425, -57.838129 -35.001058, -57.838472 -35.002253, -57.836069 -35.004924, -57.836584 -35.005768, -57.83976 -35.004362, -57.841047 -35.004854, -57.842678 -35.00633, -57.848085 -35.006049, -57.84963 -35.007104, -57.849373 -35.009705, -57.84903 -35.0109, -57.848085 -35.012587, -57.848686 -35.014063, -57.849459 -35.014907, -57.849373 -35.016032, -57.850746 -35.016735, -57.851347 -35.017648, -57.85375 -35.017719, -57.855639 -35.016946, -57.858471 -35.015961, -57.861904 -35.016735, -57.857012 -35.020038, -57.854094 -35.022288, -57.85169 -35.020038, -57.849201 -35.019898, -57.843021 -35.016524, -57.840361 -35.010478, -57.839159 -35.009986, -57.836241 -35.009635, -57.83461 -35.009705, -57.831606 -35.00858, -57.831434 -35.007666, -57.829546 -35.007877, -57.829289 -35.008932, -57.8274 -35.010056, -57.825512 -35.009072, -57.825512 -35.006752, -57.827143 -35.007034)))?",
+    "query_file": "Q007.rq"
+  },
+  {
+    "Question NL": "How have apartment prices in La Plata changed over the last three months?",
+    "query_file": "Q008.rq"
+  },
+  {
+    "Question NL": "In which month of 2025 were properties cheapest in La Plata?",
+    "query_file": "Q009.rq"
+  },
+  {
+    "Question NL": "Are apartments cheaper in Berisso than in La Plata?",
+    "query_file": "Q010.rq"
+  },
+  {
+    "Question NL": "Where in La Plata are there newly built apartments?",
+    "query_file": "Q011.rq"
+  },
+  {
+    "Question NL": "What is the price-per-square-meter difference between newly built and used apartments in the Meridiano V neighborhood (reference polygon: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941809 -34.932351, -57.950563 -34.93988, -57.942967 -34.94579, -57.933226 -34.936995, -57.938461 -34.933195, -57.939491 -34.934145, -57.941809 -34.932351)))?",
+    "query_file": "Q012.rq"
+  },
+  {
+    "Question NL": "What is the price per square meter, in US dollars, of plots in gated neighborhoods or country clubs in La Plata?",
+    "query_file": "Q013.rq"
+  },
+  {
+    "Question NL": "Where are the plots in La Plata that are deeded as undivided shares located?",
+    "query_file": "Q014.rq"
+  },
+  {
+    "Question NL": "How did the price per square meter, in US dollars, of plots in gated developments (country clubs and gated neighborhoods) evolve from February 2025 to February 2026 in Greater La Plata?",
+    "query_file": "Q015.rq"
+  },
+  {
+    "Question NL": "In La Plata, are two-room apartments more expensive than two-room houses?",
+    "query_file": "Q016.rq"
+  },
+  {
+    "Question NL": "What is the average price per square meter, in US dollars, of a plot between 300 and 500 m2 within a 500-meter radius of the intersection of Calle 659 and Calle 11 in Parque Sicardi (reference point: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT (-57.856544 -34.9916103))?",
+    "query_file": "Q017.rq"
+  },
+  {
+    "Question NL": "What is the average price per square meter, in US dollars, of a used apartment in La Plata that is 30 to 40 years old, has two bedrooms, and is inside the polygon bounded by Avenues 38, 7, 13, and 32 (reference polygon: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.968545 -34.900609, -57.975368 -34.906276, -57.96833 -34.911273, -57.961807 -34.905572, -57.968545 -34.900609)))?",
+    "query_file": "Q018.rq"
+  },
+  {
+    "Question NL": "How did average property prices change between the period associated with the October 2024 tax amnesty and the same period one year later?",
+    "query_file": "Q019.rq"
+  },
+  {
+    "Question NL": "In downtown Los Hornos (defined by the polygon <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.973481 -34.949876, -57.966465 -34.954888, -57.965499 -34.954114, -57.972408 -34.948996, -57.973481 -34.949876))), are pre-sale apartments cheaper per square meter than the other apartments?",
+    "query_file": "Q020.rq"
+  },
+  {
+    "Question NL": "In which localities of the La Plata district does each real estate agency have a notable supply of active listings, considering agencies with at least 10 listings active in the last three months?",
+    "query_file": "Q021.rq"
+  },
+  {
+    "Question NL": "At what time of year are more listings published?",
+    "query_file": "Q022.rq"
+  },
+  {
+    "Question NL": "Which city in Buenos Aires Province has the most properties for sale?",
+    "query_file": "Q023.rq"
+  },
+  {
+    "Question NL": "Which properties were there three months ago within a 150-meter radius of the point POINT(-57.935726 -34.923507)?",
+    "query_file": "Q024.rq"
+  },
+  {
+    "Question NL": "Which properties had changes in their asking prices over the last six months?",
+    "query_file": "Q025.rq"
+  },
+  {
+    "Question NL": "What were property prices during the quarter before and the quarter after the December 12, 2023 devaluation of the official exchange rate?",
+    "query_file": "Q026.rq"
+  },
+  {
+    "Question NL": "In La Plata, are properties that left the offer flow in the last three months and remained for more than a year more expensive than properties of the same type that remained for less than a year?",
+    "query_file": "Q027.rq"
+  },
+  {
+    "Question NL": "In which localities of La Plata did at least five new properties appear in the last three months?",
+    "query_file": "Q028.rq"
+  },
+  {
+    "Question NL": "Which real estate agencies have at least five active listings whose latest recorded price in US dollars is lower than the first?",
+    "query_file": "Q029.rq"
+  },
+  {
+    "Question NL": "In which month of the year were properties most expensive in La Plata over the last two years?",
+    "query_file": "Q030.rq"
+  },
+  {
+    "Question NL": "Are plots of land near railway lines more expensive per square meter than other plots in the same administrative district (partido)?",
+    "query_file": "Q031.rq"
+  },
+  {
+    "Question NL": "In which neighborhoods did average prices fall and then rebound over the last nine months?",
+    "query_file": "Q032.rq"
+  },
+  {
+    "Question NL": "Which localities of La Plata contain more than 10 properties?",
+    "query_file": "Q033.rq"
+  },
+  {
+    "Question NL": "In the listing advertising property :real_estate_site2_A1245132811, do the reported coordinates match the geocoded address POINT(-57.9364690 -34.9227906)?",
+    "query_file": "Q034.rq"
+  },
+  {
+    "Question NL": "Which active listings have asking prices that deviate from the mean for their property type by more than one standard deviation?",
+    "query_file": "Q035.rq"
+  },
+  {
+    "Question NL": "Which properties show inconsistencies between their geographic coordinates and the city recorded for them?",
+    "query_file": "Q036.rq"
+  },
+  {
+    "Question NL": "At which locations are there concentrations of more than 5 properties appearing in the listing history?",
+    "query_file": "Q037.rq"
+  },
+  {
+    "Question NL": "Which places have no sample coverage?",
+    "query_file": "Q038.rq"
+  },
+  {
+    "Question NL": "Where do offers appear that were not present in the previous observation?",
+    "query_file": "Q039.rq"
+  },
+  {
+    "Question NL": "For each property with currently active listings, did its average USD asking price go up or down over the last three months, comparing the first and last price quote for each listing?",
+    "query_file": "Q040.rq"
+  },
+  {
+    "Question NL": "How are the listings historically published by each real estate agency distributed by locality and property type?",
+    "query_file": "Q041.rq"
+  },
+  {
+    "Question NL": "Did the number of properties on offer in each property type change between the first and second halves of 2025?",
+    "query_file": "Q042.rq"
+  },
+  {
+    "Question NL": "Are there periods when the number of properties peaks above the rest of the year?",
+    "query_file": "Q043.rq"
+  },
+  {
+    "Question NL": "Which property type does the Deanna Watts real estate agency offer most often?",
+    "query_file": "Q044.rq"
+  },
+  {
+    "Question NL": "On which websites have listings for more than ten properties in La Plata been published?",
+    "query_file": "Q045.rq"
+  },
+  {
+    "Question NL": "In La Plata, where do properties with incorrectly recorded coordinates cluster (the 'black hole'), using a 50-meter radius?",
+    "query_file": "Q046.rq"
+  },
+  {
+    "Question NL": "Which real estate agencies have the most active properties in La Plata?",
+    "query_file": "Q047.rq"
+  },
+  {
+    "Question NL": "Which listings are mislocated, based on their geographic coordinates and the reported city?",
+    "query_file": "Q048.rq"
+  },
+  {
+    "Question NL": "Which gated neighborhoods in La Plata have the most registered properties?",
+    "query_file": "Q049.rq"
+  },
+  {
+    "Question NL": "Where are there more properties for sale, Berisso or Ensenada?",
+    "query_file": "Q050.rq"
+  },
+  {
+    "Question NL": "Which websites have the most property listings?",
+    "query_file": "Q051.rq"
+  },
+  {
+    "Question NL": "Which properties currently have listings published on more than one website?",
+    "query_file": "Q052.rq"
+  },
+  {
+    "Question NL": "Which property type had the greatest percentage change in average price when comparing September 10 to December 9, 2023, before the change of government, with the same period in 2024?",
+    "query_file": "Q053.rq"
+  },
+  {
+    "Question NL": "In which localities did the number of properties on offer increase the most compared with the same period a year earlier?",
+    "query_file": "Q054.rq"
+  },
+  {
+    "Question NL": "Which properties have a surface area that deviates from the mean for their property type and surface-area category by more than one standard deviation?",
+    "query_file": "Q055.rq"
+  },
+  {
+    "Question NL": "What percentage of active properties in each locality have an incomplete address?",
+    "query_file": "Q056.rq"
+  },
+  {
+    "Question NL": "Which properties have invalid coordinates?",
+    "query_file": "Q057.rq"
+  },
+  {
+    "Question NL": "Which properties have been in the offer flow for more than six months?",
+    "query_file": "Q058.rq"
+  },
+  {
+    "Question NL": "Which property types have an average time in the offer flow of more than six months?",
+    "query_file": "Q059.rq"
+  },
+  {
+    "Question NL": "Which properties within 1 km of the intersection of Avenues 1 and 50 (reference point: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.943570 -34.909167)) match the most frequent real estate profile, defined by property type, room-count category (1 room, 2 rooms, or 3 or more rooms), age range, and total-area range?",
+    "query_file": "Q060.rq"
+  },
+  {
+    "Question NL": "What listings do the different agencies have, and where are the properties located?",
+    "query_file": "Q061.rq"
+  },
+  {
+    "Question NL": "On average, how long did properties in La Plata take to leave the offer flow during the last year?",
+    "query_file": "Q062.rq"
+  },
+  {
+    "Question NL": "In La Plata, are more houses or apartments sold?",
+    "query_file": "Q063.rq"
+  },
+  {
+    "Question NL": "In the records for properties located in popular neighborhoods, which property type appears most often?",
+    "query_file": "Q064.rq"
+  },
+  {
+    "Question NL": "What is the average area of plots in the popular neighborhoods of La Plata?",
+    "query_file": "Q065.rq"
+  },
+  {
+    "Question NL": "Are plots in popular neighborhoods regular?",
+    "query_file": "Q066.rq"
+  },
+  {
+    "Question NL": "Are houses with swimming pools in City Bell and Gonnet more expensive than apartments 500 meters from the Cathedral of La Plata (reference point: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932))?",
+    "query_file": "Q067.rq"
+  },
+  {
+    "Question NL": "Which property types that left the offer flow in the last three months have an average time in the flow of more than a year?",
+    "query_file": "Q068.rq"
+  },
+  {
+    "Question NL": "Where is City Bell located?",
+    "query_file": "Q069.rq"
+  },
+  {
+    "Question NL": "In which districts of La Plata did more than five properties appear in 2026?",
+    "query_file": "Q070.rq"
+  },
+  {
+    "Question NL": "In districts with fewer than 50 properties, how much does a plot of land cost, and what is its average area in square meters?",
+    "query_file": "Q071.rq"
+  },
+  {
+    "Question NL": "Which property types left the offer flow most quickly in La Plata last year, on average?",
+    "query_file": "Q072.rq"
+  },
+  {
+    "Question NL": "How do average apartment prices compare across three zones around La Plata's central point (reference point: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932)): up to 300 m, from 300 m to 1 km, and from 1 to 3 km?",
+    "query_file": "Q073.rq"
+  },
+  {
+    "Question NL": "Which locality has the largest plots on offer?",
+    "query_file": "Q074.rq"
+  },
+  {
+    "Question NL": "Which district in La Plata is the most expensive?",
+    "query_file": "Q075.rq"
+  },
+  {
+    "Question NL": "Between 2023 and 2025, in which year were more properties on offer?",
+    "query_file": "Q076.rq"
+  },
+  {
+    "Question NL": "How much does a four-room house cost in a gated neighborhood and in an open neighborhood in City Bell?",
+    "query_file": "Q077.rq"
+  },
+  {
+    "Question NL": "How is La Plata's recent property supply distributed by property type, and what are the average area, number of rooms, and age for each type?",
+    "query_file": "Q078.rq"
+  },
+  {
+    "Question NL": "Are more properties listed now than in 2023?",
+    "query_file": "Q079.rq"
+  },
+  {
+    "Question NL": "What is the typical real estate product in La Plata?",
+    "query_file": "Q080.rq"
+  },
+  {
+    "Question NL": "What is the average age of apartments in La Plata?",
+    "query_file": "Q081.rq"
+  },
+  {
+    "Question NL": "How much does an off-plan apartment in La Plata cost?",
+    "query_file": "Q082.rq"
+  },
+  {
+    "Question NL": "What is the price-per-square-meter difference between an off-plan two-bedroom apartment and one that is 10 years old?",
+    "query_file": "Q083.rq"
+  },
+  {
+    "Question NL": "Does an apartment near La Plata railway station cost the same as one in the city center (reference point: <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT (-57.953439 -34.920528))?",
+    "query_file": "Q084.rq"
+  },
+  {
+    "Question NL": "Which listings advertise properties located in exactly the same place?",
+    "query_file": "Q085.rq"
+  },
+  {
+    "Question NL": "Which three localities in La Plata have the most properties on offer?",
+    "query_file": "Q086.rq"
+  },
+  {
+    "Question NL": "Where in La Plata are there apartments?",
+    "query_file": "Q087.rq"
+  },
+  {
+    "Question NL": "Are there properties that left the offer flow and later reappeared?",
+    "query_file": "Q088.rq"
+  },
+  {
+    "Question NL": "Where are there properties with swimming pools?",
+    "query_file": "Q089.rq"
+  },
+  {
+    "Question NL": "Which properties are in the offer flow?",
+    "query_file": "Q090.rq"
+  },
+  {
+    "Question NL": "Which properties had their prices updated in the last month?",
+    "query_file": "Q091.rq"
+  },
+  {
+    "Question NL": "Are there times of year when more listings are published than at other times?",
+    "query_file": "Q092.rq"
+  },
+  {
+    "Question NL": "Which properties that left the offer flow and later reappeared are still active?",
+    "query_file": "Q093.rq"
+  },
+  {
+    "Question NL": "Which popular neighborhoods saw an increase in the number of properties over the last three years?",
+    "query_file": "Q094.rq"
+  },
+  {
+    "Question NL": "What is the typical real estate product in popular neighborhoods?",
+    "query_file": "Q095.rq"
+  },
+  {
+    "Question NL": "What is the typical real estate product in La Plata's urban core?",
+    "query_file": "Q096.rq"
+  },
+  {
+    "Question NL": "Is the typical real estate product in La Plata's urban core the same now as it was two years ago?",
+    "query_file": "Q097.rq"
+  },
+  {
+    "Question NL": "Which properties have a different price from the one they had a year ago?",
+    "query_file": "Q098.rq"
+  },
+  {
+    "Question NL": "Which neighborhoods are near railway lines?",
+    "query_file": "Q099.rq"
+  },
+  {
+    "Question NL": "What is the average listing duration of plots of land over the last two years?",
+    "query_file": "Q100.rq"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "place",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "place": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata"
+        },
+        "count": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "11"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "head": {
+    "vars": [
+      "avgPreventa",
+      "avgUsado",
+      "diffPerM2",
+      "preSaleAreCheaper"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "avgPreventa": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1022.7273"
+        },
+        "avgUsado": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1538.4615"
+        },
+        "diffPerM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "-515.73425"
+        },
+        "preSaleAreCheaper": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  }
+}

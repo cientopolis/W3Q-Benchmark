@@ -1,0 +1,61 @@
+{
+  "head": {
+    "vars": [
+      "gatedNeighborhood",
+      "neighborhoodName",
+      "realEstateCount"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "gatedNeighborhood": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#BarrioCerrado_1972022_Grand_Bell"
+        },
+        "neighborhoodName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Grand Bell"
+        },
+        "realEstateCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        }
+      },
+      {
+        "gatedNeighborhood": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#BarrioCerrado_27464091_Club_de_Campo_Los_Ceibos"
+        },
+        "neighborhoodName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Club de Campo \"Los Ceibos\""
+        },
+        "realEstateCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "gatedNeighborhood": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#BarrioCerrado_35543243_Las_Munecas_II"
+        },
+        "neighborhoodName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Las Muñecas II"
+        },
+        "realEstateCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      }
+    ]
+  }
+}

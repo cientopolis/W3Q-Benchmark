@@ -1,0 +1,129 @@
+SELECT ?city ?avgNear ?avgOther (?avgNear > ?avgOther AS ?nearPlotsAreMoreExpensive)
+WHERE {
+    {
+        SELECT ?city (AVG(?price / ?surface) AS ?avgNear)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+            ?realEstate a io:Land ;
+                        rec:includes ?space ;
+                        io:hasRealEstateFeature ?surfaceFeature .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            ?city a ter:Department ;
+                  geo:hasGeometry/geo:asWKT ?cityPolygon .
+            FILTER(geof:sfWithin(?wkt, ?cityPolygon))
+
+            FILTER EXISTS {
+                { ?realEstate io:hasRealEstateFeature ?activityFeature . }
+                UNION
+                { ?listing io:hasListingFeature ?activityFeature . }
+                ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+                FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) &&
+                       ?activityTs <= ?now)
+            }
+
+            {
+                SELECT ?realEstate (MIN(?d) AS ?dist)
+                WHERE {
+                    ?realEstate rec:includes ?space2 .
+                    ?space2 geo:hasGeometry/geo:asWKT ?wkt2 .
+                    ?via a rail:RailwayLine ;
+                         geo:hasGeometry/geo:asWKT ?railway .
+                    BIND(geof:distance(?wkt2, ?railway, uom:metre) AS ?d)
+                }
+                GROUP BY ?realEstate
+            }
+            FILTER(?dist <= 1000)
+
+            {
+                SELECT ?listing (MAX(?priceTs) AS ?lastPriceTs)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    ?listing io:hasListingFeature ?pf .
+                    ?pf a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?priceTs .
+                    FILTER(?priceTs >= (?now - "P3M"^^xsd:duration) &&
+                           ?priceTs <= ?now)
+                }
+                GROUP BY ?listing
+            }
+            ?listing io:hasListingFeature ?priceFeature .
+            ?priceFeature a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?lastPriceTs ;
+                          io:hasPriceValue ?priceSpec .
+            ?priceSpec gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?price .
+            ?surfaceFeature a io:TotalSurface ;
+                            io:hasSurfaceValue ?surfaceSpec .
+            ?surfaceSpec gr:hasValue ?surface .
+        }
+        GROUP BY ?city
+    }
+
+    {
+        SELECT ?city (AVG(?price / ?surface) AS ?avgOther)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+            ?realEstate a io:Land ;
+                        rec:includes ?space ;
+                        io:hasRealEstateFeature ?surfaceFeature .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            ?city a ter:Department ;
+                  geo:hasGeometry/geo:asWKT ?cityPolygon .
+            FILTER(geof:sfWithin(?wkt, ?cityPolygon))
+
+            FILTER EXISTS {
+                { ?realEstate io:hasRealEstateFeature ?activityFeature . }
+                UNION
+                { ?listing io:hasListingFeature ?activityFeature . }
+                ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+                FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) &&
+                       ?activityTs <= ?now)
+            }
+
+            {
+                SELECT ?realEstate (MIN(?d) AS ?dist)
+                WHERE {
+                    ?realEstate rec:includes ?space2 .
+                    ?space2 geo:hasGeometry/geo:asWKT ?wkt2 .
+                    ?via a rail:RailwayLine ;
+                         geo:hasGeometry/geo:asWKT ?railway .
+                    BIND(geof:distance(?wkt2, ?railway, uom:metre) AS ?d)
+                }
+                GROUP BY ?realEstate
+            }
+            FILTER(?dist > 1000)
+
+            {
+                SELECT ?listing (MAX(?priceTs) AS ?lastPriceTs)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    ?listing io:hasListingFeature ?pf .
+                    ?pf a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?priceTs .
+                    FILTER(?priceTs >= (?now - "P3M"^^xsd:duration) &&
+                           ?priceTs <= ?now)
+                }
+                GROUP BY ?listing
+            }
+            ?listing io:hasListingFeature ?priceFeature .
+            ?priceFeature a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?lastPriceTs ;
+                          io:hasPriceValue ?priceSpec .
+            ?priceSpec gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?price .
+            ?surfaceFeature a io:TotalSurface ;
+                            io:hasSurfaceValue ?surfaceSpec .
+            ?surfaceSpec gr:hasValue ?surface .
+        }
+        GROUP BY ?city
+    }
+}
+ORDER BY ?city

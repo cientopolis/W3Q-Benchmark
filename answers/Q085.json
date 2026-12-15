@@ -1,0 +1,92 @@
+{
+  "head": {
+    "vars": [
+      "l1",
+      "l2"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "l1": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52636900"
+        },
+        "l2": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1655265194"
+        }
+      },
+      {
+        "l1": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1655265194"
+        },
+        "l2": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52636900"
+        }
+      },
+      {
+        "l1": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1398824211"
+        },
+        "l2": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A897933909"
+        }
+      },
+      {
+        "l1": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1401309277"
+        },
+        "l2": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_47186970"
+        }
+      },
+      {
+        "l1": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_47186970"
+        },
+        "l2": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1401309277"
+        }
+      },
+      {
+        "l1": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A897933909"
+        },
+        "l2": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1398824211"
+        }
+      },
+      {
+        "l1": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360237432"
+        },
+        "l2": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360031980"
+        }
+      },
+      {
+        "l1": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360031980"
+        },
+        "l2": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360237432"
+        }
+      }
+    ]
+  }
+}

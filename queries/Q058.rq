@@ -1,0 +1,29 @@
+SELECT DISTINCT ?re
+    WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+      {
+        SELECT ?re (MIN(?ts) AS ?first) (MAX(?ts) AS ?last)
+        WHERE {
+
+          ?re a rec:RealEstate  .
+
+
+          {
+            ?re io:hasRealEstateFeature ?f .
+          }
+          UNION
+          {
+            ?listing sioc:about ?re ;
+                     io:hasListingFeature ?f .
+          }
+
+          ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+        }
+        GROUP BY ?re
+      }
+    FILTER(?last >= (?now - "P3M"^^xsd:duration) && ?last <= ?now)
+      BIND(?now - ?first AS ?duration)
+
+      FILTER(?duration > "P6M"^^xsd:duration)
+}

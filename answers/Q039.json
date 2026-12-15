@@ -1,0 +1,243 @@
+{
+  "head": {
+    "vars": [
+      "wkt",
+      "re"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9464667 -34.9428876)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1375914402"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9450788 -34.9368221)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1456716006"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.070396 -34.903935)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.95883 -34.92282)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401309277"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9389316 -34.9372075)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1275704602"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9443635 -34.9357695)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1159949234"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9363098 -34.9349218)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9461292 -34.9365807)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9664337 -34.9092315)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1198286680"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9657244 -34.9088792)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1366297189"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0747706 -34.8735835)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0270376 -34.8955556)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.082374 -34.8847339)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360186513"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0712266 -34.9058219)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9434242677 -34.9128035936)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9118749 -34.9038863)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360031980"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0753612518 -34.8918976543)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8575176 -34.9948685)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51838202"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8562584 -35.0009223)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364843133"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.967 -34.953)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_57057642"
+        }
+      },
+      {
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.963 -34.954)"
+        },
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_59631486"
+        }
+      }
+    ]
+  }
+}

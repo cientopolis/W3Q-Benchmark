@@ -1,0 +1,33 @@
+SELECT ?year ?month ?count
+WHERE {
+  {
+    SELECT ?year ?month (COUNT(DISTINCT ?realEstate) AS ?count)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?realEstate ;
+               dcterms:issued ?date .
+
+      BIND(YEAR(?date) AS ?year)
+      BIND(MONTH(?date) AS ?month)
+    }
+    GROUP BY ?year ?month
+  }
+  {
+    SELECT ?year (MAX(?count2) AS ?maxCount)
+    WHERE {
+      SELECT ?year ?month (COUNT(DISTINCT ?realEstate) AS ?count2)
+      WHERE {
+        ?listing a pronto:RealEstateListing ;
+                 sioc:about ?realEstate ;
+                 dcterms:issued ?date .
+
+        BIND(YEAR(?date) AS ?year)
+        BIND(MONTH(?date) AS ?month)
+      }
+      GROUP BY ?year ?month
+    }
+    GROUP BY ?year
+  }
+
+  FILTER(?count = ?maxCount)
+}

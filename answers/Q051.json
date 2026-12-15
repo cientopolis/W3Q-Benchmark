@@ -1,0 +1,45 @@
+{
+  "head": {
+    "vars": [
+      "site",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "site": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/pronto#site2"
+        },
+        "count": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "29"
+        }
+      },
+      {
+        "site": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/pronto#site3"
+        },
+        "count": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "13"
+        }
+      },
+      {
+        "site": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/pronto#site1"
+        },
+        "count": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        }
+      }
+    ]
+  }
+}

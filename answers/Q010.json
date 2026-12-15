@@ -1,0 +1,36 @@
+{
+  "head": {
+    "vars": [
+      "priceBerisso",
+      "priceLaPlata",
+      "difference",
+      "aptInBerissoAreCheaper"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "priceBerisso": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78500.0"
+        },
+        "priceLaPlata": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55756.0"
+        },
+        "difference": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "22744.0"
+        },
+        "aptInBerissoAreCheaper": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "false"
+        }
+      }
+    ]
+  }
+}

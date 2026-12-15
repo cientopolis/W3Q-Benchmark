@@ -1,0 +1,34 @@
+SELECT ?agent ?town (COUNT(DISTINCT ?listing) AS ?count)
+WHERE {
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:has_creator ?agent ;
+           sioc:about ?realEstate .
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+  FILTER EXISTS {
+      {
+        ?realEstate io:hasRealEstateFeature ?activityFeature .
+      }
+      UNION {
+        ?listing sioc:about ?realEstate ;
+                 io:hasListingFeature ?activityFeature .
+      }
+      ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTimestamp .
+      FILTER(?activityTimestamp >= (?now - "P3M"^^xsd:duration) && ?activityTimestamp <= ?now)
+  }
+  ?realEstate a rec:RealEstate ;
+                rec:includes ?space .
+  ?space geo:hasGeometry/geo:asWKT ?wkt .
+    
+  ?town a ter:Locality ;
+        rdfs:label ?townName ;
+        ter:locatedIn ter:Departamento_06441_La_Plata ;
+        geo:hasGeometry/geo:asWKT ?polygon .
+
+  FILTER(
+      geof:sfWithin(?wkt, ?polygon)
+  )
+
+}
+GROUP BY ?agent ?town
+having (COUNT(DISTINCT ?listing) >= 10)

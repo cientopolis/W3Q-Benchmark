@@ -1,0 +1,28 @@
+SELECT DISTINCT ?realEstate
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?realEstate ;
+           io:hasListingFeature ?priceFeature1, ?priceFeature2 .
+
+  ?priceFeature1 a io:BasePrice ;
+                 io:hasPriceValue ?priceSpec1 ;
+                 io:hasTime/time:inXSDDateTimeStamp ?ts1 .
+  ?priceSpec1 a gr:UnitPriceSpecification ;
+              gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?price1 .
+
+  ?priceFeature2 a io:BasePrice ;
+                 io:hasPriceValue ?priceSpec2 ;
+                 io:hasTime/time:inXSDDateTimeStamp ?ts2 .
+  ?priceSpec2 a gr:UnitPriceSpecification ;
+              gr:hasCurrency "USD" ;
+              gr:hasCurrencyValue ?price2 .
+
+  FILTER(
+    ?ts1 >= (?now - "P6M"^^xsd:duration) &&
+    ?ts2 <= ?now &&
+    ?ts1 < ?ts2 &&
+    ?price1 != ?price2
+  )
+}

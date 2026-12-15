@@ -1,0 +1,120 @@
+SELECT ?priceBerisso ?priceLaPlata (?priceBerisso - ?priceLaPlata AS ?difference) (?priceBerisso < ?priceLaPlata AS ?aptInBerissoAreCheaper) WHERE {
+    {
+        SELECT (AVG(?price) AS ?priceBerisso)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+            sioc:about ?realEstate .
+
+            ?realEstate a io:Apartment ;
+            rec:includes ?space .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            ter:Departamento_06098_Berisso geo:hasGeometry/geo:asWKT ?polygon .
+
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+
+            FILTER EXISTS {
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+                UNION {
+                    ?listing io:hasListingFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                WHERE {
+
+                    ?listing io:hasListingFeature ?priceFeature .
+
+                    ?priceFeature a io:BasePrice ;
+                    io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+                    FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+                }
+                GROUP BY ?listing
+            }
+
+            ?listing io:hasListingFeature ?latestPriceFeature .
+
+            ?latestPriceFeature
+                a io:BasePrice ;
+            io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+            io:hasPriceValue ?priceSpec .
+
+            ?priceSpec
+                a gr:UnitPriceSpecification ;
+            gr:hasCurrency "USD" ;
+            gr:hasCurrencyValue ?price .
+        }
+    }
+    {{
+            SELECT (AVG(?price) AS ?priceLaPlata)
+            WHERE {
+
+                BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+                ?listing a pronto:RealEstateListing ;
+                sioc:about ?realEstate .
+
+                ?realEstate a io:Apartment ;
+                rec:includes ?space .
+
+                ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+                ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+
+                FILTER(geof:sfWithin(?wkt, ?polygon))
+
+                FILTER EXISTS {
+                    {
+                        ?realEstate io:hasRealEstateFeature ?f .
+                    }
+                    UNION {
+                        ?listing io:hasListingFeature ?f .
+                    }
+
+                    ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                    FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+                }
+
+                {
+                    SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                    WHERE {
+
+                        ?listing io:hasListingFeature ?priceFeature .
+
+                        ?priceFeature a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+                        FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+                    }
+                    GROUP BY ?listing
+                }
+
+                ?listing io:hasListingFeature ?latestPriceFeature .
+
+                ?latestPriceFeature
+                    a io:BasePrice ;
+                io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                io:hasPriceValue ?priceSpec .
+
+                ?priceSpec
+                    a gr:UnitPriceSpecification ;
+                gr:hasCurrency "USD" ;
+                gr:hasCurrencyValue ?price .
+            }
+        }
+
+    }
+}

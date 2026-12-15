@@ -1,0 +1,22 @@
+SELECT ?type (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+
+    ?realEstate rec:includes ?space ;
+                a ?type .
+
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+    ?barrio a ter:PopularNeighborhood ;
+             geo:hasGeometry/geo:asWKT ?barrioWKT .
+
+    FILTER(geof:sfWithin(?wkt, ?barrioWKT))
+
+    FILTER NOT EXISTS {
+        ?realEstate a ?subtype .
+        ?subtype rdfs:subClassOf+ ?type .
+        FILTER(?subtype != ?type)
+    }
+}
+GROUP BY ?type
+ORDER BY DESC(?count)
+LIMIT 1

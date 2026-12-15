@@ -1,0 +1,57 @@
+SELECT ?type ?countBefore ?countAfter
+       (?countAfter != ?countBefore AS ?changed)
+WHERE {
+    {
+        SELECT DISTINCT ?type
+        WHERE {
+            ?realEstate a ?type .
+            ?type rdfs:subClassOf rec:RealEstate .
+            FILTER NOT EXISTS {
+                ?realEstate a ?subtype .
+                ?subtype rdfs:subClassOf+ ?type .
+                FILTER(?subtype != ?type)
+            }
+        }
+    }
+
+    OPTIONAL {
+        SELECT ?type (COUNT(DISTINCT ?realEstate) AS ?beforeObserved)
+        WHERE {
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate ;
+                     dcterms:issued ?date .
+            ?realEstate a ?type .
+            ?type rdfs:subClassOf rec:RealEstate .
+            FILTER NOT EXISTS {
+                ?realEstate a ?subtype .
+                ?subtype rdfs:subClassOf+ ?type .
+                FILTER(?subtype != ?type)
+            }
+            FILTER(?date >= "2025-01-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                   ?date <  "2025-07-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+        }
+        GROUP BY ?type
+    }
+
+    OPTIONAL {
+        SELECT ?type (COUNT(DISTINCT ?realEstate) AS ?afterObserved)
+        WHERE {
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate ;
+                     dcterms:issued ?date .
+            ?realEstate a ?type .
+            ?type rdfs:subClassOf rec:RealEstate .
+            FILTER NOT EXISTS {
+                ?realEstate a ?subtype .
+                ?subtype rdfs:subClassOf+ ?type .
+                FILTER(?subtype != ?type)
+            }
+            FILTER(?date >= "2025-07-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                   ?date <  "2026-01-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+        }
+        GROUP BY ?type
+    }
+
+    BIND(COALESCE(?beforeObserved, 0) AS ?countBefore)
+    BIND(COALESCE(?afterObserved, 0) AS ?countAfter)
+}

@@ -1,0 +1,53 @@
+SELECT ?type (AVG(?daysOnMarket) AS ?avgDaysOnMarket)
+WHERE {
+
+    {
+        SELECT ?realEstate ?type
+                       (ofn:secondsBetween(?first, ?exitDate) / 86400 AS ?daysOnMarket)
+        WHERE {
+
+            ?realEstate a ?type ;
+                        rec:includes ?space .
+
+            FILTER NOT EXISTS {
+                ?realEstate a ?subtype .
+                ?subtype rdfs:subClassOf+ ?type .
+                FILTER(?subtype != ?type)
+            }
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+
+            {
+                SELECT ?realEstate
+                       (MIN(?ts) AS ?first)
+                       (MAX(?ts) AS ?last)
+                WHERE {
+                    {
+                        ?realEstate io:hasRealEstateFeature ?f .
+                    }
+                    UNION
+                    {
+                        ?listing sioc:about ?realEstate ;
+                                 io:hasListingFeature ?f .
+                    }
+
+                    ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+                }
+                GROUP BY ?realEstate
+            }
+
+            BIND((?last + "P3M"^^xsd:duration) AS ?exitDate)
+            FILTER(
+                ?exitDate >= "2025-01-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                ?exitDate <  "2026-01-01T00:00:00-03:00"^^xsd:dateTimeStamp
+            )
+        }
+    }
+}
+GROUP BY ?type
+ORDER BY ?avgDaysOnMarket

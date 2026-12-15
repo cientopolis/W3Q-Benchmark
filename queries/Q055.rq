@@ -1,0 +1,66 @@
+SELECT DISTINCT
+?inmueble
+?type
+?surfaceType
+?surfaceValue
+?unit
+?mean
+?variance
+?score
+WHERE {
+
+    ?listing a pronto:RealEstateListing ;
+    sioc:about ?inmueble .
+
+    ?inmueble a ?type .
+
+    ?type rdfs:subClassOf+ rec:RealEstate .
+    FILTER(?type != rec:RealEstate)
+
+    ?inmueble io:hasRealEstateFeature ?surfaceFeature .
+
+    ?surfaceFeature a ?surfaceType ;
+    io:hasSurfaceValue ?spec .
+
+    ?surfaceType rdfs:subClassOf* io:Surface .
+    FILTER(?surfaceType != io:Surface)
+
+    ?spec gr:hasUnitOfMeasurement ?unit ;
+    gr:hasValue ?surfaceValue .
+
+    {
+
+        SELECT DISTINCT ?type ?surfaceType2 ?unit (AVG(?v) AS ?mean) (AVG(?v2) - (AVG(?v) * AVG(?v)) AS ?variance)
+        WHERE {
+            ?listing2 a pronto:RealEstateListing ;
+            sioc:about ?inmueble2 .
+            ?inmueble2 a ?type .
+            ?type rdfs:subClassOf+ rec:RealEstate .
+            FILTER (?type != rec:RealEstate)
+
+            ?inmueble2 io:hasRealEstateFeature ?surfaceFeature2 .
+            ?surfaceFeature2 a ?surfaceType2 ;
+            io:hasSurfaceValue ?spec2 .
+            ?surfaceType2 rdfs:subClassOf* io:Surface .
+            FILTER (?surfaceType2 != io:Surface)
+            ?spec2 gr:hasUnitOfMeasurement ?unit ;
+            gr:hasValue ?v .
+            BIND((?v * ?v) AS ?v2)
+        }
+        GROUP BY ?type ?surfaceType2 ?unit
+    }
+
+    FILTER(?surfaceType = ?surfaceType2)
+
+    FILTER(?variance > 0)
+
+    BIND(
+        ((?surfaceValue - ?mean) * (?surfaceValue - ?mean))
+        / ?variance
+        AS ?score
+    )
+
+    FILTER(?score > 1)
+
+}
+ORDER BY DESC(?score)

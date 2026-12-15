@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "realEstate",
+      "wkt"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_46718948"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-66.8564579 -29.4134538)"
+        }
+      }
+    ]
+  }
+}

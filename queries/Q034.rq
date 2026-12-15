@@ -1,0 +1,4 @@
+SELECT DISTINCT(geof:distance(?wkt, "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9364690 -34.9227906)"^^geo:wktLiteral, uom:metre) <= 30 as ?result) WHERE {
+ io:real_estate_site2_A1245132811 rec:includes ?space .
+	?space geo:hasGeometry/geo:asWKT ?wkt .
+}

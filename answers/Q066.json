@@ -1,0 +1,30 @@
+{
+  "head": {
+    "vars": [
+      "total",
+      "numRegular",
+      "ratioRegular"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "total": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "numRegular": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        },
+        "ratioRegular": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0.666666666666666666666667"
+        }
+      }
+    ]
+  }
+}

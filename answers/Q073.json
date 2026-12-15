@@ -1,0 +1,34 @@
+{
+  "head": {
+    "vars": [
+      "distanceBand",
+      "avgPrice"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "distanceBand": {
+          "type": "literal",
+          "value": "Hasta 300 m"
+        },
+        "avgPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "102000.0"
+        }
+      },
+      {
+        "distanceBand": {
+          "type": "literal",
+          "value": "Más de 1 km y hasta 3 km"
+        },
+        "avgPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "50709.523"
+        }
+      }
+    ]
+  }
+}

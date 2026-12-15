@@ -1,0 +1,49 @@
+SELECT ?avgPriceBefore2024 ?avgPriceAfter2024
+WHERE {
+    {
+        SELECT (AVG(?price) AS ?avgPriceBefore2024)
+        WHERE {
+            {
+                SELECT ?listing (MAX(?ts) AS ?latestTs)
+                WHERE {
+                    ?listing io:hasListingFeature ?feature .
+                    ?feature a io:BasePrice ;
+                             io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts >= "2024-08-31T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                           ?ts <  "2024-12-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+                }
+                GROUP BY ?listing
+            }
+            ?listing io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?latestTs ;
+                     io:hasPriceValue ?spec .
+            ?spec a gr:UnitPriceSpecification ;
+                  gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?price .
+        }
+    }
+    {
+        SELECT (AVG(?price) AS ?avgPriceAfter2024)
+        WHERE {
+            {
+                SELECT ?listing (MAX(?ts) AS ?latestTs)
+                WHERE {
+                    ?listing io:hasListingFeature ?feature .
+                    ?feature a io:BasePrice ;
+                             io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts >= "2025-08-31T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                           ?ts <  "2025-12-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+                }
+                GROUP BY ?listing
+            }
+            ?listing io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?latestTs ;
+                     io:hasPriceValue ?spec .
+            ?spec a gr:UnitPriceSpecification ;
+                  gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?price .
+        }
+    }
+}

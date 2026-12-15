@@ -1,0 +1,68 @@
+SELECT (AVG(?price / ?surface) AS ?priceAVG)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    ?realEstate a io:Land ;
+                rec:includes ?space .
+
+
+    FILTER EXISTS {
+        {
+            ?realEstate io:hasRealEstateFeature ?activityFeature .
+        }
+        UNION {
+            ?listing io:hasListingFeature ?activityFeature .
+        }
+        ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTimestamp .
+        FILTER(?activityTimestamp >= (?now - "P3M"^^xsd:duration) &&
+               ?activityTimestamp <= ?now)
+    }
+
+    {
+        SELECT ?listing (MAX(?ts) AS ?latestDate)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing io:hasListingFeature ?f .
+
+            ?f a io:BasePrice ;
+               io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+            FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+
+        }
+        GROUP BY ?listing
+    }
+
+    ?listing io:hasListingFeature ?priceFeature .
+
+    ?priceFeature a io:BasePrice ;
+                  io:hasTime/time:inXSDDateTimeStamp ?latestDate ;
+                  io:hasPriceValue ?priceSpec .
+
+    ?priceSpec a gr:UnitPriceSpecification ;
+               gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?price .
+
+    ?realEstate io:hasRealEstateFeature ?surfaceFeature .
+
+    ?surfaceFeature a io:TotalSurface ;
+                    io:hasSurfaceValue ?surfaceSpec .
+
+    ?surfaceSpec a pronto:SizeSpecification ;
+                 gr:hasValue ?surface .
+
+    ?space geo:hasGeometry/ geo:asWKT ?wkt .
+    {
+        ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+    }
+
+    FILTER(
+                geof:sfWithin(?wkt, ?polygon)
+            )
+
+}

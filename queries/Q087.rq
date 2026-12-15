@@ -1,0 +1,29 @@
+SELECT DISTINCT ?wkt ?realEstate
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+    sioc:about ?realEstate  .
+
+    ?realEstate a io:Apartment ;
+    rec:includes ?space .
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+    {
+        ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+    }
+    FILTER(geof:sfWithin(?wkt, ?polygon ))
+    FILTER EXISTS {
+
+        {
+            ?realEstate io:hasRealEstateFeature ?f .
+        } UNION {
+            ?listing sioc:about ?realEstate ;
+            io:hasListingFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+
+}
+GROUP BY ?wkt ?realEstate

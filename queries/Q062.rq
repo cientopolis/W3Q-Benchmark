@@ -1,0 +1,48 @@
+SELECT (AVG(?days) AS ?avgDaysInFlow)
+WHERE {
+    {
+        SELECT ?re (ofn:secondsBetween(?first, (?last + "P3M"^^xsd:duration)) / 86400 AS ?days)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?re a rec:RealEstate ;
+             rec:includes ?space .
+            ?space geo:hasGeometry/ geo:asWKT ?wkt .
+
+            {
+                ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+            }
+
+            FILTER(
+                geof:sfWithin(?wkt, ?polygon)
+            )
+
+            {
+
+                SELECT ?re (MIN(?ts) AS ?first) (MAX(?ts) AS ?last)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+                    {
+                        ?re a rec:RealEstate .
+                        ?re io:hasRealEstateFeature ?f .
+                    }
+                    UNION
+                    {
+                        ?listing sioc:about ?re ;
+                        io:hasListingFeature ?f .
+                    }
+
+                    ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                    FILTER(?ts <= ?now)
+
+                }
+                GROUP BY ?re
+            }
+            FILTER(?last >= ?now - "P15M"^^xsd:duration &&
+                   ?last <= ?now - "P3M"^^xsd:duration)
+        }
+    }
+}
+

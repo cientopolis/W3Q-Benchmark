@@ -1,0 +1,112 @@
+{
+  "head": {
+    "vars": [
+      "realEstate",
+      "wkt",
+      "address",
+      "cityName",
+      "townName",
+      "neighborhoodName"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0746078 -35.029752)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "32 y 232"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "Abasto"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0746078 -35.029752)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "32 y 232"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Abasto"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0746078 -35.029752)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "32 y 232"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "Abasto"
+        }
+      },
+      {
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0746078 -35.029752)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "32 y 232"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Abasto"
+        }
+      }
+    ]
+  }
+}

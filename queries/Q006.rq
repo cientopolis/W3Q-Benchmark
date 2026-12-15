@@ -1,0 +1,24 @@
+SELECT ?year ?month (COUNT(DISTINCT ?realEstate) AS ?stock)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    {
+        ?realEstate io:hasRealEstateFeature ?feature .
+    }
+    UNION
+    {
+        ?listing io:hasListingFeature ?feature .
+    }
+
+    ?feature io:hasTime/time:inXSDDateTimeStamp ?timestamp .
+    FILTER(?timestamp >= (?now - "P3M"^^xsd:duration) &&
+           ?timestamp <= ?now)
+
+    BIND(YEAR(?timestamp) AS ?year)
+    BIND(MONTH(?timestamp) AS ?month)
+}
+GROUP BY ?year ?month
+ORDER BY ?year ?month

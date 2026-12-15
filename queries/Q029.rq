@@ -1,0 +1,62 @@
+SELECT ?agent
+WHERE {
+  {
+    SELECT ?agent ?listing ?firstPrice ?lastPrice
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:has_creator ?agent ;
+               sioc:about ?realEstate .
+
+      BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+      FILTER EXISTS {
+        {
+          ?realEstate io:hasRealEstateFeature ?activityFeature .
+        }
+        UNION {
+          ?listing sioc:about ?realEstate ;
+                   io:hasListingFeature ?activityFeature .
+        }
+        ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+        FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) &&
+               ?activityTs <= ?now)
+      }
+
+      {
+        SELECT ?listing (MIN(?ts) AS ?firstTs) (MAX(?ts) AS ?lastTs)
+        WHERE {
+          BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+          ?listing io:hasListingFeature ?priceFeature .
+          ?priceFeature a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+          FILTER(?ts <= ?now)
+        }
+        GROUP BY ?listing
+        HAVING(COUNT(DISTINCT ?ts) > 1)
+      }
+
+      ?listing io:hasListingFeature ?firstFeature, ?lastFeature .
+
+      ?firstFeature a io:BasePrice ;
+                    io:hasTime/time:inXSDDateTimeStamp ?firstTs ;
+                    io:hasPriceValue ?firstSpec .
+      ?firstSpec a gr:UnitPriceSpecification ;
+                 gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?firstPrice .
+
+      ?lastFeature a io:BasePrice ;
+                   io:hasTime/time:inXSDDateTimeStamp ?lastTs ;
+                   io:hasPriceValue ?lastSpec .
+      ?lastSpec a gr:UnitPriceSpecification ;
+                gr:hasCurrency "USD" ;
+                gr:hasCurrencyValue ?lastPrice .
+
+      FILTER(?lastTs > ?firstTs && ?lastPrice < ?firstPrice)
+    }
+  }
+}
+GROUP BY ?agent
+HAVING(COUNT(DISTINCT ?listing) >= 5)
+ORDER BY DESC(COUNT(DISTINCT ?listing))

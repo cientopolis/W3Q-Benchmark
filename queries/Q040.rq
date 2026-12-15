@@ -1,0 +1,34 @@
+SELECT ?realEstate (AVG(?firstAdPrice) AS ?firstPrice) (AVG(?lastAdPrice) AS ?lastPrice)
+       (IF(AVG(?lastAdPrice) > AVG(?firstAdPrice), "SUBIO",
+           IF(AVG(?lastAdPrice) < AVG(?firstAdPrice), "BAJO", "IGUAL")) AS ?cambio)
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+  ?listing a pronto:RealEstateListing ; sioc:about ?realEstate .
+  FILTER EXISTS {
+    {
+      ?realEstate io:hasRealEstateFeature ?activity .
+    }
+    UNION {
+      ?listing sioc:about ?realEstate ;
+               io:hasListingFeature ?activity .
+    }
+    ?activity io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+    FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) && ?activityTs <= ?now)
+  }
+  {
+    SELECT ?listing (MIN(?ts) AS ?firstTs) (MAX(?ts) AS ?lastTs)
+    WHERE {
+      BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+      ?listing io:hasListingFeature ?f .
+      ?f a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?ts .
+      FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+    GROUP BY ?listing
+  }
+  ?listing io:hasListingFeature ?firstFeature, ?lastFeature .
+  ?firstFeature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?firstTs ; io:hasPriceValue ?firstSpec .
+  ?firstSpec gr:hasCurrency "USD" ; gr:hasCurrencyValue ?firstAdPrice .
+  ?lastFeature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?lastTs ; io:hasPriceValue ?lastSpec .
+  ?lastSpec gr:hasCurrency "USD" ; gr:hasCurrencyValue ?lastAdPrice .
+}
+GROUP BY ?realEstate

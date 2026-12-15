@@ -1,0 +1,22 @@
+SELECT ?wkt1 (COUNT(DISTINCT ?re2) AS ?nearbyCount)
+WHERE {
+
+    ?listing1 a pronto:RealEstateListing ;
+                  sioc:about ?re1 .
+    
+    ?listing2 a pronto:RealEstateListing ;
+                  sioc:about ?re2 .
+
+    ?re1 rec:includes ?space1 .
+    ?space1 geo:hasGeometry/geo:asWKT ?wkt1 .
+
+    ?re2 rec:includes ?space2 .
+    ?space2 geo:hasGeometry/geo:asWKT ?wkt2 .
+
+    FILTER(
+        geof:distance(?wkt1, ?wkt2, uom:metre) <= 30
+    )
+}
+GROUP BY ?wkt1
+HAVING(COUNT(DISTINCT ?re2) > 5)
+ORDER BY DESC(?nearbyCount)

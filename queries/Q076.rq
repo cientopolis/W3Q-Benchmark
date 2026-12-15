@@ -1,0 +1,23 @@
+SELECT ?year (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+    VALUES (?year ?yearStart ?yearEnd) {
+        (2023 "2023-01-01T00:00:00-03:00"^^xsd:dateTimeStamp "2024-01-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+        (2024 "2024-01-01T00:00:00-03:00"^^xsd:dateTimeStamp "2025-01-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+        (2025 "2025-01-01T00:00:00-03:00"^^xsd:dateTimeStamp "2026-01-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+    }
+
+    {
+        ?realEstate io:hasRealEstateFeature ?feature .
+    }
+    UNION
+    {
+        ?listing sioc:about ?realEstate ;
+                 io:hasListingFeature ?feature .
+    }
+
+    ?feature io:hasTime/time:inXSDDateTimeStamp ?ts .
+    FILTER(?ts >= ?yearStart && ?ts < ?yearEnd)
+}
+GROUP BY ?year
+ORDER BY DESC(?count)
+LIMIT 1

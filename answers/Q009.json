@@ -1,0 +1,30 @@
+{
+  "head": {
+    "vars": [
+      "year",
+      "month",
+      "avgPrice"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "year": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2025"
+        },
+        "month": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "9"
+        },
+        "avgPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "39400.0"
+        }
+      }
+    ]
+  }
+}

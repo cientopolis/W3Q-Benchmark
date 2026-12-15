@@ -1,0 +1,31 @@
+SELECT ?agent (COUNT(DISTINCT ?realEstate) AS ?stock)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+    sioc:about ?realEstate ;
+    sioc:has_creator ?agent .
+
+    {
+        ?realEstate a rec:RealEstate .
+        ?realEstate io:hasRealEstateFeature ?f1 .
+    } UNION {
+        ?listing sioc:about ?realEstate ;
+        io:hasListingFeature ?f1 .
+    }
+
+    ?f1 io:hasTime/time:inXSDDateTimeStamp ?t1 .
+
+    FILTER(?t1 >= (?now - "P3M"^^xsd:duration) && ?t1 <= ?now)
+
+    ?realEstate rec:includes ?space .
+    ?space geo:hasGeometry ?geom .
+    ?geom geo:asWKT ?wkt .
+    {
+        ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+    }
+    FILTER(geof:sfWithin(?wkt, ?polygon ))
+}
+GROUP BY ?agent
+ORDER BY DESC(?stock)
+LIMIT 5

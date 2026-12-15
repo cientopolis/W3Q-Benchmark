@@ -1,0 +1,74 @@
+SELECT DISTINCT
+       ?re
+       ?lastSeenBeforeGap
+       ?firstSeenAfterGap
+       ?daysAbsent
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+  ?re a rec:RealEstate .
+
+  {
+    ?re io:hasRealEstateFeature ?f1 .
+  } UNION {
+    ?listing1 sioc:about ?re ;
+              io:hasListingFeature ?f1 .
+  }
+
+  ?f1 io:hasTime/time:inXSDDateTimeStamp ?t1 .
+
+  {
+    ?re io:hasRealEstateFeature ?f2 .
+  } UNION {
+    ?listing2 sioc:about ?re ;
+              io:hasListingFeature ?f2 .
+  }
+
+  ?f2 io:hasTime/time:inXSDDateTimeStamp ?t2 .
+
+  FILTER(?t2 > ?t1 && ?t2 <= ?now)
+
+  FILTER(?t2 - ?t1 >= "P3M"^^xsd:duration)
+
+  FILTER NOT EXISTS {
+
+    {
+      ?re io:hasRealEstateFeature ?fMid .
+    } UNION {
+      ?listingMid sioc:about ?re ;
+                  io:hasListingFeature ?fMid .
+    }
+
+    ?fMid io:hasTime/time:inXSDDateTimeStamp ?tmid .
+
+    FILTER(?tmid > ?t1 && ?tmid < ?t2)
+  }
+
+  BIND(?t1 AS ?lastSeenBeforeGap)
+  BIND(?t2 AS ?firstSeenAfterGap)
+
+  BIND(
+      ofn:secondsBetween(?t1, ?t2) / 86400
+      AS ?daysAbsent
+  )
+
+  {
+    SELECT ?re (MAX(?ts) AS ?lastSeen)
+    WHERE {
+
+      {
+        ?re io:hasRealEstateFeature ?f .
+      } UNION {
+        ?listing sioc:about ?re ;
+                 io:hasListingFeature ?f .
+      }
+
+      ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+    }
+    GROUP BY ?re
+  }
+
+  FILTER(?lastSeen >= (?now - "P3M"^^xsd:duration) && ?lastSeen <= ?now)
+
+}
+ORDER BY DESC(?daysAbsent)

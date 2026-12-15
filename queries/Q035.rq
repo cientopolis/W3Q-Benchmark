@@ -1,0 +1,73 @@
+SELECT DISTINCT ?inmueble ?type ?price ?mean ?variance ?score
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+  ?listing a pronto:RealEstateListing ; sioc:about ?inmueble .
+  ?inmueble a ?type .
+  ?type rdfs:subClassOf+ rec:RealEstate .
+  FILTER(?type != rec:RealEstate)
+  FILTER EXISTS {
+    {
+      ?inmueble io:hasRealEstateFeature ?activity .
+    }
+    UNION {
+      ?listing sioc:about ?inmueble ;
+               io:hasListingFeature ?activity .
+    }
+    ?activity io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+    FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) && ?activityTs <= ?now)
+  }
+  {
+    SELECT ?listing (MAX(?ts) AS ?latestTs)
+    WHERE {
+      BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+      ?listing io:hasListingFeature ?f .
+      ?f a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?ts .
+      FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+    GROUP BY ?listing
+  }
+  ?listing io:hasListingFeature ?priceFeature .
+  ?priceFeature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?latestTs ;
+                io:hasPriceValue ?priceSpec .
+  ?priceSpec gr:hasCurrency "USD" ; gr:hasCurrencyValue ?price .
+  {
+    SELECT ?type (AVG(?v) AS ?mean) (AVG(?v2) - AVG(?v) * AVG(?v) AS ?variance)
+    WHERE {
+      BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+      ?listing2 a pronto:RealEstateListing ; sioc:about ?property2 .
+      ?property2 a ?type .
+      ?type rdfs:subClassOf+ rec:RealEstate .
+      FILTER(?type != rec:RealEstate)
+      FILTER EXISTS {
+        {
+          ?property2 io:hasRealEstateFeature ?activity2 .
+        }
+        UNION {
+          ?listing2 sioc:about ?property2 ;
+                    io:hasListingFeature ?activity2 .
+        }
+        ?activity2 io:hasTime/time:inXSDDateTimeStamp ?activityTs2 .
+        FILTER(?activityTs2 >= (?now - "P3M"^^xsd:duration) && ?activityTs2 <= ?now)
+      }
+      {
+        SELECT ?listing2 (MAX(?priceTs) AS ?priceDate)
+        WHERE {
+          BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+          ?listing2 io:hasListingFeature ?pf .
+          ?pf a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?priceTs .
+          FILTER(?priceTs >= (?now - "P3M"^^xsd:duration) && ?priceTs <= ?now)
+        }
+        GROUP BY ?listing2
+      }
+      ?listing2 io:hasListingFeature ?pfeature .
+      ?pfeature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?priceDate ; io:hasPriceValue ?spec .
+      ?spec gr:hasCurrency "USD" ; gr:hasCurrencyValue ?v .
+      BIND(?v * ?v AS ?v2)
+    }
+    GROUP BY ?type
+  }
+  FILTER(?variance > 0)
+  BIND((?price - ?mean) * (?price - ?mean) / ?variance AS ?score)
+  FILTER(?score > 1)
+}
+ORDER BY DESC(?score)

@@ -1,0 +1,37 @@
+SELECT ?place (COUNT(DISTINCT ?realEstate) AS ?count)
+WHERE {
+
+    {
+        SELECT ?realEstate (MIN(?ts) AS ?firstTs)
+        WHERE {
+            {
+                ?realEstate io:hasRealEstateFeature ?f .
+            }
+            UNION
+            {
+                ?listing sioc:about ?realEstate ;
+                         io:hasListingFeature ?f .
+            }
+
+            ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+        }
+        GROUP BY ?realEstate
+    }
+
+    FILTER(
+        ?firstTs >= "2026-01-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+        ?firstTs <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+    )
+
+    ?realEstate rec:includes ?space .
+
+    ?space geo:hasGeometry/geo:asWKT ?point .
+
+    ?place a ter:Locality ;
+           ter:locatedIn ter:Departamento_06441_La_Plata ;
+           geo:hasGeometry/geo:asWKT ?polygon .
+
+    FILTER(geof:sfWithin(?point, ?polygon))
+}
+GROUP BY ?place
+HAVING (COUNT(DISTINCT ?realEstate) > 5)

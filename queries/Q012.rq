@@ -1,0 +1,162 @@
+SELECT
+    ?priceOld
+    ?priceNew
+    ((?priceNew - ?priceOld) AS ?difference)
+WHERE {
+
+    {
+        SELECT (AVG(?price / ?surface) AS ?priceNew)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+
+            ?realEstate a io:Apartment ;
+                        rec:includes ?space ;
+                        io:hasRealEstateFeature ?ageFeature ;
+                        io:hasRealEstateFeature ?surfaceFeature .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            FILTER(
+                geof:sfWithin(
+                    ?wkt,
+                    "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941809 -34.932351, -57.950563 -34.93988, -57.942967 -34.94579, -57.933226 -34.936995, -57.938461 -34.933195, -57.939491 -34.934145, -57.941809 -34.932351))"^^geo:wktLiteral
+                )
+            )
+
+            FILTER EXISTS {
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+                UNION {
+                    ?listing io:hasListingFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                WHERE {
+
+                    ?listing io:hasListingFeature ?priceFeature .
+
+                    ?priceFeature a io:BasePrice ;
+                                  io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+                    FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+                }
+                GROUP BY ?listing
+            }
+
+            ?listing io:hasListingFeature ?latestPriceFeature .
+
+            ?latestPriceFeature
+                a io:BasePrice ;
+                io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                io:hasPriceValue ?priceSpec .
+
+            ?priceSpec
+                a gr:UnitPriceSpecification ;
+                gr:hasCurrency "USD" ;
+                gr:hasCurrencyValue ?price .
+
+            ?ageFeature
+                a io:PropertyAge ;
+                io:hasLiteralValue ?ageValue .
+
+            FILTER(xsd:integer(?ageValue) = 0)
+
+            ?surfaceFeature
+                a io:TotalSurface ;
+                io:hasSurfaceValue ?surfaceSpec .
+
+            ?surfaceSpec
+                a pronto:SizeSpecification ;
+                gr:hasValue ?surface .
+        }
+    }
+
+    {
+        SELECT (AVG(?price / ?surface) AS ?priceOld)
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+
+            ?realEstate a io:Apartment ;
+                        rec:includes ?space ;
+                        io:hasRealEstateFeature ?ageFeature ;
+                        io:hasRealEstateFeature ?surfaceFeature .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            FILTER(
+                geof:sfWithin(
+                    ?wkt,
+                    "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941809 -34.932351, -57.950563 -34.93988, -57.942967 -34.94579, -57.933226 -34.936995, -57.938461 -34.933195, -57.939491 -34.934145, -57.941809 -34.932351))"^^geo:wktLiteral
+                )
+            )
+
+            FILTER EXISTS {
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+                UNION {
+                    ?listing io:hasListingFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                WHERE {
+
+                    ?listing io:hasListingFeature ?priceFeature .
+
+                    ?priceFeature a io:BasePrice ;
+                                  io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+                    FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+                }
+                GROUP BY ?listing
+            }
+
+            ?listing io:hasListingFeature ?latestPriceFeature .
+
+            ?latestPriceFeature
+                a io:BasePrice ;
+                io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                io:hasPriceValue ?priceSpec .
+
+            ?priceSpec
+                a gr:UnitPriceSpecification ;
+                gr:hasCurrency "USD" ;
+                gr:hasCurrencyValue ?price .
+
+            ?ageFeature
+                a io:PropertyAge ;
+                io:hasLiteralValue ?ageValue .
+
+            FILTER(xsd:integer(?ageValue) > 0)
+
+            ?surfaceFeature
+                a io:TotalSurface ;
+                io:hasSurfaceValue ?surfaceSpec .
+
+            ?surfaceSpec
+                a pronto:SizeSpecification ;
+                gr:hasValue ?surface .
+        }
+    }
+}

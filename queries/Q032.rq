@@ -1,0 +1,86 @@
+SELECT ?town ?avg0 ?avg1 ?avg2 (?avg2 - ?avg1 AS ?recovery)
+WHERE {
+    {
+        SELECT ?town (AVG(?price) AS ?avg0)
+        WHERE {
+            {
+                SELECT ?listing ?town (MAX(?timestamp) AS ?latestTs)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    ?listing sioc:about ?realEstate ; io:hasListingFeature ?feature .
+                    ?realEstate rec:includes ?space ; io:hasRealEstateFeature ?addressFeature .
+                    ?addressFeature io:hasAddressValue/io:town ?townRaw .
+                    OPTIONAL { ?townRaw owl:sameAs ?canonicalTown . }
+                    BIND(COALESCE(?canonicalTown, ?townRaw) AS ?town)
+                    ?space geo:hasGeometry/geo:asWKT ?wkt .
+                    ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+                    FILTER(geof:sfWithin(?wkt, ?polygon))
+                    ?feature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?timestamp .
+                    FILTER(?timestamp >= (?now - "P9M"^^xsd:duration) &&
+                           ?timestamp <= (?now - "P6M"^^xsd:duration))
+                }
+                GROUP BY ?listing ?town
+            }
+            ?listing io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?latestTs ; io:hasPriceValue ?spec .
+            ?spec a gr:UnitPriceSpecification ; gr:hasCurrency "USD" ; gr:hasCurrencyValue ?price .
+        }
+        GROUP BY ?town
+    }
+    {
+        SELECT ?town (AVG(?price) AS ?avg1)
+        WHERE {
+            {
+                SELECT ?listing ?town (MAX(?timestamp) AS ?latestTs)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    ?listing sioc:about ?realEstate ; io:hasListingFeature ?feature .
+                    ?realEstate rec:includes ?space ; io:hasRealEstateFeature ?addressFeature .
+                    ?addressFeature io:hasAddressValue/io:town ?townRaw .
+                    OPTIONAL { ?townRaw owl:sameAs ?canonicalTown . }
+                    BIND(COALESCE(?canonicalTown, ?townRaw) AS ?town)
+                    ?space geo:hasGeometry/geo:asWKT ?wkt .
+                    ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+                    FILTER(geof:sfWithin(?wkt, ?polygon))
+                    ?feature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?timestamp .
+                    FILTER(?timestamp >= (?now - "P6M"^^xsd:duration) &&
+                           ?timestamp <= (?now - "P3M"^^xsd:duration))
+                }
+                GROUP BY ?listing ?town
+            }
+            ?listing io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?latestTs ; io:hasPriceValue ?spec .
+            ?spec a gr:UnitPriceSpecification ; gr:hasCurrency "USD" ; gr:hasCurrencyValue ?price .
+        }
+        GROUP BY ?town
+    }
+    {
+        SELECT ?town (AVG(?price) AS ?avg2)
+        WHERE {
+            {
+                SELECT ?listing ?town (MAX(?timestamp) AS ?latestTs)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    ?listing sioc:about ?realEstate ; io:hasListingFeature ?feature .
+                    ?realEstate rec:includes ?space ; io:hasRealEstateFeature ?addressFeature .
+                    ?addressFeature io:hasAddressValue/io:town ?townRaw .
+                    OPTIONAL { ?townRaw owl:sameAs ?canonicalTown . }
+                    BIND(COALESCE(?canonicalTown, ?townRaw) AS ?town)
+                    ?space geo:hasGeometry/geo:asWKT ?wkt .
+                    ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+                    FILTER(geof:sfWithin(?wkt, ?polygon))
+                    ?feature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?timestamp .
+                    FILTER(?timestamp >= (?now - "P3M"^^xsd:duration) && ?timestamp <= ?now)
+                }
+                GROUP BY ?listing ?town
+            }
+            ?listing io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ; io:hasTime/time:inXSDDateTimeStamp ?latestTs ; io:hasPriceValue ?spec .
+            ?spec a gr:UnitPriceSpecification ; gr:hasCurrency "USD" ; gr:hasCurrencyValue ?price .
+        }
+        GROUP BY ?town
+    }
+    FILTER(?avg1 < ?avg0)
+    FILTER(?avg2 > ?avg1)
+}
+ORDER BY DESC(?recovery)

@@ -1,0 +1,140 @@
+{
+  "head": {
+    "vars": [
+      "localidad",
+      "inmueblesActivos",
+      "inmueblesConDireccionIncompleta",
+      "porcentajeDireccionIncompleta"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "localidad": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "inmueblesActivos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "41"
+        },
+        "inmueblesConDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "41"
+        },
+        "porcentajeDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "100"
+        }
+      },
+      {
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "inmueblesActivos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "41"
+        },
+        "inmueblesConDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "41"
+        },
+        "porcentajeDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "100"
+        }
+      },
+      {
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "inmueblesActivos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "41"
+        },
+        "inmueblesConDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "41"
+        },
+        "porcentajeDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "100"
+        }
+      },
+      {
+        "localidad": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q793491"
+        },
+        "inmueblesActivos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "inmueblesConDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "porcentajeDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "100"
+        }
+      },
+      {
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06098_Berisso"
+        },
+        "inmueblesActivos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "inmueblesConDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "porcentajeDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "100"
+        }
+      },
+      {
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires"
+        },
+        "inmueblesActivos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "inmueblesConDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "porcentajeDireccionIncompleta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "100"
+        }
+      }
+    ]
+  }
+}

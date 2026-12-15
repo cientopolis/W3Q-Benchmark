@@ -1,0 +1,39 @@
+SELECT (AVG(?price) AS ?avgPrice)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?realEstate a io:House ;
+                rec:includes ?space .
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+    ter:Departamento_06098_Berisso geo:hasGeometry/geo:asWKT ?polygon .
+    FILTER(geof:sfWithin(?wkt, ?polygon))
+
+    {
+        SELECT ?listing (MAX(?priceTimestamp) AS ?latestTimestamp)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate ;
+                     io:hasListingFeature ?priceFeature .
+            ?priceFeature a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+            ?realEstate a io:House .
+            ?realEstate rec:includes ?listingSpace .
+            ?listingSpace geo:hasGeometry/geo:asWKT ?listingWkt .
+            ter:Departamento_06098_Berisso geo:hasGeometry/geo:asWKT ?listingPolygon .
+            FILTER(geof:sfWithin(?listingWkt, ?listingPolygon))
+            FILTER(?priceTimestamp >= (?now - "P13M15D"^^xsd:duration) &&
+                   ?priceTimestamp <= (?now - "P10M15D"^^xsd:duration))
+        }
+        GROUP BY ?listing
+    }
+
+    ?listing sioc:about ?realEstate ;
+             io:hasListingFeature ?latestFeature .
+    ?latestFeature a io:BasePrice ;
+                   io:hasTime/time:inXSDDateTimeStamp ?latestTimestamp ;
+                   io:hasPriceValue ?priceSpec .
+    ?priceSpec a gr:UnitPriceSpecification ;
+               gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?price .
+}

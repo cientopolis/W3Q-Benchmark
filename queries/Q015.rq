@@ -1,0 +1,56 @@
+SELECT ?year ?month
+       (AVG(?price / ?surface) AS ?avgPricePerM2)
+WHERE {
+
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    ?realEstate a io:Land ;
+                rec:includes ?space ;
+                io:hasRealEstateFeature ?surfaceFeature .
+
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+    ?closedNeighborhood a ter:GatedNeighborhood ;
+                         ter:locatedIn ter:Departamento_06441_La_Plata ;
+                         geo:hasGeometry/geo:asWKT ?polygon .
+
+    FILTER(geof:sfWithin(?wkt, ?polygon))
+
+    ?surfaceFeature a io:TotalSurface ;
+                    io:hasSurfaceValue ?surfaceSpec .
+
+    ?surfaceSpec gr:hasValue ?surface .
+
+    {
+        SELECT ?listing ?year ?month (MAX(?ts) AS ?lastPriceDate)
+        WHERE {
+
+            ?listing io:hasListingFeature ?pf .
+
+            ?pf a io:BasePrice ;
+                io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+            FILTER(
+                ?ts >= "2025-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                ?ts <= "2026-02-28T23:59:59-03:00"^^xsd:dateTimeStamp
+            )
+
+            BIND(YEAR(?ts) AS ?year)
+            BIND(MONTH(?ts) AS ?month)
+        }
+        GROUP BY ?listing ?year ?month
+    }
+
+    ?listing io:hasListingFeature ?priceFeature .
+
+    ?priceFeature a io:BasePrice ;
+                  io:hasTime/time:inXSDDateTimeStamp ?lastPriceDate ;
+                  io:hasPriceValue ?priceSpec .
+
+    ?priceSpec gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?price .
+
+}
+GROUP BY ?year ?month
+ORDER BY ?year ?month

@@ -1,0 +1,127 @@
+SELECT
+?avgClosed
+?avgOpen
+WHERE {
+    {
+        SELECT (AVG(?price) AS ?avgClosed)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing sioc:about ?realEstate .
+            ?realEstate a io:House ;
+            rec:includes ?space ;
+            rec:includes ?building .
+
+            ?building pronto:has_number_of_rooms 4 .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            FILTER EXISTS {
+                ter:Localidad_765_City_Bell geo:hasGeometry/geo:asWKT ?polygonCityBell .
+                ?barrio a ter:GatedNeighborhood ;
+                geo:hasGeometry/geo:asWKT ?polygonBarrio .
+
+                FILTER(geof:sfContains(?polygonCityBell, ?polygonBarrio))
+                FILTER(geof:sfWithin(?wkt, ?polygonBarrio))
+
+            }
+
+            FILTER EXISTS {
+                {
+                    ?listing io:hasListingFeature ?f .
+                }
+                UNION
+                {
+                    ?realEstate a rec:RealEstate .
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                WHERE {
+                    ?listing io:hasListingFeature ?latestPriceFeature .
+                    ?latestPriceFeature a io:BasePrice ;
+                                        io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+                    FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+                }
+                GROUP BY ?listing
+            }
+            ?listing io:hasListingFeature ?priceFeature .
+            ?priceFeature a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                          io:hasPriceValue ?priceSpec .
+
+            ?priceSpec gr:hasCurrency "USD" ;
+            gr:hasCurrencyValue ?price .
+
+        }
+    }
+
+    {
+        SELECT (AVG(?price) AS ?avgOpen)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing sioc:about ?realEstate .
+            ?realEstate a io:House ;
+            rec:includes ?space ;
+            rec:includes ?building .
+
+            ?building pronto:has_number_of_rooms 4 .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            {
+                ter:Localidad_765_City_Bell
+                    geo:hasGeometry/geo:asWKT ?cityBellPolygon .
+            }
+
+            FILTER(geof:sfWithin(?wkt, ?cityBellPolygon))
+
+            FILTER NOT EXISTS {
+                ?barrio a ter:GatedNeighborhood ;
+                geo:hasGeometry/geo:asWKT ?polygon .
+
+                FILTER(geof:sfWithin(?wkt, ?polygon))
+            }
+
+            FILTER EXISTS {
+                {
+                    ?listing io:hasListingFeature ?f .
+                }
+                UNION
+                {
+                    ?realEstate a rec:RealEstate .
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                WHERE {
+                    ?listing io:hasListingFeature ?latestPriceFeature .
+                    ?latestPriceFeature a io:BasePrice ;
+                                        io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+                    FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+                }
+                GROUP BY ?listing
+            }
+            ?listing io:hasListingFeature ?priceFeature .
+            ?priceFeature a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                          io:hasPriceValue ?priceSpec .
+
+            ?priceSpec gr:hasCurrency "USD" ;
+            gr:hasCurrencyValue ?price .
+        }
+    }
+}
+

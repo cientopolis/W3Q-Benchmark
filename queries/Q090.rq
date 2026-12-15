@@ -1,0 +1,18 @@
+SELECT ?realEstate WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing sioc:about ?realEstate
+    FILTER EXISTS {
+        {
+            ?listing io:hasListingFeature ?f .
+        }
+        UNION
+        {
+            ?realEstate io:hasRealEstateFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+}

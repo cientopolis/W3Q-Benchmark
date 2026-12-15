@@ -1,0 +1,30 @@
+{
+  "head": {
+    "vars": [
+      "priceVillaElvira",
+      "priceCityBell",
+      "difference"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "priceVillaElvira": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "8.861539"
+        },
+        "priceCityBell": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "113.63636"
+        },
+        "difference": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "-104.77482"
+        }
+      }
+    ]
+  }
+}

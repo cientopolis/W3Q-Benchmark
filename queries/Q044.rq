@@ -1,0 +1,27 @@
+SELECT  ?type (COUNT(DISTINCT ?realEstate) AS ?cant)
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+    sioc:about ?realEstate .
+
+    FILTER EXISTS {
+        { ?realEstate io:hasRealEstateFeature ?activityFeature . }
+        UNION
+        { ?listing io:hasListingFeature ?activityFeature . }
+        ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTs .
+        FILTER(?activityTs >= (?now - "P3M"^^xsd:duration) &&
+               ?activityTs <= ?now)
+    }
+
+    ?listing sioc:has_creator io:account_site3_Deanna_Watts .
+    ?realEstate a ?type .
+    FILTER NOT EXISTS {
+        ?realEstate a ?subtype .
+        ?subtype rdfs:subClassOf+ ?type .
+        FILTER(?subtype != ?type)
+    }
+}
+GROUP BY ?type
+ORDER BY DESC(?cant)
+LIMIT 1

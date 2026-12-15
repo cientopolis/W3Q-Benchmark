@@ -1,0 +1,40 @@
+SELECT ?localidad 
+       (COUNT(DISTINCT ?inmueble) AS ?inmueblesActivos)
+       (COUNT(DISTINCT ?incompleto) AS ?inmueblesConDireccionIncompleta)
+       (100 * COUNT(DISTINCT ?incompleto) / COUNT(DISTINCT ?inmueble) AS ?porcentajeDireccionIncompleta)
+WHERE {
+  BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?inmueble .
+
+  FILTER EXISTS {
+    {
+      ?inmueble io:hasRealEstateFeature ?activityFeature .
+    }
+    UNION
+    {
+      ?listing io:hasListingFeature ?activityFeature .
+    }
+    ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTimestamp .
+    FILTER(?activityTimestamp >= (?now - "P3M"^^xsd:duration) &&
+           ?activityTimestamp <= ?now)
+  }
+
+  ?inmueble io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality ?localidad .
+
+  OPTIONAL {
+    FILTER (
+      NOT EXISTS { ?postalAddress io:neighborhood ?neighborhood } ||
+      NOT EXISTS { ?postalAddress io:town ?town } ||
+      NOT EXISTS { ?postalAddress io:province ?province } ||
+      NOT EXISTS { ?postalAddress io:municipality ?municipality }
+    )
+    BIND(?inmueble AS ?incompleto)
+  }
+}
+GROUP BY ?localidad
+ORDER BY DESC(?porcentajeDireccionIncompleta) ?localidadLabel

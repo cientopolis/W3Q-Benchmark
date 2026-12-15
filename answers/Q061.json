@@ -1,0 +1,3157 @@
+{
+  "head": {
+    "vars": [
+      "agent",
+      "realEstate",
+      "wkt",
+      "address",
+      "neighborhoodName",
+      "townName",
+      "cityName"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0746078 -35.029752)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "32 y 232"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "Abasto"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0746078 -35.029752)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "32 y 232"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Abasto"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0746078 -35.029752)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "32 y 232"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "Abasto"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0746078 -35.029752)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "32 y 232"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Abasto"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51537136"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.941454648972 -34.894484855647)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "42 Bis Entre 123 y 124 0"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51537136"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.941454648972 -34.894484855647)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "42 Bis Entre 123 y 124 0"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401309277"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.95883 -34.92282)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "8  490"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401309277"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.95883 -34.92282)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "8  490"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.95883 -34.92282)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 48 e/ 14 y 15 . Entre 14 y 15"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.95883 -34.92282)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 48 e/ 14 y 15 . Entre 14 y 15"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.959318 -34.909386)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Barrio Norte, 8 E/ 41 Y 42"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.959318 -34.909386)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Barrio Norte, 8 E/ 41 Y 42"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9452691 -34.9353057)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "66  1105"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9452691 -34.9353057)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "66  1105"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.845246 -34.9525244)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 637 & Diagonal 130, Villa Elvira, Provincia de Buenos Aires, Argentina"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.845246 -34.9525244)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 637 & Diagonal 130, Villa Elvira, Provincia de Buenos Aires, Argentina"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8756434 -34.9782032)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "635 esquina 12 ."
+        },
+        "townName": {
+          "type": "literal",
+          "value": "Parque Sicardi"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8756434 -34.9782032)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "635 esquina 12 ."
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Villa Garibaldi - Parque Sicardi"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8756434 -34.9782032)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "635 esquina 12 ."
+        },
+        "townName": {
+          "type": "literal",
+          "value": "Parque Sicardi"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8756434 -34.9782032)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "635 esquina 12 ."
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Villa Garibaldi - Parque Sicardi"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_10094969"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.944767 -34.908585)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Avenida 1 entre 48 y 49"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_10094969"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.944767 -34.908585)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Avenida 1 entre 48 y 49"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9358846 -34.933428)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "ERL, C. 12 1814, B1906 La Plata, Provincia de Buenos Aires, Argentina"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9358846 -34.933428)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "ERL, C. 12 1814, B1906 La Plata, Provincia de Buenos Aires, Argentina"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8640098 -34.9960541)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "C. 18 6090, B1900 La Plata, Provincia de Buenos Aires, Argentina"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8640098 -34.9960541)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "C. 18 6090, B1900 La Plata, Provincia de Buenos Aires, Argentina"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50363180"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9493396 -34.905559)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "44 N° 306"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50363180"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9493396 -34.905559)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "44 N° 306"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1275704602"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9389316 -34.9372075)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "70 e/ 15 y 16"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1275704602"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9389316 -34.9372075)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "70 e/ 15 y 16"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1159949234"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9443635 -34.9357695)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "17 e/ 66 y 67 s/n"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1159949234"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9443635 -34.9357695)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "17 e/ 66 y 67 s/n"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9363098 -34.9349218)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "9 69 y 70"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9363098 -34.9349218)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "9 69 y 70"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9461292 -34.9365807)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "66 entre 18 y Plaza Sarmiento 1162"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9461292 -34.9365807)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "66 entre 18 y Plaza Sarmiento 1162"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1198286680"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9664337 -34.9092315)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "11 esq 38"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1198286680"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9664337 -34.9092315)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "11 esq 38"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1366297189"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9657244 -34.9088792)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "11 esq 38"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1366297189"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9657244 -34.9088792)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "11 esq 38"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1245132811"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9363705 -34.9229878)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 6 1524 (entre 63 Y 64) PB DC"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1245132811"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9363705 -34.9229878)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 6 1524 (entre 63 Y 64) PB DC"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0747706 -34.8735835)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 21c al 400"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0747706 -34.8735835)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 21c al 400"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0270376 -34.8955556)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "496 E/28 y 29"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0270376 -34.8955556)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "496 E/28 y 29"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360186513"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.082374 -34.8847339)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "449 y 31"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360186513"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.082374 -34.8847339)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "449 y 31"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0712266 -34.9058219)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "467 e/ 142 y 148 0"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0712266 -34.9058219)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "467 e/ 142 y 148 0"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9434242677 -34.9128035936)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "3 1027 e/ 53 y 54 - 2°A"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9434242677 -34.9128035936)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "3 1027 e/ 53 y 54 - 2°A"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360237432"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9118749 -34.9038863)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "132 e/ 9 y 10"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360237432"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9118749 -34.9038863)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "132 e/ 9 y 10"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360031980"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9118749 -34.9038863)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "132 e/ 9 y 10"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360031980"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9118749 -34.9038863)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "132 e/ 9 y 10"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0753612518 -34.8918976543)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "458 0"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0753612518 -34.8918976543)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "458 0"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51838202"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8575176 -34.9948685)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 14 entre 660 y 661"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51838202"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8575176 -34.9948685)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 14 entre 660 y 661"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364843133"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8562584 -35.0009223)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 17 Entre 667 y 668 S/N"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364843133"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8562584 -35.0009223)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 17 Entre 667 y 668 S/N"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_57057642"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.967 -34.953)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "65 Entre 136 y 137 2070"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_57057642"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.967 -34.953)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "65 Entre 136 y 137 2070"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_59631486"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.963 -34.954)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "67 entre 135 y 136 2034"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_59631486"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.963 -34.954)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "67 entre 135 y 136 2034"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.1015722 -34.8613728)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "411 1975"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "Villa Elisa"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.1015722 -34.8613728)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "411 1975"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Villa Elisa"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.1015722 -34.8613728)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "411 1975"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "Villa Elisa"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.1015722 -34.8613728)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "411 1975"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Villa Elisa"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0747719 -34.8804375)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "C. 454 3057, City Bell, Provincia de Buenos Aires, Argentina"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0747719 -34.8804375)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "C. 454 3057, City Bell, Provincia de Buenos Aires, Argentina"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0747719 -34.8804375)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "C. 454 3057, City Bell, Provincia de Buenos Aires, Argentina"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0747719 -34.8804375)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "C. 454 3057, City Bell, Provincia de Buenos Aires, Argentina"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1375914402"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9464667 -34.9428876)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "PH en La Plata (22 Entre 69 y 70)"
+        },
+        "neighborhoodName": {
+          "type": "literal",
+          "value": "Barrio Meridiano V"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1375914402"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9464667 -34.9428876)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "PH en La Plata (22 Entre 69 y 70)"
+        },
+        "neighborhoodName": {
+          "type": "literal",
+          "value": "Barrio Meridiano V"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1456716006"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9450788 -34.9368221)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "18 e/ 66 y 67"
+        },
+        "neighborhoodName": {
+          "type": "literal",
+          "value": "Barrio Meridiano V"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1456716006"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9450788 -34.9368221)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "18 e/ 66 y 67"
+        },
+        "neighborhoodName": {
+          "type": "literal",
+          "value": "Barrio Meridiano V"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0710371 -34.9059385)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0710371 -34.9059385)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0710371 -34.9059385)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.0710371 -34.9059385)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.070396 -34.903935)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.070396 -34.903935)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.070396 -34.903935)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "townName": {
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-58.070396 -34.903935)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "townName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53746595"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9795080256 -34.9121899375)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Av. Montevideo e/ 17 y 18"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "Berisso"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53746595"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9795080256 -34.9121899375)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Av. Montevideo e/ 17 y 18"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Berisso"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52746595"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.882391 -34.8752506)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Edgar Aschieri 4101"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "Berisso"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52746595"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.882391 -34.8752506)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Edgar Aschieri 4101"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Berisso"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1287054352"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9099366 -34.9535422)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "13y98  (8,12 Has)"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1287054352"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9099366 -34.9535422)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "13y98  (8,12 Has)"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398753499"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8962183 -34.879203)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Genova (calle 7) al 3000. Entre Calle 152 y Calle 153"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "Berisso"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398753499"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.8962183 -34.879203)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Genova (calle 7) al 3000. Entre Calle 152 y Calle 153"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Berisso"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1389383093"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9387891 -34.9667902)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 133 Esq. 88 La Raquela"
+        },
+        "neighborhoodName": {
+          "type": "literal",
+          "value": "Barrio La Raquela"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1389383093"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9387891 -34.9667902)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 133 Esq. 88 La Raquela"
+        },
+        "neighborhoodName": {
+          "type": "literal",
+          "value": "Barrio La Raquela"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "35 Entre 20 y 21"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9794221949 -34.9157618352)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "type": "literal",
+          "value": "La Plata"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "realEstate": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "wkt": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9793659 -34.916033)"
+        },
+        "address": {
+          "type": "literal",
+          "value": "Calle 35 Entre 20 y 21 1200"
+        },
+        "cityName": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "La Plata"
+        }
+      }
+    ]
+  }
+}

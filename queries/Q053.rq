@@ -1,0 +1,79 @@
+SELECT ?type ?typeLabel ?avgBefore ?avgAfter ?avgChange
+WHERE {
+  {
+    SELECT ?type (AVG(?price) AS ?avgBefore)
+    WHERE {
+      {
+        SELECT ?listing ?type (MAX(?ts) AS ?latestTs)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?re ;
+                   io:hasListingFeature ?priceFeature .
+          ?re a ?type .
+          ?type rdfs:subClassOf+ rec:RealEstate .
+          FILTER NOT EXISTS {
+            ?re a ?subtype .
+            ?subtype rdfs:subClassOf+ ?type .
+            FILTER(?subtype != ?type)
+          }
+          ?priceFeature a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?ts .
+          FILTER(
+            ?ts >= "2023-09-10T00:00:00-03:00"^^xsd:dateTimeStamp &&
+            ?ts <  "2023-12-10T00:00:00-03:00"^^xsd:dateTimeStamp
+          )
+        }
+        GROUP BY ?listing ?type
+      }
+      ?listing io:hasListingFeature ?latestFeature .
+      ?latestFeature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?latestTs ;
+                     io:hasPriceValue ?priceSpec .
+      ?priceSpec a gr:UnitPriceSpecification ;
+                 gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?price .
+    }
+    GROUP BY ?type
+  }
+
+  {
+    SELECT ?type (AVG(?price) AS ?avgAfter)
+    WHERE {
+      {
+        SELECT ?listing ?type (MAX(?ts) AS ?latestTs)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?re ;
+                   io:hasListingFeature ?priceFeature .
+          ?re a ?type .
+          ?type rdfs:subClassOf+ rec:RealEstate .
+          FILTER NOT EXISTS {
+            ?re a ?subtype .
+            ?subtype rdfs:subClassOf+ ?type .
+            FILTER(?subtype != ?type)
+          }
+          ?priceFeature a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?ts .
+          FILTER(
+            ?ts >= "2024-09-10T00:00:00-03:00"^^xsd:dateTimeStamp &&
+            ?ts <  "2024-12-10T00:00:00-03:00"^^xsd:dateTimeStamp
+          )
+        }
+        GROUP BY ?listing ?type
+      }
+      ?listing io:hasListingFeature ?latestFeature .
+      ?latestFeature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?latestTs ;
+                     io:hasPriceValue ?priceSpec .
+      ?priceSpec a gr:UnitPriceSpecification ;
+                 gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?price .
+    }
+    GROUP BY ?type
+  }
+
+  BIND((?avgAfter - ?avgBefore) / ?avgBefore * 100 AS ?avgChange)
+  OPTIONAL { ?type rdfs:label ?typeLabel }
+}
+ORDER BY DESC(ABS(?avgChange))
+LIMIT 1

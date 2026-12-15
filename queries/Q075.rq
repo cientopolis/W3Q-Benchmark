@@ -1,0 +1,56 @@
+SELECT ?place (AVG(?price) AS ?avgPrice)
+WHERE {
+
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    FILTER EXISTS {
+        {
+            ?realEstate io:hasRealEstateFeature ?f .
+        }
+        UNION {
+            ?listing io:hasListingFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+
+    ?realEstate rec:includes ?space .
+    ?space geo:hasGeometry/geo:asWKT ?point .
+
+    ?place a ter:Locality ;
+           geo:hasGeometry/geo:asWKT ?polygon .
+
+    FILTER(geof:sfWithin(?point, ?polygon))
+
+    {
+        SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+        WHERE {
+
+            ?listing io:hasListingFeature ?priceF .
+
+            ?priceF a io:BasePrice ;
+                    io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+            FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+        }
+        GROUP BY ?listing
+    }
+
+    ?listing io:hasListingFeature ?priceF .
+
+    ?priceF a io:BasePrice ;
+            io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+            io:hasPriceValue ?priceSpec .
+
+    ?priceSpec gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?price .
+
+}
+GROUP BY ?place
+ORDER BY DESC(?avgPrice)
+LIMIT 1

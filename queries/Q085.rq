@@ -1,0 +1,41 @@
+SELECT DISTINCT ?l1 ?l2
+WHERE {
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+    ?l1 a pronto:RealEstateListing ;
+    sioc:about ?realEstate1 .
+    FILTER EXISTS {
+        {
+            ?realEstate1 io:hasRealEstateFeature ?activity1 .
+        }
+        UNION {
+            ?l1 sioc:about ?realEstate1 ;
+                io:hasListingFeature ?activity1 .
+        }
+        ?activity1 io:hasTime/time:inXSDDateTimeStamp ?activityTs1 .
+        FILTER(?activityTs1 >= (?now - "P3M"^^xsd:duration) && ?activityTs1 <= ?now)
+    }
+    ?realEstate1 rec:includes ?space1 .
+    ?space1 geo:hasGeometry ?g1 .
+    ?g1 geo:asWKT ?p1 .
+
+    ?l2 a pronto:RealEstateListing ;
+    sioc:about ?realEstate2 .
+    FILTER EXISTS {
+        {
+            ?realEstate2 io:hasRealEstateFeature ?activity2 .
+        }
+        UNION {
+            ?l2 sioc:about ?realEstate2 ;
+                io:hasListingFeature ?activity2 .
+        }
+        ?activity2 io:hasTime/time:inXSDDateTimeStamp ?activityTs2 .
+        FILTER(?activityTs2 >= (?now - "P3M"^^xsd:duration) && ?activityTs2 <= ?now)
+    }
+    ?realEstate2 rec:includes ?space2 .
+    ?space2 geo:hasGeometry ?g2 .
+    ?g2 geo:asWKT ?p2 .
+
+    FILTER(?l1 != ?l2)
+
+  FILTER(geof:distance(?p1, ?p2, uom:metre) <= 30)
+}

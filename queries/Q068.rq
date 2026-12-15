@@ -1,0 +1,47 @@
+SELECT ?type (AVG(?days) AS ?avgDays)
+WHERE {
+
+    {
+        SELECT ?re ?type
+        (ofn:secondsBetween(?first, ?exitDate) / 86400 AS ?days)
+        WHERE {
+
+            ?re a ?type .
+            FILTER NOT EXISTS {
+                ?re a ?subtype .
+                ?subtype rdfs:subClassOf+ ?type .
+                FILTER(?subtype != ?type)
+            }
+            {
+                SELECT ?re ?now ?windowStart ?windowEnd
+                       (MIN(?ts) AS ?first) (MAX(?ts) AS ?last)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    BIND((?now - "P6M"^^xsd:duration) AS ?windowStart)
+                    BIND((?now - "P3M"^^xsd:duration) AS ?windowEnd)
+
+                    {
+                        ?re a rec:RealEstate .
+                        ?re io:hasRealEstateFeature ?f .
+                    }
+                    UNION
+                    {
+                        ?listing sioc:about ?re ;
+                        io:hasListingFeature ?f .
+                    }
+
+                    ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts <= ?now)
+                }
+                GROUP BY ?re ?now ?windowStart ?windowEnd
+            }
+            FILTER(?last >= ?windowStart && ?last <= ?windowEnd)
+            BIND((?last + "P3M"^^xsd:duration) AS ?exitDate)
+
+        }
+    }
+
+}
+GROUP BY ?type
+HAVING(AVG(?days) > 365)
+ORDER BY DESC(?avgDays)

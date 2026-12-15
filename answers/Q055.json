@@ -1,0 +1,626 @@
+{
+  "head": {
+    "vars": [
+      "inmueble",
+      "type",
+      "surfaceType",
+      "surfaceValue",
+      "unit",
+      "mean",
+      "variance",
+      "score"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1104254670"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CoveredSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "218"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "58.27778"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1804.8118"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "14.135098"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1287054352"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#TotalSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "81250"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "7266.4165"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "4.9779882E8"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "10.995548"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_46718948"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CoveredSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "196.0"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "58.27778"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1804.8118"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "10.509357"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1104254670"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#TotalSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "200"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "64.625"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1799.1094"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "10.186368"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_46718948"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#TotalSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "196.0"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "64.625"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1799.1094"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9.593297"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#TotalSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "990"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "335.45456"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "53326.79"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "8.034042"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CoveredSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "177.0"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "116.454544"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "654.4297"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "5.6014457"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1487525660"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#TotalSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "130"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "64.625"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1799.1094"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "2.375559"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CoveredSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "120"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "58.27778"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1804.8118"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "2.1108198"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CoveredSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "116.454544"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "654.4297"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "2.0306747"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CoveredSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "58.27778"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1804.8118"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1.8177762"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#TotalSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "120"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "64.625"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1799.1094"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1.7043936"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1112420858"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CoveredSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "112"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "58.27778"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1804.8118"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1.5991014"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1112420858"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#TotalSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "117"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "64.625"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1799.1094"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1.5247214"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1487525660"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CoveredSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "110"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "58.27778"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1804.8118"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1.4822533"
+        }
+      },
+      {
+        "inmueble": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360186513"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "surfaceType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CoveredSurface"
+        },
+        "surfaceValue": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "88.0"
+        },
+        "unit": {
+          "type": "literal",
+          "value": "m²"
+        },
+        "mean": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "116.454544"
+        },
+        "variance": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "654.4297"
+        },
+        "score": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1.237201"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "head": {
+    "vars": [
+      "typeNow",
+      "roomRangeNow",
+      "ageNow",
+      "surfaceNow",
+      "typePast",
+      "roomRangePast",
+      "agePast",
+      "surfacePast",
+      "sameProduct"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "typeNow": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "roomRangeNow": {
+          "type": "literal",
+          "value": "2"
+        },
+        "ageNow": {
+          "type": "literal",
+          "value": "6-10"
+        },
+        "surfaceNow": {
+          "type": "literal",
+          "value": "<50 m²"
+        },
+        "typePast": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "roomRangePast": {
+          "type": "literal",
+          "value": "2"
+        },
+        "agePast": {
+          "type": "literal",
+          "value": "6-10"
+        },
+        "surfacePast": {
+          "type": "literal",
+          "value": "<50 m²"
+        },
+        "sameProduct": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  }
+}

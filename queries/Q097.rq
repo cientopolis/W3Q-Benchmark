@@ -1,0 +1,147 @@
+SELECT
+?typeNow ?roomRangeNow ?ageNow ?surfaceNow
+?typePast ?roomRangePast ?agePast ?surfacePast
+(
+    ?typeNow = ?typePast &&
+    ?roomRangeNow = ?roomRangePast &&
+    ?ageNow = ?agePast &&
+    ?surfaceNow = ?surfacePast
+    AS ?sameProduct
+)
+WHERE {
+
+
+    {
+        SELECT ?typeNow ?roomRangeNow ?ageNow ?surfaceNow (COUNT(DISTINCT ?re) AS ?countNow)
+        WHERE {
+
+            ?re a ?typeNow .
+            FILTER NOT EXISTS {
+                ?subtype rdfs:subClassOf+ ?typeNow .
+                FILTER(?subtype != ?typeNow)
+                ?re a ?subtype .
+            }
+
+            ?re rec:includes ?building ;
+            rec:includes ?space ;
+            io:hasRealEstateFeature ?surfaceFeature, ?ageFeature .
+
+            ?building pronto:has_number_of_rooms ?roomsNow .
+            BIND(IF(?roomsNow = 1, "1", IF(?roomsNow = 2, "2", "3 o más")) AS ?roomRangeNow)
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+            ter:Localidad_771_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+
+            ?surfaceFeature a io:TotalSurface ;
+            io:hasSurfaceValue/gr:hasValue ?surface .
+
+            ?ageFeature a io:PropertyAge ;
+            io:hasLiteralValue ?age .
+            BIND(
+                IF(?age <= 5, "0-5",
+                    IF(?age <= 10, "6-10",
+                        IF(?age <= 20, "11-20", "20+")))
+                AS ?ageNow
+            )
+
+            BIND(
+                IF(?surface < 50, "<50 m²",
+                    IF(?surface < 100, "50-99 m²",
+                        IF(?surface < 150, "100-149 m²",
+                            IF(?surface < 200, "150-199 m²",
+                                "200+ m²"))))
+                AS ?surfaceNow
+            )
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            FILTER EXISTS {
+                {
+                    ?re io:hasRealEstateFeature ?f .
+                }
+                UNION {
+                    ?listing sioc:about ?re ;
+                    io:hasListingFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+        }
+        GROUP BY ?typeNow ?roomRangeNow ?ageNow ?surfaceNow
+        ORDER BY DESC(?countNow)
+        LIMIT 1
+    }
+
+    {
+        SELECT ?typePast ?roomRangePast ?agePast ?surfacePast (COUNT(DISTINCT ?re) AS ?countPast)
+        WHERE {
+
+            ?re a ?typePast .
+            FILTER NOT EXISTS {
+                ?subtype rdfs:subClassOf+ ?typePast .
+                FILTER(?subtype != ?typePast)
+                ?re a ?subtype .
+            }
+
+            ?re rec:includes ?building ;
+            rec:includes ?space ;
+            io:hasRealEstateFeature ?surfaceFeature, ?ageFeature .
+
+            ?building pronto:has_number_of_rooms ?roomsPast .
+            BIND(IF(?roomsPast = 1, "1", IF(?roomsPast = 2, "2", "3 o más")) AS ?roomRangePast)
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+            ter:Localidad_771_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+
+            ?surfaceFeature a io:TotalSurface ;
+            io:hasSurfaceValue/gr:hasValue ?surface .
+
+            ?ageFeature a io:PropertyAge ;
+            io:hasLiteralValue ?age .
+            BIND(
+                IF(?age <= 5, "0-5",
+                    IF(?age <= 10, "6-10",
+                        IF(?age <= 20, "11-20", "20+")))
+                AS ?agePast
+            )
+
+            BIND(
+                IF(?surface < 50, "<50 m²",
+                    IF(?surface < 100, "50-99 m²",
+                        IF(?surface < 150, "100-149 m²",
+                            IF(?surface < 200, "150-199 m²",
+                                "200+ m²"))))
+                AS ?surfacePast
+            )
+
+            FILTER EXISTS {
+                {
+                    ?re io:hasRealEstateFeature ?f .
+                }
+                UNION {
+                    ?listing sioc:about ?re ;
+                    io:hasListingFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                FILTER(
+                    ?ts >= (?now - "P25M15D"^^xsd:duration) &&
+                    ?ts <= (?now - "P22M15D"^^xsd:duration)
+                )
+
+            }
+
+        }
+        GROUP BY ?typePast ?roomRangePast ?agePast ?surfacePast
+        ORDER BY DESC(?countPast)
+        LIMIT 1
+    }
+}

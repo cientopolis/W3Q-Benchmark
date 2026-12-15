@@ -1,0 +1,42 @@
+SELECT
+    (AVG(?daysInFlow) AS ?averageDaysInFlow)
+    (COUNT(DISTINCT ?realEstate) AS ?numberOfProperties)
+WHERE {
+    {
+        SELECT ?realEstate
+               (ofn:secondsBetween(?firstSeen, (?lastSeen + "P3M"^^xsd:duration)) / 86400 AS ?daysInFlow)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?realEstate a io:Land .
+
+            {
+                SELECT ?realEstate
+                       (MIN(?timestamp) AS ?firstSeen)
+                       (MAX(?timestamp) AS ?lastSeen)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+                    ?realEstate a io:Land .
+
+                    {
+                        ?realEstate io:hasRealEstateFeature ?feature .
+                    }
+                    UNION
+                    {
+                        ?listing sioc:about ?realEstate ;
+                                 io:hasListingFeature ?feature .
+                    }
+
+                    ?feature io:hasTime/time:inXSDDateTimeStamp ?timestamp .
+
+                    FILTER(?timestamp <= ?now)
+                }
+                GROUP BY ?realEstate
+            }
+
+            FILTER(?lastSeen >= (?now - "P27M"^^xsd:duration) &&
+                   ?lastSeen <= (?now - "P3M"^^xsd:duration))
+        }
+    }
+}

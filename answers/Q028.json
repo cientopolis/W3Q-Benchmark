@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "town",
+      "newRealEstates"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata"
+        },
+        "newRealEstates": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "10"
+        }
+      }
+    ]
+  }
+}

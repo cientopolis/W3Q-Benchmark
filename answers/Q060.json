@@ -1,0 +1,37 @@
+{
+  "head": {
+    "vars": [
+      "re",
+      "type",
+      "roomRange",
+      "ageRange",
+      "surfaceRange"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "re": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1112420858"
+        },
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "roomRange": {
+          "type": "literal",
+          "value": "1"
+        },
+        "ageRange": {
+          "type": "literal",
+          "value": "6-10"
+        },
+        "surfaceRange": {
+          "type": "literal",
+          "value": "100-149 m²"
+        }
+      }
+    ]
+  }
+}

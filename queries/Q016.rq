@@ -1,0 +1,119 @@
+SELECT ?avgDepto ?avgCasa (?avgDepto - ?avgCasa AS ?diffPrice) (?avgDepto > ?avgCasa AS ?aptAreMoreExpensive)
+WHERE {
+    {
+        SELECT (AVG(?price) AS ?avgDepto)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+            sioc:about ?realEstate .
+            ?realEstate a io:Apartment ;
+            rec:includes ?space, ?building .
+            ?building pronto:has_number_of_rooms ?number .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+            {
+                ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+            }
+            FILTER(geof:sfWithin(?wkt, ?polygon ))
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceTimestamp)
+                WHERE {
+
+                    ?listing sioc:about ?realEstate ;
+                    io:hasListingFeature ?priceFeature2 .
+
+                    ?priceFeature2 a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec2 ;
+                    io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+                    FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+                    ?priceSpec2 a gr:UnitPriceSpecification ;
+                    gr:hasCurrency "USD" .
+                }
+                GROUP BY ?listing
+            }
+            ?listing io:hasListingFeature ?priceFeature .
+            ?priceFeature a io:BasePrice ;
+            io:hasPriceValue ?priceSpec ;
+            io:hasTime/time:inXSDDateTimeStamp ?latestPriceTimestamp .
+            ?priceSpec a gr:UnitPriceSpecification ;
+            gr:hasCurrency "USD" ;
+            gr:hasCurrencyValue ?price .
+
+            FILTER EXISTS {
+                {
+                    ?listing io:hasListingFeature ?f .
+                }
+                UNION
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+            FILTER(?number = 2)
+        }
+    }
+
+    {
+
+        SELECT (AVG(?price) AS ?avgCasa)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+            sioc:about ?realEstate .
+            ?realEstate a io:House ;
+            rec:includes ?space, ?building .
+            ?building pronto:has_number_of_rooms ?number .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+            {
+                ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+            }
+            FILTER(geof:sfWithin(?wkt, ?polygon ))
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceTimestamp)
+                WHERE {
+
+                    ?listing sioc:about ?realEstate ;
+                    io:hasListingFeature ?priceFeature2 .
+
+                    ?priceFeature2 a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec2 ;
+                    io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp .
+                    FILTER(?priceTimestamp >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?priceTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+                    ?priceSpec2 a gr:UnitPriceSpecification ;
+                    gr:hasCurrency "USD" .
+                }
+                GROUP BY ?listing
+            }
+            ?listing io:hasListingFeature ?priceFeature .
+            ?priceFeature a io:BasePrice ;
+            io:hasPriceValue ?priceSpec ;
+            io:hasTime/time:inXSDDateTimeStamp ?latestPriceTimestamp .
+            ?priceSpec a gr:UnitPriceSpecification ;
+            gr:hasCurrency "USD" ;
+            gr:hasCurrencyValue ?price .
+
+            FILTER EXISTS {
+                {
+                    ?listing io:hasListingFeature ?f .
+                }
+                UNION
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+            FILTER(?number = 2)
+        }
+    }
+}

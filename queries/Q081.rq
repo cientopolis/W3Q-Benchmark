@@ -1,0 +1,38 @@
+SELECT (AVG(?age) AS ?avgAge)
+WHERE {
+
+    {
+        SELECT DISTINCT ?realEstate ?age WHERE {
+            ?realEstate a io:Apartment ;
+            io:hasRealEstateFeature ?ageF ;
+            rec:includes ?space .
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+            {
+                ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+            }
+            FILTER(geof:sfWithin(?wkt, ?polygon ))
+
+
+            FILTER EXISTS {
+
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+                UNION {
+                    ?listing io:hasListingFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+
+            }
+
+            ?ageF a io:PropertyAge ;
+            io:hasLiteralValue ?age ;
+            io:hasTime/time:inXSDDateTimeStamp ?date .
+
+        }
+    }
+}

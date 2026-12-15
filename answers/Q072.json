@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "type",
+      "avgDaysOnMarket"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "type": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "avgDaysOnMarket": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "359.2"
+        }
+      }
+    ]
+  }
+}

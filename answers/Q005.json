@@ -1,0 +1,30 @@
+{
+  "head": {
+    "vars": [
+      "stockInicial",
+      "stockFinal",
+      "delta"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "stockInicial": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        },
+        "stockFinal": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "delta": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      }
+    ]
+  }
+}

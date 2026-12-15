@@ -1,0 +1,36 @@
+{
+  "head": {
+    "vars": [
+      "berissoCount",
+      "ensenadaCount",
+      "diff",
+      "berissoHasMoreRE"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "berissoCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "4"
+        },
+        "ensenadaCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "diff": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "berissoHasMoreRE": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+SELECT ?agency ?town ?type (COUNT(DISTINCT ?listing) AS ?numListings)
+WHERE {
+
+    ?listing a pronto:RealEstateListing ;
+    sioc:about ?re ;
+    sioc:has_creator ?agency .
+
+    ?re a ?type ;
+    rec:includes ?space ;
+    io:hasRealEstateFeature ?addrF .
+
+    ?addrF io:hasAddressValue ?addrSpec .
+    ?addrSpec  io:town ?town .
+    FILTER NOT EXISTS {
+        ?re a ?subtype .
+        ?subtype rdfs:subClassOf+ ?type .
+        FILTER(?subtype != ?type)
+    }
+}
+GROUP BY ?agency ?town ?type
+ORDER BY DESC(?numListings)

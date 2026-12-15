@@ -1,0 +1,24 @@
+{
+  "head": {
+    "vars": [
+      "avgClosed",
+      "avgOpen"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "avgClosed": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "400000.0"
+        },
+        "avgOpen": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "110000.0"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+SELECT ?town ?countBefore ?countAfter (?countAfter - ?countBefore AS ?growth)
+WHERE {
+    {
+        SELECT ?town
+               (COUNT(DISTINCT ?beforeEstate) AS ?countBefore)
+               (COUNT(DISTINCT ?afterEstate) AS ?countAfter)
+        WHERE {
+            ?listing sioc:about ?realEstate .
+            ?realEstate io:hasRealEstateFeature ?addressFeature .
+            ?addressFeature io:hasAddressValue ?addressValue .
+            ?addressValue io:town ?town .
+
+            {
+                {
+                    {
+                        ?listing io:hasListingFeature ?activityFeature .
+                    }
+                    UNION
+                    {
+                        ?realEstate io:hasRealEstateFeature ?activityFeature .
+                    }
+                    ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts >= "2025-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                           ?ts <= "2025-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+                    BIND(?realEstate AS ?beforeEstate)
+                }
+                UNION
+                {
+                    {
+                        ?listing io:hasListingFeature ?activityFeature .
+                    }
+                    UNION
+                    {
+                        ?realEstate io:hasRealEstateFeature ?activityFeature .
+                    }
+                    ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                           ?ts <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+                    BIND(?realEstate AS ?afterEstate)
+                }
+            }
+        }
+        GROUP BY ?town
+    }
+    FILTER(?countAfter > ?countBefore)
+}
+ORDER BY DESC(?growth)

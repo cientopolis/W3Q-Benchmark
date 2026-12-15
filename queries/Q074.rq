@@ -1,0 +1,43 @@
+SELECT ?place (AVG(?surface) AS ?avgSurface)
+WHERE {
+
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate .
+
+    ?realEstate a io:Land ;
+                rec:includes ?space ;
+                io:hasRealEstateFeature ?surfaceFeature .
+
+    FILTER EXISTS {
+
+        {
+            ?realEstate io:hasRealEstateFeature ?f .
+        }
+        UNION
+        {
+            ?listing io:hasListingFeature ?f .
+        }
+
+        ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+        FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+    }
+
+    ?space geo:hasGeometry/geo:asWKT ?point .
+
+    ?place a ter:Locality ;
+           geo:hasGeometry/geo:asWKT ?polygon .
+
+    FILTER(geof:sfWithin(?point, ?polygon))
+
+    ?surfaceFeature a io:TotalSurface ;
+                    io:hasSurfaceValue ?surfaceSpec .
+
+    ?surfaceSpec gr:hasValue ?surface .
+
+}
+GROUP BY ?place
+ORDER BY DESC(?avgSurface)
+LIMIT 1

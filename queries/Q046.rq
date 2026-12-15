@@ -1,0 +1,25 @@
+SELECT ?wkt (COUNT(DISTINCT ?re2) AS ?numRealEstates)
+WHERE {
+
+  ?re1 rec:includes ?space1 .
+  ?space1 geo:hasGeometry/geo:asWKT ?wkt .
+
+  ?re2 rec:includes ?space2 .
+  ?space2 geo:hasGeometry/geo:asWKT ?wkt2 .
+
+
+    {
+        ter:Departamento_06441_La_Plata geo:hasGeometry/geo:asWKT ?polygon .
+    }
+
+    FILTER(?re1 != ?re2)
+    FILTER(geof:sfWithin(?wkt, ?polygon))
+    FILTER(geof:sfWithin(?wkt2, ?polygon))
+    FILTER(
+    geof:distance(?wkt, ?wkt2, uom:metre) <= 50
+  )
+
+}
+GROUP BY ?wkt
+ORDER BY DESC(?numRealEstates)
+LIMIT 1

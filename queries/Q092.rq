@@ -1,0 +1,9 @@
+SELECT ?month (COUNT(?listing) AS ?numListings)
+WHERE {
+    ?listing a pronto:RealEstateListing ;
+             dcterms:issued ?date .
+
+    BIND(MONTH(?date) AS ?month)
+}
+GROUP BY ?month
+ORDER BY DESC(?numListings)

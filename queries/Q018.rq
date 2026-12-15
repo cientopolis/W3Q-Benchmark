@@ -1,0 +1,67 @@
+SELECT (AVG(?price / ?surface) AS ?priceAVG) {
+
+    ?listing sioc:about ?realEstate .
+    ?realEstate a io:Apartment .
+    ?realEstate rec:includes ?building .
+    ?building pronto:has_number_of_rooms ?rooms .
+    FILTER (?rooms = "2"^^xsd:integer)
+
+    ?realEstate io:hasRealEstateFeature ?ageFeature .
+    ?ageFeature a io:PropertyAge ;
+    io:hasLiteralValue ?age .
+    FILTER (?age >= "30"^^xsd:integer && ?age <= "40"^^xsd:integer) .
+
+    ?realEstate rec:includes ?space .
+    ?space geo:hasGeometry ?geom .
+    ?geom geo:asWKT ?wkt .
+    FILTER(geof:sfWithin(?wkt, "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.968545 -34.900609, -57.975368 -34.906276, -57.96833 -34.911273, -57.961807 -34.905572, -57.968545 -34.900609))"^^geo:wktLiteral))
+
+    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+    FILTER EXISTS {
+        {
+            ?realEstate io:hasRealEstateFeature ?activityFeature .
+        }
+        UNION {
+            ?listing io:hasListingFeature ?activityFeature .
+        }
+        ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTimestamp .
+        FILTER(?activityTimestamp >= (?now - "P3M"^^xsd:duration) &&
+               ?activityTimestamp <= ?now)
+    }
+
+    {
+        SELECT ?listing (MAX(?dateTime) AS ?latestDate)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing io:hasListingFeature ?priceFeature .
+
+            ?priceFeature a io:BasePrice ;
+            io:hasTime/time:inXSDDateTimeStamp ?dateTime .
+
+            FILTER(
+                ?dateTime >= (?now - "P3M"^^xsd:duration) && ?dateTime <= ?now
+            )
+        }
+        GROUP BY ?listing
+    }
+
+    ?listing io:hasListingFeature ?priceFeature .
+
+    ?priceFeature a io:BasePrice ;
+    io:hasTime/time:inXSDDateTimeStamp ?latestDate ;
+    io:hasPriceValue ?priceSpec .
+
+    ?priceSpec a gr:UnitPriceSpecification ;
+    gr:hasCurrency "USD" ;
+    gr:hasCurrencyValue ?price .
+
+    ?realEstate io:hasRealEstateFeature ?surfaceFeature .
+
+    ?surfaceFeature a io:TotalSurface ;
+    io:hasSurfaceValue ?surfaceSpec .
+
+    ?surfaceSpec a pronto:SizeSpecification ;
+    gr:hasValue ?surface .
+
+}

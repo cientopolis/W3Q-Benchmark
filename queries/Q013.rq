@@ -1,0 +1,70 @@
+SELECT (AVG(?price / ?surface) AS ?priceAVG)
+WHERE {
+    {
+        SELECT DISTINCT ?realEstate ?listing ?price ?surface
+        WHERE {
+
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+
+            ?realEstate a io:Land ;
+                        rec:includes ?space .
+
+            ?space geo:hasGeometry/geo:asWKT ?wkt .
+
+            ?barrio a ter:GatedNeighborhood ;
+                    ter:locatedIn ter:Departamento_06441_La_Plata ;
+                    geo:hasGeometry/geo:asWKT ?polygon .
+
+            FILTER(geof:sfWithin(?wkt, ?polygon))
+
+
+            FILTER EXISTS {
+                {
+                    ?realEstate io:hasRealEstateFeature ?f .
+                }
+                UNION {
+                    ?listing io:hasListingFeature ?f .
+                }
+
+                ?f io:hasTime/time:inXSDDateTimeStamp ?ts .
+
+                FILTER(?ts >= (?now - "P3M"^^xsd:duration) && ?ts <= ?now)
+            }
+
+
+            {
+                SELECT ?listing (MAX(?ts) AS ?latestDate)
+                WHERE {
+                    ?listing io:hasListingFeature ?f .
+                    ?f a io:BasePrice ;
+                       io:hasTime/time:inXSDDateTimeStamp ?ts .
+                    FILTER(?ts >= ("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp - "P3M"^^xsd:duration) && ?ts <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+                }
+                GROUP BY ?listing
+            }
+
+
+            ?listing io:hasListingFeature ?priceFeature .
+
+            ?priceFeature a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?latestDate ;
+                          io:hasPriceValue ?priceSpec .
+
+            ?priceSpec a gr:UnitPriceSpecification ;
+                       gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?price .
+
+
+            ?realEstate io:hasRealEstateFeature ?surfaceFeature .
+
+            ?surfaceFeature a io:TotalSurface ;
+                            io:hasSurfaceValue ?surfaceSpec .
+
+            ?surfaceSpec a pronto:SizeSpecification ;
+                         gr:hasValue ?surface .
+        }
+    }
+}

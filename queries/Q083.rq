@@ -1,0 +1,87 @@
+SELECT (?avgPreventa - ?avgOld AS ?diffPricePerM2)
+       ?avgPreventa ?avgOld
+WHERE {
+    {
+        SELECT (AVG(?price / ?surface) AS ?avgPreventa)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate ;
+                     io:hasListingFeature ?preventaFeature .
+            ?realEstate a io:Apartment ;
+                        rec:includes ?building ;
+                        io:hasRealEstateFeature ?surfaceFeature .
+            ?building pronto:has_number_of_rooms 2 .
+
+            ?preventaFeature a io:PreSale ;
+                             io:hasLiteralValue true .
+
+            ?surfaceFeature a io:TotalSurface ;
+                            io:hasSurfaceValue/gr:hasValue ?surface .
+
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    ?listing io:hasListingFeature ?priceFeature .
+                    ?priceFeature a io:BasePrice ;
+                                  io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp ;
+                                  io:hasPriceValue/gr:hasCurrency ?currency .
+                    FILTER(?currency = "USD" &&
+                           ?priceTimestamp >= (?now - "P3M"^^xsd:duration) &&
+                           ?priceTimestamp <= ?now)
+                }
+                GROUP BY ?listing
+            }
+
+            ?listing io:hasListingFeature ?latestPriceFeature .
+            ?latestPriceFeature a io:BasePrice ;
+                                io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                                io:hasPriceValue ?priceSpec .
+            ?priceSpec gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?price .
+        }
+    }
+
+    {
+        SELECT (AVG(?price / ?surface) AS ?avgOld)
+        WHERE {
+            BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?realEstate .
+            ?realEstate a io:Apartment ;
+                        rec:includes ?building ;
+                        io:hasRealEstateFeature ?ageFeature, ?surfaceFeature .
+            ?building pronto:has_number_of_rooms 2 .
+
+            ?ageFeature a io:PropertyAge ;
+                        io:hasLiteralValue 10 .
+            ?surfaceFeature a io:TotalSurface ;
+                            io:hasSurfaceValue/gr:hasValue ?surface .
+
+            {
+                SELECT ?listing (MAX(?priceTimestamp) AS ?latestPriceDate)
+                WHERE {
+                    BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
+                    ?listing io:hasListingFeature ?priceFeature .
+                    ?priceFeature a io:BasePrice ;
+                                  io:hasTime/time:inXSDDateTimeStamp ?priceTimestamp ;
+                                  io:hasPriceValue/gr:hasCurrency ?currency .
+                    FILTER(?currency = "USD" &&
+                           ?priceTimestamp >= (?now - "P3M"^^xsd:duration) &&
+                           ?priceTimestamp <= ?now)
+                }
+                GROUP BY ?listing
+            }
+
+            ?listing io:hasListingFeature ?latestPriceFeature .
+            ?latestPriceFeature a io:BasePrice ;
+                                io:hasTime/time:inXSDDateTimeStamp ?latestPriceDate ;
+                                io:hasPriceValue ?priceSpec .
+            ?priceSpec gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?price .
+        }
+    }
+}

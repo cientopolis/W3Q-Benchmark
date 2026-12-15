@@ -1,0 +1,56 @@
+{
+  "head": {
+    "vars": [
+      "agent",
+      "stock"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "stock": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "22"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "stock": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "10"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Ashley_Thompson"
+        },
+        "stock": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "6"
+        }
+      },
+      {
+        "agent": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Stephanie_Flores"
+        },
+        "stock": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        }
+      }
+    ]
+  }
+}

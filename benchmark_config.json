@@ -1,0 +1,6 @@
+{
+  "reference_now": "2026-05-01T00:00:00",
+  "activity_window": "P3M",
+  "price_currency": "USD",
+  "context_policy_version": "real-estate-text2sparql-v2"
+}

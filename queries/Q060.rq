@@ -1,0 +1,92 @@
+SELECT DISTINCT ?re ?type ?roomRange ?ageRange ?surfaceRange
+WHERE {
+    {
+        SELECT ?type ?roomRange ?ageRange ?surfaceRange (COUNT(DISTINCT ?candidate) AS ?count)
+        WHERE {
+            ?candidate a ?type ;
+                       rec:includes ?candidateSpace ;
+                       rec:includes ?candidateBuilding ;
+                       io:hasRealEstateFeature ?candidateAgeFeature, ?candidateSurfaceFeature .
+            ?type rdfs:subClassOf+ rec:RealEstate .
+            FILTER(?type != rec:RealEstate)
+            FILTER NOT EXISTS {
+                ?candidate a ?candidateSubtype .
+                ?candidateSubtype rdfs:subClassOf+ ?type .
+                FILTER(?candidateSubtype != ?type)
+            }
+
+            ?candidateSpace geo:hasGeometry/geo:asWKT ?candidateWkt .
+            FILTER(
+                geof:distance(
+                    ?candidateWkt,
+                    "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.943570 -34.909167)"^^geo:wktLiteral,
+                    uom:metre
+                ) <= 1000
+            )
+
+            ?candidateBuilding pronto:has_number_of_rooms ?rooms .
+            BIND(IF(?rooms = 1, "1", IF(?rooms = 2, "2", "3 o más")) AS ?roomRange)
+
+            ?candidateAgeFeature a io:PropertyAge ;
+                                 io:hasLiteralValue ?age .
+            ?candidateSurfaceFeature a io:TotalSurface ;
+                                     io:hasSurfaceValue/gr:hasValue ?surface .
+
+            BIND(
+                IF(?age <= 5, "0-5",
+                    IF(?age <= 10, "6-10",
+                        IF(?age <= 20, "11-20", "20+")))
+                AS ?ageRange
+            )
+            BIND(
+                IF(?surface < 50, "<50 m²",
+                    IF(?surface < 100, "50-99 m²",
+                        IF(?surface < 150, "100-149 m²",
+                            IF(?surface < 200, "150-199 m²", "200+ m²"))))
+                AS ?surfaceRange
+            )
+        }
+        GROUP BY ?type ?roomRange ?ageRange ?surfaceRange
+        ORDER BY DESC(?count)
+        LIMIT 1
+    }
+
+    ?re a ?type ;
+        rec:includes ?space ;
+        rec:includes ?building ;
+        io:hasRealEstateFeature ?ageFeature, ?surfaceFeature .
+    ?type rdfs:subClassOf+ rec:RealEstate .
+    FILTER(?type != rec:RealEstate)
+    FILTER NOT EXISTS {
+        ?re a ?subtype .
+        ?subtype rdfs:subClassOf+ ?type .
+        FILTER(?subtype != ?type)
+    }
+    ?space geo:hasGeometry/geo:asWKT ?wkt .
+    FILTER(
+        geof:distance(
+            ?wkt,
+            "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.943570 -34.909167)"^^geo:wktLiteral,
+            uom:metre
+        ) <= 1000
+    )
+    ?building pronto:has_number_of_rooms ?rooms .
+    ?ageFeature a io:PropertyAge ;
+                io:hasLiteralValue ?age .
+    ?surfaceFeature a io:TotalSurface ;
+                    io:hasSurfaceValue/gr:hasValue ?surface .
+
+    FILTER(IF(?rooms = 1, "1", IF(?rooms = 2, "2", "3 o más")) = ?roomRange)
+    FILTER(
+        IF(?age <= 5, "0-5",
+            IF(?age <= 10, "6-10",
+                IF(?age <= 20, "11-20", "20+"))) = ?ageRange
+    )
+    FILTER(
+        IF(?surface < 50, "<50 m²",
+            IF(?surface < 100, "50-99 m²",
+                IF(?surface < 150, "100-149 m²",
+                    IF(?surface < 200, "150-199 m²", "200+ m²")))) = ?surfaceRange
+    )
+}
+ORDER BY ?re

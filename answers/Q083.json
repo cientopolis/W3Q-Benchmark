@@ -1,0 +1,30 @@
+{
+  "head": {
+    "vars": [
+      "diffPricePerM2",
+      "avgPreventa",
+      "avgOld"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "diffPricePerM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "180.8479"
+        },
+        "avgPreventa": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1379.3103"
+        },
+        "avgOld": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "1198.4624"
+        }
+      }
+    ]
+  }
+}
