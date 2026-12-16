@@ -59,3 +59,10 @@ For each model, these counters should add up to the number of questions with non
 `invalid_queries_without_nonempty_result` + `invalid_queries_with_nonempty_result` + `generation_errors` + `validated_queries`
 
 `validated_query_outcomes` describes only locally valid queries. `summary` is the mutually exclusive final-status count; `pipeline_summary` is a stage-by-stage view, so its counters should not be added to `summary`.
+
+## License
+
+This benchmark is licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
