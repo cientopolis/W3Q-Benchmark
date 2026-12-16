@@ -8,6 +8,8 @@ This README explains how to interpret the evaluation outputs. Each question is i
 
 The benchmark questions were originally written in Spanish. `benchmark_metadata.json` contains those questions and maps each one to its reference query. `benchmark_metadata_en.json` provides English translations for accessibility; the translated questions are not used as evaluation inputs. The reference query files are in `queries/`, and their gold answers are in the root `answers/` directory.
 
+The benchmark also defines shared interpretation rules in `premisas_metodologicas.md` (original Spanish). `methodological_premises.md` is the English translation, provided for accessibility and not currently used as the evaluation source.
+
 The queries were executed in GraphDB with OWL2-RL reasoning enabled and the GeoSPARQL plugin installed. The RDF graphs supplied with the benchmark were loaded into that GraphDB repository.
 
 Each model has a directory under `results/`. Within a model directory:

@@ -1,0 +1,101 @@
+ID,Question ID,Dimensions,Spatial Category,Temporal Expression Category,Temporal Constraint Category,Analytical Category
+Q001,Q001,S+T+A,Topological relations,Implicit,"During, Ordinal",G
+Q002,Q002,S+T+A,Topological relations,Implicit,"During, Ordinal",G
+Q003,Q003,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q004,Q004,S+T+A,Spatial proximity,Implicit,"During, Ordinal",G
+Q005,Q005,S+T+A,Topological relations,"Explicit, Implicit",During,I
+Q006,Q006,T+A,—,Implicit,During,G
+Q007,Q007,S+T+A,Spatial proximity,Implicit,"During, Ordinal",G
+Q008,Q008,S+T+A,Topological relations,Implicit,"During, Ordinal",G
+Q009,Q009,S+T+A,Topological relations,Explicit,"During, Ordinal",I
+Q010,Q010,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q011,Q011,S+T,Topological relations,Implicit,During,—
+Q012,Q012,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q013,Q013,S+T+A,Topological relations,Implicit,"During, Ordinal",G
+Q014,Q014,S+T,Topological relations,Implicit,During,—
+Q015,Q015,S+T+A,Topological relations,Explicit,"During, Ordinal",G
+Q016,Q016,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q017,Q017,S+T+A,Spatial proximity,Implicit,"During, Ordinal",G
+Q018,Q018,S+T+A,Topological relations,Implicit,"During, Ordinal",G
+Q019,Q019,T+A,—,"Explicit, Implicit","During, After, Ordinal",I
+Q020,Q020,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q021,Q021,S+T+A,Topological relations,Implicit,During,I
+Q022,Q022,T+A,—,No temporal anchor,—,I
+Q023,Q023,S+T+A,Topological relations,Implicit,During,I
+Q024,Q024,S+T,Spatial proximity,Implicit,During,—
+Q025,Q025,T+A,—,Implicit,During,H
+Q026,Q026,T+A,—,Explicit,"During, Before, After, Ordinal",G
+Q027,Q027,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q028,Q028,S+T+A,Topological relations,Implicit,"During, Before, Ordinal",I
+Q029,Q029,T+A,—,Implicit,"During, Ordinal",I
+Q030,Q030,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q031,Q031,S+T+A,"Topological relations, Spatial proximity",Implicit,"During, Ordinal",I
+Q032,Q032,S+T+A,Topological relations,Implicit,"During, After, Ordinal",I
+Q033,Q033,S+T+A,Topological relations,Implicit,During,I
+Q034,Q034,S,Spatial proximity,—,—,—
+Q035,Q035,T+A,—,Implicit,"During, Ordinal",I
+Q036,Q036,S,Topological relations,—,—,—
+Q037,Q037,S+A,Spatial proximity,—,—,I
+Q038,Q038,S+T,Location retrieval,Implicit,During,—
+Q039,Q039,S+T,—,Implicit,"During, Before",—
+Q040,Q040,T+A,—,Implicit,"During, Ordinal",I
+Q041,Q041,S+A,Topological relations,—,—,G
+Q042,Q042,T+A,—,Explicit,During,I
+Q043,Q043,T+A,—,No temporal anchor,—,I
+Q044,Q044,T+A,—,Implicit,During,I
+Q045,Q045,S+A,Topological relations,—,—,I
+Q046,Q046,S+A,"Topological relations, Spatial proximity",—,—,I
+Q047,Q047,S+T+A,Topological relations,Implicit,During,I
+Q048,Q048,S,Topological relations,—,—,—
+Q049,Q049,S+A,Topological relations,—,—,I
+Q050,Q050,S+T+A,Topological relations,Implicit,During,I
+Q051,Q051,T+A,—,Implicit,During,I
+Q052,Q052,T+A,—,Implicit,During,G
+Q053,Q053,T+A,—,Explicit,"During, Before, Ordinal",I
+Q054,Q054,S+T+A,Topological relations,Implicit,During,I
+Q055,Q055,T+A,—,Implicit,During,I
+Q056,Q056,S+T+A,Topological relations,Implicit,During,G
+Q057,Q057,S,Topological relations,—,—,—
+Q058,Q058,T,—,Implicit,"During, Ordinal",—
+Q059,Q059,T+A,—,Implicit,"During, Ordinal",I
+Q060,Q060,S+T+A,Spatial proximity,Implicit,"During, Ordinal",I
+Q061,Q061,S+T,Location retrieval,Implicit,During,—
+Q062,Q062,S+T+A,Topological relations,Implicit,"During, Ordinal",G
+Q063,Q063,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q064,Q064,S+A,Topological relations,—,—,I
+Q065,Q065,S+T+A,Topological relations,Implicit,During,G
+Q066,Q066,S+T+A,Topological relations,Implicit,During,G
+Q067,Q067,S+T+A,"Topological relations, Spatial proximity",Implicit,"During, Ordinal",I
+Q068,Q068,T+A,—,Implicit,"During, Ordinal",I
+Q069,Q069,S,Location retrieval,—,—,—
+Q070,Q070,S+T+A,Topological relations,Explicit,"During, Before, Ordinal",I
+Q071,Q071,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q072,Q072,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q073,Q073,S+T+A,Spatial proximity,Implicit,"During, Ordinal",I
+Q074,Q074,S+T+A,Topological relations,Implicit,During,I
+Q075,Q075,S+T+A,Topological relations,Implicit,"During, Ordinal",I
+Q076,Q076,T+A,—,Explicit,During,I
+Q077,Q077,S+T+A,Topological relations,Implicit,"During, Ordinal",G
+Q078,Q078,S+T+A,Topological relations,Implicit,During,G
+Q079,Q079,T+A,—,"Explicit, Implicit",During,I
+Q080,Q080,S+T+A,Topological relations,Implicit,During,I
+Q081,Q081,S+T+A,Topological relations,Implicit,During,G
+Q082,Q082,S+T+A,Topological relations,Implicit,"During, Ordinal",G
+Q083,Q083,T+A,—,Implicit,"During, Ordinal",I
+Q084,Q084,S+T+A,Spatial proximity,Implicit,"During, Ordinal",I
+Q085,Q085,S+T,Spatial proximity,Implicit,During,—
+Q086,Q086,S+T+A,Topological relations,Implicit,During,I
+Q087,Q087,S+T,Topological relations,Implicit,During,—
+Q088,Q088,T,—,No temporal anchor,After,—
+Q089,Q089,S+T,Location retrieval,Implicit,During,—
+Q090,Q090,T,—,Implicit,During,—
+Q091,Q091,T+A,—,Implicit,"During, Ordinal",H
+Q092,Q092,T+A,—,No temporal anchor,—,I
+Q093,Q093,T,—,Implicit,"During, After",—
+Q094,Q094,S+T+A,Topological relations,Implicit,During,I
+Q095,Q095,S+T+A,Topological relations,Implicit,During,I
+Q096,Q096,S+T+A,Topological relations,Implicit,During,I
+Q097,Q097,S+T+A,Topological relations,Implicit,During,I
+Q098,Q098,T+A,—,Implicit,"During, Ordinal",I
+Q099,Q099,S,Spatial proximity,—,—,—
+Q100,Q100,T+A,—,Implicit,"During, Ordinal",G
