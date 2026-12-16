@@ -1,45 +1,35 @@
-SELECT ?stockInicial ?stockFinal (
-    ?stockFinal - ?stockInicial AS ?delta
-)
+SELECT ?year (COUNT(DISTINCT ?re) AS ?actives)
 WHERE {
-    {
-        SELECT (COUNT(DISTINCT ?realEstate) AS ?stockInicial)
-        WHERE {
-            ?listing a pronto:RealEstateListing ;
-                     sioc:about ?realEstate .
-            ?realEstate rec:includes/geo:hasGeometry/geo:asWKT ?wkt .
-            FILTER EXISTS {
-                {
-                    ?realEstate io:hasRealEstateFeature ?activityFeature .
-                }
-                UNION {
-                    ?listing io:hasListingFeature ?activityFeature .
-                }
-                ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTimestamp .
-                FILTER(?activityTimestamp >= "2014-01-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
-                       ?activityTimestamp <= "2014-04-01T00:00:00-03:00"^^xsd:dateTimeStamp)
-            }
-            FILTER(geof:sfWithin(?wkt, '''<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))'''^^geo:wktLiteral))
-        }
+    VALUES ?year {
+        2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026
     }
-    {
-        SELECT (COUNT(DISTINCT ?realEstate) AS ?stockFinal)
-        WHERE {
-            ?listing a pronto:RealEstateListing ;
-                     sioc:about ?realEstate .
-            ?realEstate rec:includes/geo:hasGeometry/geo:asWKT ?wkt .
-            FILTER EXISTS {
-                {
-                    ?realEstate io:hasRealEstateFeature ?activityFeature .
-                }
-                UNION {
-                    ?listing io:hasListingFeature ?activityFeature .
-                }
-                ?activityFeature io:hasTime/time:inXSDDateTimeStamp ?activityTimestamp .
-                FILTER(?activityTimestamp >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
-                       ?activityTimestamp <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
-            }
-            FILTER(geof:sfWithin(?wkt, '''<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))'''^^geo:wktLiteral))
+
+    OPTIONAL {
+        ?listing a pronto:RealEstateListing ;
+               gr:hasBusinessFunction gr:Sell ;
+               sioc:about ?re .
+
+        ?re rec:includes/geo:hasGeometry/geo:asWKT ?wkt .
+
+        FILTER(geof:sfWithin(
+            ?wkt,
+            '''<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.941551 -34.890718, -57.944984 -34.894168, -57.924299 -34.908528, -57.919149 -34.902193, -57.931595 -34.893394, -57.933397 -34.89452, -57.934771 -34.893253, -57.936058 -34.89452, -57.941551 -34.890718))'''^^geo:wktLiteral
+        ))
+
+        {
+            { ?re io:hasRealEstateFeature ?feature . }
+            UNION
+            { ?listing io:hasListingFeature ?feature . }
         }
+
+        ?feature io:hasTime/time:inXSDDateTimeStamp ?featureDate .
+
+        FILTER(
+            YEAR(?featureDate) = ?year &&
+            ?featureDate >= "2014-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+            ?featureDate < "2026-01-01T00:00:00-03:00"^^xsd:dateTimeStamp
+        )
     }
 }
+GROUP BY ?year
+ORDER BY ?year

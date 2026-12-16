@@ -1,29 +1,65 @@
-SELECT ?listing ?latestFeature ?price ?latestDate
+SELECT DISTINCT
+    ?realEstate
+    ?listing
+    ?price
+    ?latestDate
+    ?previousPrice
+    ?previousDate
 WHERE {
-
     BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
 
     {
         SELECT ?listing (MAX(?ts) AS ?latestDate)
         WHERE {
             BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
-            ?listing io:hasListingFeature ?f .
 
-            ?f a io:BasePrice ;
-               io:hasTime/time:inXSDDateTimeStamp ?ts .
+            ?listing io:hasListingFeature ?feature .
+            ?feature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?ts .
+
             FILTER(?ts <= ?now)
         }
         GROUP BY ?listing
     }
 
-    ?listing io:hasListingFeature ?latestFeature .
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?realEstate ;
+             io:hasListingFeature ?latestFeature .
 
     ?latestFeature a io:BasePrice ;
                    io:hasTime/time:inXSDDateTimeStamp ?latestDate ;
-                   io:hasPriceValue ?priceSpec .
+                   io:hasPriceValue ?latestSpec .
 
-    ?priceSpec gr:hasCurrency "USD" ;
-               gr:hasCurrencyValue ?price .
+    ?latestSpec a gr:UnitPriceSpecification ;
+                gr:hasCurrency "USD" ;
+                gr:hasCurrencyValue ?price .
 
-    FILTER(?latestDate >= (?now - "P1M"^^xsd:duration) && ?latestDate <= ?now)
+    FILTER(
+        ?latestDate >= (?now - "P1M"^^xsd:duration) &&
+        ?latestDate <= ?now
+    )
+
+    ?listing io:hasListingFeature ?previousFeature .
+    ?previousFeature a io:BasePrice ;
+                     io:hasTime/time:inXSDDateTimeStamp ?previousDate ;
+                     io:hasPriceValue ?previousSpec .
+
+    ?previousSpec a gr:UnitPriceSpecification ;
+                  gr:hasCurrency "USD" ;
+                  gr:hasCurrencyValue ?previousPrice .
+
+    FILTER(?previousDate < ?latestDate)
+
+    FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?betweenFeature .
+        ?betweenFeature a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?betweenDate .
+
+        FILTER(
+            ?betweenDate > ?previousDate &&
+            ?betweenDate < ?latestDate
+        )
+    }
+
+    FILTER(?price != ?previousPrice)
 }
