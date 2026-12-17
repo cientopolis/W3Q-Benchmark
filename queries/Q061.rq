@@ -1,4 +1,4 @@
-SELECT DISTINCT ?agent ?realEstate ?wkt ?address  ?neighborhoodName ?townName ?cityName
+SELECT DISTINCT ?agent ?listing ?realEstate ?wkt ?address  ?neighborhoodName ?townName ?cityName
 WHERE {
     BIND("2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp AS ?now)
 
