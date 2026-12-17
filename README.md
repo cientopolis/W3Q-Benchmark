@@ -1,4 +1,4 @@
-# W3Q-Benchmark Results
+# W3Q-Benchmark
 
 W3Q-Benchmark evaluates text-to-SPARQL over real-estate data from the Province of Buenos Aires, Argentina. It contains 100 questions, reference queries, and gold answers. 
 
