@@ -1,0 +1,53 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?year ?month (AVG(?price) AS ?averagePriceUSD)
+WHERE {
+  {
+    SELECT ?listing ?year ?month (MAX(?observationDate) AS ?latestDate)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?property a io:Apartment .
+      FILTER EXISTS {
+        ?property io:hasRealEstateFeature ?addressFeature .
+        ?addressFeature a io:Address ;
+                        io:hasAddressValue ?postalAddress .
+        ?postalAddress io:municipality
+          <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+      }
+      ?priceFeature a io:BasePrice ;
+                    io:hasTime/time:inXSDDateTimeStamp ?observationDate .
+      FILTER (?observationDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+              ?observationDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      BIND(YEAR(?observationDate) AS ?year)
+      BIND(MONTH(?observationDate) AS ?month)
+    }
+    GROUP BY ?listing ?year ?month
+  }
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?priceFeature .
+  ?property a io:Apartment .
+  FILTER EXISTS {
+    ?property io:hasRealEstateFeature ?addressFeature .
+    ?addressFeature a io:Address ;
+                    io:hasAddressValue ?postalAddress .
+    ?postalAddress io:municipality
+      <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  }
+  ?priceFeature a io:BasePrice ;
+                io:hasTime/time:inXSDDateTimeStamp ?latestDate ;
+                io:hasPriceValue ?priceSpecification .
+  ?priceSpecification gr:hasCurrency ?currency ;
+                      gr:hasCurrencyValue ?price .
+  FILTER (UCASE(STR(?currency)) = "USD")
+}
+GROUP BY ?year ?month
+ORDER BY ?year ?month

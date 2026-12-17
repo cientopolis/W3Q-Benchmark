@@ -60,8 +60,6 @@ WHERE {
                gr:hasCurrency "USD" ;
                gr:hasCurrencyValue ?price .
 
-    BIND(YEAR(?latestPriceDate) AS ?year)
-    BIND(MONTH(?latestPriceDate) AS ?month)
 
 }
 GROUP BY ?year ?month

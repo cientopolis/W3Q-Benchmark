@@ -1,0 +1,39 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?oldPrice, ?reappearedPrice .
+  ?property a rec:RealEstate .
+
+  ?oldPrice a io:Price ;
+            io:hasTime/time:inXSDDateTimeStamp ?oldAt .
+  ?reappearedPrice a io:Price ;
+                   io:hasTime/time:inXSDDateTimeStamp ?reappearedAt .
+
+  BIND(?oldAt + "P3M"^^xsd:duration AS ?gapEnd)
+  FILTER(?reappearedAt >= ?gapEnd)
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?intermediatePrice .
+    ?intermediatePrice a io:Price ;
+                       io:hasTime/time:inXSDDateTimeStamp ?intermediateAt .
+    FILTER(?intermediateAt > ?oldAt && ?intermediateAt < ?gapEnd)
+  }
+
+  FILTER EXISTS {
+    ?listing io:hasListingFeature ?activePrice .
+    ?activePrice a io:Price ;
+                 io:hasTime/time:inXSDDateTimeStamp ?activeAt .
+    FILTER(
+      ?activeAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+      ?activeAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+    )
+  }
+}

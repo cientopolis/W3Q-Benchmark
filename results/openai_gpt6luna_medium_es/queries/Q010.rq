@@ -1,0 +1,90 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?avgBerisso ?avgLaPlata (?avgBerisso < ?avgLaPlata AS ?berissoIsCheaper)
+WHERE {
+  {
+    SELECT (AVG(?price) AS ?avgBerisso)
+    WHERE {
+      {
+        SELECT DISTINCT ?listing ?price
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?property ;
+                   io:hasListingFeature ?priceFeature .
+          ?property a io:Apartment ;
+                    io:hasRealEstateFeature ?addressFeature .
+          ?addressFeature a io:Address ;
+                          io:hasAddressValue ?postalAddress .
+          ?postalAddress io:municipality
+            <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires> .
+
+          ?priceFeature a io:BasePrice ;
+                        io:hasPriceValue ?priceSpec ;
+                        io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+          ?priceSpec gr:hasCurrency ?currency ;
+                     gr:hasCurrencyValue ?price .
+          FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                 ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+          FILTER NOT EXISTS {
+            ?listing io:hasListingFeature ?laterPriceFeature .
+            ?laterPriceFeature a io:BasePrice ;
+                               io:hasPriceValue ?laterPriceSpec ;
+                               io:hasTime/time:inXSDDateTimeStamp ?laterObservedAt .
+            ?laterPriceSpec gr:hasCurrency ?laterCurrency ;
+                            gr:hasCurrencyValue ?laterAmount .
+            FILTER(?laterObservedAt > ?observedAt &&
+                   ?laterObservedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+          }
+          FILTER(?currency = "USD")
+        }
+      }
+    }
+  }
+
+  {
+    SELECT (AVG(?price) AS ?avgLaPlata)
+    WHERE {
+      {
+        SELECT DISTINCT ?listing ?price
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?property ;
+                   io:hasListingFeature ?priceFeature .
+          ?property a io:Apartment ;
+                    io:hasRealEstateFeature ?addressFeature .
+          ?addressFeature a io:Address ;
+                          io:hasAddressValue ?postalAddress .
+          ?postalAddress io:municipality
+            <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+          ?priceFeature a io:BasePrice ;
+                        io:hasPriceValue ?priceSpec ;
+                        io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+          ?priceSpec gr:hasCurrency ?currency ;
+                     gr:hasCurrencyValue ?price .
+          FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                 ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+          FILTER NOT EXISTS {
+            ?listing io:hasListingFeature ?laterPriceFeature .
+            ?laterPriceFeature a io:BasePrice ;
+                               io:hasPriceValue ?laterPriceSpec ;
+                               io:hasTime/time:inXSDDateTimeStamp ?laterObservedAt .
+            ?laterPriceSpec gr:hasCurrency ?laterCurrency ;
+                            gr:hasCurrencyValue ?laterAmount .
+            FILTER(?laterObservedAt > ?observedAt &&
+                   ?laterObservedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+          }
+          FILTER(?currency = "USD")
+        }
+      }
+    }
+  }
+}

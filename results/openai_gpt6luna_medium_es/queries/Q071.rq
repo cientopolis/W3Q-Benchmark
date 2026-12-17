@@ -1,0 +1,84 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?delegacion ?numeroInmuebles ?precioPromedioUSD ?areaPromedioM2
+WHERE {
+  {
+    SELECT ?delegacion (COUNT(DISTINCT ?inmueble) AS ?numeroInmuebles)
+    WHERE {
+      ?inmueble a rec:RealEstate ;
+                io:hasRealEstateFeature ?caracteristicaDireccion .
+      ?caracteristicaDireccion a io:Address ;
+                               io:hasAddressValue ?direccion .
+      ?direccion io:town ?delegacion .
+    }
+    GROUP BY ?delegacion
+    HAVING (COUNT(DISTINCT ?inmueble) < 50)
+  }
+
+  {
+    SELECT ?delegacion (AVG(?precioPorAviso) AS ?precioPromedioUSD)
+    WHERE {
+      {
+        SELECT ?delegacion ?aviso (AVG(?importe) AS ?precioPorAviso)
+        WHERE {
+          ?aviso a pronto:RealEstateListing ;
+                 sioc:about ?terreno ;
+                 io:hasListingFeature ?precio .
+          ?terreno a io:Land ;
+                   io:hasRealEstateFeature ?caracteristicaDireccion .
+          ?caracteristicaDireccion a io:Address ;
+                                   io:hasAddressValue ?direccion .
+          ?direccion io:town ?delegacion .
+
+          ?precio a io:Price ;
+                  io:hasPriceValue ?especificacionPrecio ;
+                  io:hasTime ?instante .
+          ?instante time:inXSDDateTimeStamp ?fecha .
+          ?especificacionPrecio gr:hasCurrency ?moneda ;
+                                gr:hasCurrencyValue ?importe .
+
+          FILTER NOT EXISTS {
+            ?aviso io:hasListingFeature ?precioPosterior .
+            ?precioPosterior a io:Price ;
+                             io:hasTime ?instantePosterior .
+            ?instantePosterior time:inXSDDateTimeStamp ?fechaPosterior .
+            FILTER (?fechaPosterior > ?fecha)
+          }
+          FILTER (?moneda = "USD")
+        }
+        GROUP BY ?delegacion ?aviso
+      }
+    }
+    GROUP BY ?delegacion
+  }
+
+  {
+    SELECT ?delegacion (AVG(?areaPorTerreno) AS ?areaPromedioM2)
+    WHERE {
+      {
+        SELECT ?delegacion ?terreno (AVG(xsd:decimal(?valorArea)) AS ?areaPorTerreno)
+        WHERE {
+          ?terreno a io:Land ;
+                   io:hasRealEstateFeature ?caracteristicaDireccion, ?superficie .
+          ?caracteristicaDireccion a io:Address ;
+                                   io:hasAddressValue ?direccion .
+          ?direccion io:town ?delegacion .
+
+          ?superficie a io:TotalSurface ;
+                      io:hasSurfaceValue ?especificacionArea .
+          ?especificacionArea gr:hasValue ?valorArea ;
+                              gr:hasUnitOfMeasurement ?unidad .
+          FILTER (LCASE(STR(?unidad)) IN ("m2", "m²", "sqm", "square meter", "square meters", "square metre", "square metres"))
+        }
+        GROUP BY ?delegacion ?terreno
+      }
+    }
+    GROUP BY ?delegacion
+  }
+}

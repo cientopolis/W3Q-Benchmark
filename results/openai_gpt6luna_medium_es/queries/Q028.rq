@@ -1,0 +1,30 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?localidad (COUNT(DISTINCT ?inmueble) AS ?cantidadInmuebles)
+WHERE {
+  ?aviso rdf:type pronto:RealEstateListing ;
+         dcterms:issued ?fecha ;
+         sioc:about ?inmueble .
+
+  ?inmueble rdf:type rec:RealEstate ;
+            io:hasRealEstateFeature ?caracteristicaDireccion .
+
+  ?caracteristicaDireccion rdf:type io:Address ;
+                          io:hasAddressValue ?direccion .
+
+  ?direccion io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+             io:town ?localidad .
+
+  FILTER(
+    ?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+    ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime
+  )
+}
+GROUP BY ?localidad
+HAVING (COUNT(DISTINCT ?inmueble) >= 5)

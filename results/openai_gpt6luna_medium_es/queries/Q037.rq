@@ -1,0 +1,12 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT ?ubicacion (COUNT(DISTINCT ?inmueble) AS ?cantidadInmuebles)
+WHERE {
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble .
+  ?inmueble rec:locatedIn ?ubicacion .
+}
+GROUP BY ?ubicacion
+HAVING (COUNT(DISTINCT ?inmueble) > 5)

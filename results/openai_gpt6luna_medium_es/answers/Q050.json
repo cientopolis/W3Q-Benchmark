@@ -1,0 +1,28 @@
+{
+  "head": {
+    "vars": [
+      "lugar",
+      "cantidad"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "lugar": {
+          "type": "literal",
+          "value": "Berisso"
+        },
+        "cantidad": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q050",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

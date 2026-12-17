@@ -1,0 +1,63 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?inmueble ?promedioPrimeraCotizacionUSD ?promedioUltimaCotizacionUSD ?variacionUSD ?tendencia
+WHERE {
+  {
+    SELECT ?inmueble
+           (AVG(?primeraCotizacionAviso) AS ?promedioPrimeraCotizacionUSD)
+           (AVG(?ultimaCotizacionAviso) AS ?promedioUltimaCotizacionUSD)
+    WHERE {
+      {
+        SELECT ?inmueble ?aviso
+               (AVG(?precioPrimero) AS ?primeraCotizacionAviso)
+               (AVG(?precioUltimo) AS ?ultimaCotizacionAviso)
+        WHERE {
+          {
+            SELECT ?inmueble ?aviso
+                   (MIN(?fecha) AS ?primeraFecha)
+                   (MAX(?fecha) AS ?ultimaFecha)
+            WHERE {
+              ?aviso a pronto:RealEstateListing ;
+                     sioc:about ?inmueble ;
+                     io:hasListingFeature ?cotizacion .
+              ?cotizacion a io:BasePrice ;
+                          io:hasTime/time:inXSDDateTimeStamp ?fecha .
+              FILTER(
+                ?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+              )
+            }
+            GROUP BY ?inmueble ?aviso
+          }
+
+          ?aviso io:hasListingFeature ?cotizacionPrimera, ?cotizacionUltima .
+          ?cotizacionPrimera a io:BasePrice ;
+                             io:hasTime/time:inXSDDateTimeStamp ?primeraFecha ;
+                             io:hasPriceValue ?especificacionPrimera .
+          ?especificacionPrimera gr:hasCurrency "USD" ;
+                                 gr:hasCurrencyValue ?precioPrimero .
+
+          ?cotizacionUltima a io:BasePrice ;
+                            io:hasTime/time:inXSDDateTimeStamp ?ultimaFecha ;
+                            io:hasPriceValue ?especificacionUltima .
+          ?especificacionUltima gr:hasCurrency "USD" ;
+                                gr:hasCurrencyValue ?precioUltimo .
+        }
+        GROUP BY ?inmueble ?aviso
+      }
+    }
+    GROUP BY ?inmueble
+  }
+
+  BIND(?promedioUltimaCotizacionUSD - ?promedioPrimeraCotizacionUSD AS ?variacionUSD)
+  BIND(
+    IF(?variacionUSD > 0, "subió",
+       IF(?variacionUSD < 0, "bajó", "se mantuvo"))
+    AS ?tendencia
+  )
+}

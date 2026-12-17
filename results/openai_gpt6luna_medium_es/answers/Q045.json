@@ -1,0 +1,39 @@
+{
+  "head": {
+    "vars": [
+      "site",
+      "propertyCount"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "site": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/pronto#site3"
+        },
+        "propertyCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "14"
+        }
+      },
+      {
+        "site": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/pronto#site2"
+        },
+        "propertyCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "36"
+        }
+      }
+    ]
+  },
+  "query_id": "Q045",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

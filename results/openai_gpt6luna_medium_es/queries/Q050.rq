@@ -1,0 +1,19 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+
+SELECT ?lugar (COUNT(DISTINCT ?inmueble) AS ?cantidad)
+WHERE {
+  VALUES (?lugar ?region) {
+    ("Berisso" <http://sw.cientopolis.org/inmontology/ter#Departamento_06098_Berisso>)
+    ("Ensenada" <http://sw.cientopolis.org/inmontology/ter#Departamento_06245_Ensenada>)
+  }
+  OPTIONAL {
+    ?aviso a pronto:RealEstateListing ;
+           sioc:about ?inmueble .
+    ?inmueble rec:locatedIn ?region .
+  }
+}
+GROUP BY ?lugar
+ORDER BY DESC(?cantidad) ?lugar
+LIMIT 1

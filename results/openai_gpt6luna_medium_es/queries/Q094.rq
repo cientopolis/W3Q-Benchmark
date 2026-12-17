@@ -1,0 +1,8 @@
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?barrio ?nombre
+WHERE {
+  ?barrio a ter:PopularNeighborhood .
+  OPTIONAL { ?barrio rdfs:label ?nombre }
+}

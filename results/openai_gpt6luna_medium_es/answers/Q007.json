@@ -1,0 +1,29 @@
+{
+  "head": {
+    "vars": [
+      "precioPromedioUSD",
+      "cantidadAvisos"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q007",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

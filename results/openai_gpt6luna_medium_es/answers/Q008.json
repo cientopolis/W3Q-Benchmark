@@ -1,0 +1,86 @@
+{
+  "head": {
+    "vars": [
+      "year",
+      "month",
+      "averagePriceUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "year": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2026"
+        },
+        "month": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        },
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "59426.668"
+        }
+      },
+      {
+        "year": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2026"
+        },
+        "month": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "39000.0"
+        }
+      },
+      {
+        "year": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2026"
+        },
+        "month": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "4"
+        },
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "63500.0"
+        }
+      },
+      {
+        "year": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2026"
+        },
+        "month": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "5"
+        },
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "43500.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q008",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

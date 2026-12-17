@@ -1,0 +1,1089 @@
+{
+  "head": {
+    "vars": [
+      "property",
+      "streetAddress",
+      "neighborhood",
+      "town",
+      "municipality",
+      "province"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 y 144 sn"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Grand Bell Lote 29"
+        },
+        "town": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 637 & Diagonal 130, Villa Elvira, Provincia de Buenos Aires, Argentina"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 637 & Diagonal 130, Villa Elvira, Provincia de Buenos Aires, Argentina"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 637 & Diagonal 130, Villa Elvira, Provincia de Buenos Aires, Argentina"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 637 & Diagonal 130, Villa Elvira, Provincia de Buenos Aires, Argentina"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 637 & Diagonal 130, Villa Elvira, Provincia de Buenos Aires, Argentina"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 637 & Diagonal 130, Villa Elvira, Provincia de Buenos Aires, Argentina"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 21c al 400"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 21c al 400"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 21c al 400"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 21c al 400"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 21c al 400"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 21c al 400"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "496 E/28 y 29"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "496 E/28 y 29"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "496 E/28 y 29"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "496 E/28 y 29"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "496 E/28 y 29"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "496 E/28 y 29"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 e/ 142 y 148 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 e/ 142 y 148 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 e/ 142 y 148 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 e/ 142 y 148 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 e/ 142 y 148 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "467 e/ 142 y 148 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "458 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "458 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q260600"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "458 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "458 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "458 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "458 0"
+        },
+        "municipality": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires"
+        },
+        "province": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Buenos_Aires"
+        }
+      }
+    ]
+  },
+  "query_id": "Q089",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

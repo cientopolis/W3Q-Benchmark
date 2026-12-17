@@ -1,0 +1,48 @@
+{
+  "head": {
+    "vars": [
+      "inmobiliaria",
+      "localidad",
+      "avisosActivosLocalidad"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Parque_Sicardi_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "avisosActivosLocalidad": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "inmobiliaria": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site2_Jo_Preston"
+        },
+        "localidad": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_793_Villa_Garibaldi_Parque_Sicardi"
+        },
+        "avisosActivosLocalidad": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      }
+    ]
+  },
+  "query_id": "Q021",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

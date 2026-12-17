@@ -1,0 +1,19 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT ?type (COUNT(DISTINCT ?property) AS ?frequency)
+WHERE {
+  ?property rdf:type ?type ;
+            io:hasRealEstateFeature ?addressFeature .
+  ?type rdfs:subClassOf+ rec:RealEstate .
+
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:neighborhood ?neighborhood .
+  ?neighborhood a io:PopularNeighborhood .
+}
+GROUP BY ?type
+ORDER BY DESC(?frequency)
+LIMIT 1

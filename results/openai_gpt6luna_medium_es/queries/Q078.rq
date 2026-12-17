@@ -1,0 +1,66 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?type
+       (COUNT(?property) AS ?propertyCount)
+       (AVG(?propertySurface) AS ?averageSurface)
+       (AVG(?propertyRooms) AS ?averageRooms)
+       (AVG(?propertyAge) AS ?averageAge)
+WHERE {
+  {
+    SELECT ?property ?type
+           (AVG(?surfaceValue) AS ?propertySurface)
+           (AVG(?roomsValue) AS ?propertyRooms)
+           (AVG(?ageValue) AS ?propertyAge)
+    WHERE {
+      ?property a ?type ;
+                rec:locatedIn+ ?place .
+      VALUES ?place {
+        <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires>
+        <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata>
+      }
+      ?type rdfs:subClassOf* rec:RealEstate .
+      FILTER(?type != rec:RealEstate)
+
+      FILTER EXISTS {
+        ?listing a pronto:RealEstateListing ;
+                 sioc:about ?property ;
+                 io:hasListingFeature ?observation .
+        ?observation a io:Price ;
+                     io:hasTime/time:inXSDDateTimeStamp ?observationTime .
+        FILTER(
+          ?observationTime >= "2026-02-01T00:00:00"^^xsd:dateTimeStamp &&
+          ?observationTime <= "2026-05-01T00:00:00"^^xsd:dateTimeStamp
+        )
+      }
+
+      OPTIONAL {
+        ?property io:hasRealEstateFeature ?surfaceFeature .
+        ?surfaceFeature a io:TotalSurface ;
+                        io:hasSurfaceValue ?surfaceSpec .
+        ?surfaceSpec gr:hasValue ?surfaceValue .
+        FILTER(isNumeric(?surfaceValue))
+      }
+      OPTIONAL {
+        ?property pronto:has_number_of_rooms ?roomsValue .
+        FILTER(isNumeric(?roomsValue))
+      }
+      OPTIONAL {
+        ?property io:hasRealEstateFeature ?ageFeature .
+        ?ageFeature a io:PropertyAge ;
+                    io:hasLiteralValue ?ageValue .
+        FILTER(isNumeric(?ageValue))
+      }
+    }
+    GROUP BY ?property ?type
+  }
+}
+GROUP BY ?type
+ORDER BY DESC(?propertyCount) ?type

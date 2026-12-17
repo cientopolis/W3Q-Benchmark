@@ -540,7 +540,7 @@
   },
   "row_major_metrics": {
     "evaluated_questions": 100,
-    "macro_f1": 0.14272318341545995,
+    "macro_f1": 0.14530620789818965,
     "em": 0.02
   },
   "results": [
@@ -860,8 +860,8 @@
       "query_id": "Q040",
       "validation_status": "VALID",
       "status": "WRONG_RESULT",
-      "notes": "F1 row-major=0.730627",
-      "row_major_f1": 0.7306273062730627,
+      "notes": "F1 row-major=0.725926",
+      "row_major_f1": 0.725925925925926,
       "row_major_em": 0
     },
     {
@@ -1028,8 +1028,8 @@
       "query_id": "Q061",
       "validation_status": "VALID",
       "status": "WRONG_RESULT",
-      "notes": "F1 row-major=0.270270",
-      "row_major_f1": 0.2702702702702702,
+      "notes": "F1 row-major=0.317897",
+      "row_major_f1": 0.31789737171464316,
       "row_major_em": 0
     },
     {
@@ -1268,8 +1268,8 @@
       "query_id": "Q091",
       "validation_status": "VALID",
       "status": "WRONG_RESULT",
-      "notes": "F1 row-major=0.000000",
-      "row_major_f1": 0.0,
+      "notes": "F1 row-major=0.205607",
+      "row_major_f1": 0.205607476635514,
       "row_major_em": 0
     },
     {
@@ -1332,8 +1332,8 @@
       "query_id": "Q099",
       "validation_status": "VALID",
       "status": "WRONG_RESULT",
-      "notes": "F1 row-major=0.389535",
-      "row_major_f1": 0.3895348837209331,
+      "notes": "F1 row-major=0.399304",
+      "row_major_f1": 0.3993041342611548,
       "row_major_em": 0
     },
     {

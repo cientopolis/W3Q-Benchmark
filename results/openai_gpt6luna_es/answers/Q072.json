@@ -65,7 +65,7 @@
       {
         "propertyType": {
           "type": "bnode",
-          "value": "node641369"
+          "value": "node642131"
         },
         "averageDaysOnMarket": {
           "datatype": "http://www.w3.org/2001/XMLSchema#double",
@@ -76,7 +76,7 @@
       {
         "propertyType": {
           "type": "bnode",
-          "value": "node641370"
+          "value": "node642132"
         },
         "averageDaysOnMarket": {
           "datatype": "http://www.w3.org/2001/XMLSchema#double",

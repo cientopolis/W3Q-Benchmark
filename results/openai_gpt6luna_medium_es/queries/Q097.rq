@@ -1,0 +1,116 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?currentType ?currentAreaRange ?currentRoomRange ?currentAgeRange ?currentPropertyCount
+       ?pastType ?pastAreaRange ?pastRoomRange ?pastAgeRange ?pastPropertyCount
+       (?currentType = ?pastType &&
+        ?currentAreaRange = ?pastAreaRange &&
+        ?currentRoomRange = ?pastRoomRange &&
+        ?currentAgeRange = ?pastAgeRange AS ?isSameTypicalProduct)
+WHERE {
+  {
+    SELECT ?currentType ?currentAreaRange ?currentRoomRange ?currentAgeRange
+           (COUNT(DISTINCT ?currentProperty) AS ?currentPropertyCount)
+    WHERE {
+      ?currentListing a pronto:RealEstateListing ;
+                      sioc:about ?currentProperty ;
+                      io:hasListingFeature ?currentPrice .
+      ?currentPrice a io:Price ;
+                    io:hasTime ?currentInstant .
+      ?currentInstant time:inXSDDateTimeStamp ?currentDate .
+      FILTER(?currentDate >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+             ?currentDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+      ?currentProperty a ?currentType ;
+                       rec:locatedIn ?currentScope ;
+                       io:hasRealEstateFeature ?currentSurfaceFeature, ?currentAgeFeature ;
+                       pronto:has_number_of_rooms ?currentRooms .
+      ?currentType rdfs:subClassOf* rec:RealEstate .
+      FILTER(?currentType != rec:RealEstate)
+      ?currentScope rdfs:label ?currentScopeLabel .
+      FILTER(REGEX(STR(?currentScopeLabel), "casco urbano", "i"))
+
+      ?currentSurfaceFeature a io:TotalSurface ;
+                             io:hasSurfaceValue ?currentSize .
+      ?currentSize gr:hasValue ?currentArea .
+      ?currentAgeFeature a io:PropertyAge ;
+                         io:hasLiteralValue ?currentAge .
+      FILTER(xsd:decimal(?currentArea) >= 0 &&
+             xsd:decimal(?currentAge) >= 0 &&
+             xsd:decimal(?currentRooms) >= 1)
+
+      BIND(IF(xsd:decimal(?currentArea) < 50, "less than 50 m2",
+           IF(xsd:decimal(?currentArea) < 100, "50 to less than 100 m2",
+           IF(xsd:decimal(?currentArea) < 150, "100 to less than 150 m2",
+           IF(xsd:decimal(?currentArea) < 200, "150 to less than 200 m2",
+              "200 m2 or more")))) AS ?currentAreaRange)
+      BIND(IF(xsd:decimal(?currentRooms) < 2, "1 room",
+           IF(xsd:decimal(?currentRooms) < 3, "2 rooms", "3 or more rooms"))
+           AS ?currentRoomRange)
+      BIND(IF(xsd:decimal(?currentAge) <= 5, "0-5 years",
+           IF(xsd:decimal(?currentAge) <= 10, "6-10 years",
+           IF(xsd:decimal(?currentAge) <= 20, "11-20 years",
+              "more than 20 years"))) AS ?currentAgeRange)
+    }
+    GROUP BY ?currentType ?currentAreaRange ?currentRoomRange ?currentAgeRange
+    ORDER BY DESC(?currentPropertyCount)
+    LIMIT 1
+  }
+
+  {
+    SELECT ?pastType ?pastAreaRange ?pastRoomRange ?pastAgeRange
+           (COUNT(DISTINCT ?pastProperty) AS ?pastPropertyCount)
+    WHERE {
+      ?pastListing a pronto:RealEstateListing ;
+                   sioc:about ?pastProperty ;
+                   io:hasListingFeature ?pastPrice .
+      ?pastPrice a io:Price ;
+                 io:hasTime ?pastInstant .
+      ?pastInstant time:inXSDDateTimeStamp ?pastDate .
+      FILTER(?pastDate >= "2024-03-17T00:00:00"^^xsd:dateTime &&
+             ?pastDate <= "2024-06-16T00:00:00"^^xsd:dateTime)
+
+      ?pastProperty a ?pastType ;
+                    rec:locatedIn ?pastScope ;
+                    io:hasRealEstateFeature ?pastSurfaceFeature, ?pastAgeFeature ;
+                    pronto:has_number_of_rooms ?pastRooms .
+      ?pastType rdfs:subClassOf* rec:RealEstate .
+      FILTER(?pastType != rec:RealEstate)
+      ?pastScope rdfs:label ?pastScopeLabel .
+      FILTER(REGEX(STR(?pastScopeLabel), "casco urbano", "i"))
+
+      ?pastSurfaceFeature a io:TotalSurface ;
+                          io:hasSurfaceValue ?pastSize .
+      ?pastSize gr:hasValue ?pastArea .
+      ?pastAgeFeature a io:PropertyAge ;
+                      io:hasLiteralValue ?pastAge .
+      FILTER(xsd:decimal(?pastArea) >= 0 &&
+             xsd:decimal(?pastAge) >= 0 &&
+             xsd:decimal(?pastRooms) >= 1)
+
+      BIND(IF(xsd:decimal(?pastArea) < 50, "less than 50 m2",
+           IF(xsd:decimal(?pastArea) < 100, "50 to less than 100 m2",
+           IF(xsd:decimal(?pastArea) < 150, "100 to less than 150 m2",
+           IF(xsd:decimal(?pastArea) < 200, "150 to less than 200 m2",
+              "200 m2 or more")))) AS ?pastAreaRange)
+      BIND(IF(xsd:decimal(?pastRooms) < 2, "1 room",
+           IF(xsd:decimal(?pastRooms) < 3, "2 rooms", "3 or more rooms"))
+           AS ?pastRoomRange)
+      BIND(IF(xsd:decimal(?pastAge) <= 5, "0-5 years",
+           IF(xsd:decimal(?pastAge) <= 10, "6-10 years",
+           IF(xsd:decimal(?pastAge) <= 20, "11-20 years",
+              "more than 20 years"))) AS ?pastAgeRange)
+    }
+    GROUP BY ?pastType ?pastAreaRange ?pastRoomRange ?pastAgeRange
+    ORDER BY DESC(?pastPropertyCount)
+    LIMIT 1
+  }
+}

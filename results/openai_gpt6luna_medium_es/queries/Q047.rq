@@ -1,0 +1,33 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?inmobiliaria (COUNT(DISTINCT ?inmueble) AS ?inmueblesActivos)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?inmueble ;
+           sioc:has_creator ?inmobiliaria .
+
+  ?inmueble a rec:RealEstate ;
+            io:hasRealEstateFeature ?direccion .
+  ?direccion a io:Address ;
+             io:hasAddressValue ?valorDireccion .
+  ?valorDireccion io:municipality
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  FILTER EXISTS {
+    ?listing io:hasListingFeature ?observacion .
+    ?observacion a io:Price ;
+                 io:hasTime ?instante .
+    ?instante time:inXSDDateTimeStamp ?fecha .
+    FILTER (
+      ?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+      ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+    )
+  }
+}
+GROUP BY ?inmobiliaria
+ORDER BY DESC(?inmueblesActivos) ?inmobiliaria

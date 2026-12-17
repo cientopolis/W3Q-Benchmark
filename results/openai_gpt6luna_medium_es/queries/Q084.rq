@@ -1,0 +1,80 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rail: <http://sw.cientopolis.org/inmontology/rail#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?precio_cerca_estacion ?precio_centro (?precio_centro - ?precio_cerca_estacion AS ?diferencia) (?precio_centro = ?precio_cerca_estacion AS ?mismo_precio)
+WHERE {
+  {
+    SELECT (AVG(?amount) AS ?precio_cerca_estacion)
+    WHERE {
+      {
+        SELECT DISTINCT ?listing ?amount
+        WHERE {
+          ?listing io:hasListingFeature ?price ;
+                   sioc:about ?apartment .
+          ?apartment a io:Apartment ;
+                     geo:hasGeometry/geo:asWKT ?apartmentWKT .
+          ?price a io:BasePrice ;
+                 io:hasPriceValue ?priceSpec ;
+                 io:hasTime/time:inXSDDateTimeStamp ?date .
+          ?priceSpec gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?amount .
+          FILTER(?date >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                 ?date <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+          FILTER NOT EXISTS {
+            ?listing io:hasListingFeature ?newerPrice .
+            ?newerPrice a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?newerDate .
+            FILTER(?newerDate > ?date &&
+                   ?newerDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+          }
+          ?station a rail:Station ;
+                   rdfs:label ?stationLabel ;
+                   geo:hasGeometry/geo:asWKT ?stationWKT .
+          FILTER(REGEX(STR(?stationLabel), "La Plata", "i"))
+          FILTER(geof:distance(?apartmentWKT, ?stationWKT, uom:metre) <= 1000)
+        }
+      }
+    }
+  }
+  {
+    SELECT (AVG(?amount) AS ?precio_centro)
+    WHERE {
+      {
+        SELECT DISTINCT ?listing ?amount
+        WHERE {
+          ?listing io:hasListingFeature ?price ;
+                   sioc:about ?apartment .
+          ?apartment a io:Apartment ;
+                     geo:hasGeometry/geo:asWKT ?apartmentWKT .
+          ?price a io:BasePrice ;
+                 io:hasPriceValue ?priceSpec ;
+                 io:hasTime/time:inXSDDateTimeStamp ?date .
+          ?priceSpec gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?amount .
+          FILTER(?date >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                 ?date <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+          FILTER NOT EXISTS {
+            ?listing io:hasListingFeature ?newerPrice .
+            ?newerPrice a io:BasePrice ;
+                        io:hasTime/time:inXSDDateTimeStamp ?newerDate .
+            FILTER(?newerDate > ?date &&
+                   ?newerDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+          }
+          FILTER(geof:distance(
+            ?apartmentWKT,
+            "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT (-57.953439 -34.920528)"^^geo:wktLiteral,
+            uom:metre
+          ) <= 1000)
+        }
+      }
+    }
+  }
+}

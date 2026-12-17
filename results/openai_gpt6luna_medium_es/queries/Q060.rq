@@ -1,0 +1,82 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property ?type ?roomCat ?ageCat ?areaCat
+WHERE {
+  {
+    SELECT ?type ?roomCat ?ageCat ?areaCat (COUNT(DISTINCT ?p) AS ?freq)
+    WHERE {
+      VALUES ?type {
+        io:Apartment io:Condominium io:CondominiumUnit io:Farm io:Hotel
+        io:House io:Land io:ParkingLot io:Store io:Warehouse
+      }
+      ?p a ?type ;
+         geo:hasGeometry ?geom ;
+         pronto:has_number_of_rooms ?roomsRaw ;
+         io:hasRealEstateFeature ?ageFeature, ?surfaceFeature .
+      ?ageFeature a io:PropertyAge ;
+                  io:hasLiteralValue ?ageRaw .
+      ?surfaceFeature a io:TotalSurface ;
+                      io:hasSurfaceValue ?size .
+      ?size gr:hasValue ?areaRaw .
+      FILTER(geof:distance(
+        ?geom,
+        "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.943570 -34.909167)"^^geo:wktLiteral,
+        uom:metre
+      ) < 1000)
+      BIND(xsd:decimal(?roomsRaw) AS ?rooms)
+      BIND(xsd:decimal(?ageRaw) AS ?age)
+      BIND(xsd:decimal(?areaRaw) AS ?area)
+      FILTER(?rooms >= 1 && ?age >= 0 && ?area >= 0)
+      BIND(IF(?rooms = 1, "1 habitación",
+           IF(?rooms = 2, "2 habitaciones", "3 o más habitaciones")) AS ?roomCat)
+      BIND(IF(?age <= 5, "0–5 años",
+           IF(?age <= 10, "6–10 años",
+           IF(?age <= 20, "11–20 años", "más de 20 años"))) AS ?ageCat)
+      BIND(IF(?area < 50, "menos de 50 m²",
+           IF(?area < 100, "50 a menos de 100 m²",
+           IF(?area < 150, "100 a menos de 150 m²",
+           IF(?area < 200, "150 a menos de 200 m²", "200 m² o más")))) AS ?areaCat)
+    }
+    GROUP BY ?type ?roomCat ?ageCat ?areaCat
+    ORDER BY DESC(?freq)
+    LIMIT 1
+  }
+  VALUES ?type {
+    io:Apartment io:Condominium io:CondominiumUnit io:Farm io:Hotel
+    io:House io:Land io:ParkingLot io:Store io:Warehouse
+  }
+  ?property a ?type ;
+            geo:hasGeometry ?geom ;
+            pronto:has_number_of_rooms ?roomsRaw ;
+            io:hasRealEstateFeature ?ageFeature, ?surfaceFeature .
+  ?ageFeature a io:PropertyAge ;
+              io:hasLiteralValue ?ageRaw .
+  ?surfaceFeature a io:TotalSurface ;
+                  io:hasSurfaceValue ?size .
+  ?size gr:hasValue ?areaRaw .
+  FILTER(geof:distance(
+    ?geom,
+    "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.943570 -34.909167)"^^geo:wktLiteral,
+    uom:metre
+  ) < 1000)
+  BIND(xsd:decimal(?roomsRaw) AS ?rooms)
+  BIND(xsd:decimal(?ageRaw) AS ?age)
+  BIND(xsd:decimal(?areaRaw) AS ?area)
+  FILTER(?rooms >= 1 && ?age >= 0 && ?area >= 0)
+  BIND(IF(?rooms = 1, "1 habitación",
+       IF(?rooms = 2, "2 habitaciones", "3 o más habitaciones")) AS ?propertyRoomCat)
+  BIND(IF(?age <= 5, "0–5 años",
+       IF(?age <= 10, "6–10 años",
+       IF(?age <= 20, "11–20 años", "más de 20 años"))) AS ?propertyAgeCat)
+  BIND(IF(?area < 50, "menos de 50 m²",
+       IF(?area < 100, "50 a menos de 100 m²",
+       IF(?area < 150, "100 a menos de 150 m²",
+       IF(?area < 200, "150 a menos de 200 m²", "200 m² o más")))) AS ?propertyAreaCat)
+  FILTER(?propertyRoomCat = ?roomCat && ?propertyAgeCat = ?ageCat && ?propertyAreaCat = ?areaCat)
+}

@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "listing",
+      "property",
+      "reportedWKT",
+      "distanceMetres",
+      "coinciden"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q034",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

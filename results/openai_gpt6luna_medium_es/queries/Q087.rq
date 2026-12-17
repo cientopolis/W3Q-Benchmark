@@ -1,0 +1,14 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?apartment ?postalAddress ?streetAddress ?neighborhood
+WHERE {
+  ?apartment a io:Apartment ;
+             io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  OPTIONAL { ?postalAddress io:address ?streetAddress }
+  OPTIONAL { ?postalAddress io:neighborhood ?neighborhood }
+}

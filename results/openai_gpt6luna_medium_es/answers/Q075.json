@@ -1,0 +1,33 @@
+{
+  "head": {
+    "vars": [
+      "delegacion",
+      "nombre",
+      "precioPromedioUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "delegacion": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "nombre": {
+          "type": "literal",
+          "value": "City Bell"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "255666.67"
+        }
+      }
+    ]
+  },
+  "query_id": "Q075",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

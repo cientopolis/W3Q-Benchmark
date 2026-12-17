@@ -1,0 +1,28 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?point (COUNT(DISTINCT ?nearProperty) AS ?propertyCount)
+WHERE {
+  ?anchorProperty io:hasRealEstateFeature ?anchorAddressFeature ;
+                  geo:hasGeometry ?anchorGeometry .
+  ?anchorAddressFeature a io:Address ;
+                        io:hasAddressValue ?anchorAddress .
+  ?anchorAddress io:municipality
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  ?anchorGeometry geo:asWKT ?point .
+
+  ?nearProperty io:hasRealEstateFeature ?nearAddressFeature ;
+                geo:hasGeometry ?nearGeometry .
+  ?nearAddressFeature a io:Address ;
+                      io:hasAddressValue ?nearAddress .
+  ?nearAddress io:municipality
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  ?nearGeometry geo:asWKT ?nearPoint .
+
+  FILTER(geof:distance(?point, ?nearPoint, uom:metre) <= 50)
+}
+GROUP BY ?point
+ORDER BY DESC(?propertyCount)
+LIMIT 1

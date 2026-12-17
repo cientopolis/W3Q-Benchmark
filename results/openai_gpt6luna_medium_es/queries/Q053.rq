@@ -1,0 +1,56 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?propertyType ?averagePrice2023 ?averagePrice2024
+       ((?averagePrice2024 - ?averagePrice2023) / ?averagePrice2023 * 100 AS ?percentageVariation)
+WHERE {
+  {
+    SELECT ?propertyType
+           (MAX(IF(?period = "2023", ?periodAverage, 0)) AS ?averagePrice2023)
+           (MAX(IF(?period = "2024", ?periodAverage, 0)) AS ?averagePrice2024)
+    WHERE {
+      {
+        SELECT ?propertyType ?period (AVG(?latestPrice) AS ?periodAverage)
+        WHERE {
+          {
+            SELECT ?listing ?propertyType ?period (MAX(?candidateDate) AS ?latestDate)
+            WHERE {
+              VALUES (?period ?start ?end) {
+                ("2023" "2023-09-10T00:00:00"^^xsd:dateTime "2023-12-10T00:00:00"^^xsd:dateTime)
+                ("2024" "2024-09-10T00:00:00"^^xsd:dateTime "2024-12-10T00:00:00"^^xsd:dateTime)
+              }
+              ?listing a pronto:RealEstateListing ;
+                       io:hasListingFeature ?candidateFeature ;
+                       sioc:about ?property .
+              ?candidateFeature a io:Price ;
+                                io:hasTime/time:inXSDDateTimeStamp ?candidateDate .
+              ?property rdf:type ?propertyType .
+              ?propertyType rdfs:subClassOf+ rec:RealEstate .
+              FILTER(?candidateDate >= ?start && ?candidateDate < ?end)
+              FILTER NOT EXISTS { ?candidateFeature a io:MaintenanceFee }
+            }
+            GROUP BY ?listing ?propertyType ?period
+          }
+          ?listing io:hasListingFeature ?latestFeature .
+          ?latestFeature a io:Price ;
+                         io:hasTime/time:inXSDDateTimeStamp ?latestDate ;
+                         io:hasPriceValue ?latestSpec .
+          ?latestSpec gr:hasCurrency "USD" ;
+                      gr:hasCurrencyValue ?latestPrice .
+          FILTER NOT EXISTS { ?latestFeature a io:MaintenanceFee }
+        }
+        GROUP BY ?propertyType ?period ?listing
+      }
+    }
+    GROUP BY ?propertyType
+    HAVING (COUNT(DISTINCT ?period) = 2)
+  }
+}
+ORDER BY DESC(ABS((?averagePrice2024 - ?averagePrice2023) / ?averagePrice2023))

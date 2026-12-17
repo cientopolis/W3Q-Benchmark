@@ -1,0 +1,30 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?tipo (COUNT(DISTINCT ?aviso) AS ?frecuencia)
+WHERE {
+  ?aviso a pronto:RealEstateListing ;
+         sioc:has_creator ?inmobiliaria ;
+         sioc:about ?inmueble .
+  ?inmobiliaria rdfs:label ?nombre .
+  FILTER(LCASE(STR(?nombre)) = "deanna watts")
+  VALUES ?tipo {
+    io:Apartment
+    io:Condominium
+    io:CondominiumUnit
+    io:Farm
+    io:Hotel
+    io:House
+    io:Land
+    io:ParkingLot
+    io:Store
+    io:Warehouse
+  }
+  ?inmueble a ?tipo .
+}
+GROUP BY ?tipo
+ORDER BY DESC(?frecuencia)
+LIMIT 1

@@ -1,0 +1,63 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?usdPerM2) AS ?meanUSDPerM2)
+WHERE {
+  {
+    SELECT ?listing (MAX(?observedAt) AS ?latestPriceTime)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               io:hasListingFeature ?priceObservation .
+      ?priceObservation io:hasPriceValue ?anyPriceSpecification ;
+                        io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+      FILTER (
+        ?observedAt >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+        ?observedAt <= "2026-05-01T00:00:00"^^xsd:dateTime
+      )
+    }
+    GROUP BY ?listing
+  }
+
+  ?listing sioc:about ?property ;
+           io:hasListingFeature ?latestPriceObservation .
+  ?latestPriceObservation io:hasPriceValue ?priceSpecification ;
+                          io:hasTime/time:inXSDDateTimeStamp ?latestPriceTime .
+  ?priceSpecification gr:hasCurrency "USD" ;
+                      gr:hasCurrencyValue ?priceUSD .
+
+  ?property a io:Land ;
+            geo:hasGeometry/geo:asWKT ?propertyWKT ;
+            io:hasRealEstateFeature ?landAreaFeature .
+  ?landAreaFeature a io:LandSurface ;
+                   io:hasSurfaceValue ?areaSpecification .
+  ?areaSpecification gr:hasValue ?areaM2 ;
+                     gr:hasUnitOfMeasurement ?areaUnit .
+
+  FILTER(?areaM2 >= 300 && ?areaM2 <= 500)
+  FILTER(REGEX(LCASE(STR(?areaUnit)), "^(m2|m²|sqm|square meters?)$"))
+  FILTER(
+    geof:distance(
+      ?propertyWKT,
+      "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT (-57.856544 -34.9916103)"^^geo:wktLiteral,
+      uom:metre
+    ) <= 500
+  )
+
+  FILTER EXISTS {
+    ?property io:hasRealEstateFeature ?addressFeature .
+    ?addressFeature a io:Address ;
+                    io:hasAddressValue ?postalAddress .
+    ?postalAddress io:town
+      <http://sw.cientopolis.org/inmontology#town_Parque_Sicardi_municipality_La_Plata_province_Buenos_Aires> .
+  }
+
+  BIND(?priceUSD / ?areaM2 AS ?usdPerM2)
+}

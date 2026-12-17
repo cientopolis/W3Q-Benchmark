@@ -1,0 +1,65 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?locality ?totalActiveProperties ?incompleteAddressProperties
+       (100.0 * ?incompleteAddressProperties / ?totalActiveProperties AS ?percentage)
+WHERE {
+  {
+    SELECT ?locality (COUNT(DISTINCT ?property) AS ?totalActiveProperties)
+    WHERE {
+      ?property a rec:RealEstate ;
+                rec:locatedIn ?locality .
+      ?locality a ter:Locality .
+
+      FILTER EXISTS {
+        ?listing a pronto:RealEstateListing ;
+                 sioc:about ?property ;
+                 io:hasListingFeature ?price .
+        ?price a io:Price ;
+               io:hasTime ?instant .
+        ?instant time:inXSDDateTimeStamp ?observedAt .
+        FILTER (
+          ?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+          ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+        )
+      }
+    }
+    GROUP BY ?locality
+  }
+
+  {
+    SELECT ?locality (COUNT(DISTINCT ?property) AS ?incompleteAddressProperties)
+    WHERE {
+      ?property a rec:RealEstate ;
+                rec:locatedIn ?locality .
+      ?locality a ter:Locality .
+
+      FILTER EXISTS {
+        ?listing a pronto:RealEstateListing ;
+                 sioc:about ?property ;
+                 io:hasListingFeature ?price .
+        ?price a io:Price ;
+               io:hasTime ?instant .
+        ?instant time:inXSDDateTimeStamp ?observedAt .
+        FILTER (
+          ?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+          ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+        )
+      }
+
+      FILTER NOT EXISTS {
+        ?property io:hasRealEstateFeature ?addressFeature .
+        ?addressFeature a io:Address ;
+                        io:hasAddressValue ?postalAddress .
+        ?postalAddress io:address ?streetAddress .
+        FILTER (STRLEN(STR(?streetAddress)) > 0)
+      }
+    }
+    GROUP BY ?locality
+  }
+}ORDER BY ?locality

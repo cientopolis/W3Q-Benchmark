@@ -1,0 +1,16 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX rail: <http://sw.cientopolis.org/inmontology/rail#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT DISTINCT ?barrio ?nombre
+WHERE {
+  ?barrio a ter:Neighborhood ;
+          geo:hasGeometry/geo:asWKT ?geometriaBarrio .
+  ?via a rail:RailwayLine ;
+       geo:hasGeometry/geo:asWKT ?geometriaVia .
+  OPTIONAL { ?barrio rdfs:label ?nombre }
+  FILTER(geof:distance(?geometriaBarrio, ?geometriaVia, uom:metre) <= 1000)
+}

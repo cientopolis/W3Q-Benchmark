@@ -1,0 +1,86 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?propertyType ?areaRange ?roomRange ?ageRange (COUNT(DISTINCT ?property) AS ?propertyCount)
+WHERE {
+  VALUES ?propertyType {
+    io:Apartment
+    io:Condominium
+    io:CondominiumUnit
+    io:Farm
+    io:Hotel
+    io:House
+    io:Land
+    io:ParkingLot
+    io:Store
+    io:Warehouse
+  }
+
+  ?property rdf:type ?propertyType ;
+            pronto:has_number_of_rooms ?roomValue ;
+            io:hasRealEstateFeature ?areaFeature, ?ageFeature .
+
+  ?areaFeature rdf:type io:TotalSurface ;
+               io:hasSurfaceValue ?areaSpecification .
+  ?areaSpecification gr:hasValue ?areaRaw .
+  BIND(xsd:decimal(?areaRaw) AS ?area)
+
+  ?ageFeature rdf:type io:PropertyAge ;
+              io:hasLiteralValue ?ageRaw .
+  BIND(xsd:decimal(?ageRaw) AS ?age)
+  BIND(xsd:decimal(?roomValue) AS ?rooms)
+
+  FILTER(?area >= 0 && ?age >= 0 && ?rooms >= 1)
+
+  BIND(
+    IF(?area < 50, "menos de 50 m²",
+      IF(?area < 100, "50 a menos de 100 m²",
+        IF(?area < 150, "100 a menos de 150 m²",
+          IF(?area < 200, "150 a menos de 200 m²", "200 m² o más"))))
+    AS ?areaRange
+  )
+  BIND(
+    IF(?rooms < 2, "1 ambiente",
+      IF(?rooms < 3, "2 ambientes", "3 o más ambientes"))
+    AS ?roomRange
+  )
+  BIND(
+    IF(?age <= 5, "0–5 años",
+      IF(?age <= 10, "6–10 años",
+        IF(?age <= 20, "11–20 años", "más de 20 años")))
+    AS ?ageRange
+  )
+
+  FILTER EXISTS {
+    {
+      ?property rec:locatedIn ?place .
+      ?place rdfs:label ?placeLabel .
+      FILTER(REGEX(STR(?placeLabel), "(?i)(casco urbano|la plata)"))
+    }
+    UNION
+    {
+      ?property io:hasRealEstateFeature ?addressFeature .
+      ?addressFeature rdf:type io:Address ;
+                      io:hasAddressValue ?postalAddress .
+      {
+        ?postalAddress io:town ?place .
+      }
+      UNION
+      {
+        ?postalAddress io:neighborhood ?place .
+      }
+      ?place rdfs:label ?placeLabel .
+      FILTER(REGEX(STR(?placeLabel), "(?i)(casco urbano|la plata)"))
+    }
+  }
+}
+GROUP BY ?propertyType ?areaRange ?roomRange ?ageRange
+ORDER BY DESC(?propertyCount)
+LIMIT 1

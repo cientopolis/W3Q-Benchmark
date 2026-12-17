@@ -1,0 +1,85 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+  ?precioMedioPreventa
+  ?precioMedioAntiguedad10
+  (?precioMedioPreventa - ?precioMedioAntiguedad10 AS ?diferenciaPrecioPorM2)
+WHERE {
+  {
+    SELECT
+      (SUM(IF(?cohorte = "PREVENTA", ?mediaCohorte, 0)) AS ?precioMedioPreventa)
+      (SUM(IF(?cohorte = "ANTIGUEDAD_10", ?mediaCohorte, 0)) AS ?precioMedioAntiguedad10)
+    WHERE {
+      {
+        SELECT ?cohorte (AVG(?ratio) AS ?mediaCohorte)
+        WHERE {
+          {
+            SELECT DISTINCT ?cohorte ?listing ?ratio
+            WHERE {
+              ?listing a pronto:RealEstateListing ;
+                       sioc:about ?property .
+
+              ?property a io:Apartment ;
+                        pronto:has_number_of_rooms ?rooms .
+              FILTER(xsd:decimal(?rooms) = 2)
+
+              {
+                ?listing io:hasListingFeature ?preSale .
+                ?preSale a io:PreSale .
+                BIND("PREVENTA" AS ?cohorte)
+              }
+              UNION
+              {
+                ?property io:hasRealEstateFeature ?ageFeature .
+                ?ageFeature a io:PropertyAge ;
+                            io:hasLiteralValue ?age .
+                FILTER(xsd:decimal(?age) = 10)
+                BIND("ANTIGUEDAD_10" AS ?cohorte)
+              }
+
+              ?listing io:hasListingFeature ?priceFeature .
+              ?priceFeature io:hasPriceValue ?priceSpec ;
+                            io:hasTime ?priceInstant .
+              ?priceInstant time:inXSDDateTimeStamp ?observed .
+              ?priceSpec gr:hasCurrency ?currency ;
+                         gr:hasCurrencyValue ?price .
+              FILTER(?currency = "USD")
+              FILTER(?observed >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+                     ?observed <= "2026-05-01T00:00:00"^^xsd:dateTime)
+              FILTER NOT EXISTS {
+                ?priceFeature a io:MaintenanceFee .
+              }
+              FILTER NOT EXISTS {
+                ?listing io:hasListingFeature ?newerPriceFeature .
+                ?newerPriceFeature io:hasPriceValue ?newerPriceSpec ;
+                                   io:hasTime ?newerPriceInstant .
+                ?newerPriceInstant time:inXSDDateTimeStamp ?newerObserved .
+                FILTER(?newerObserved > ?observed &&
+                       ?newerObserved <= "2026-05-01T00:00:00"^^xsd:dateTime)
+                FILTER(?newerObserved >= "2026-02-01T00:00:00"^^xsd:dateTime)
+                FILTER NOT EXISTS {
+                  ?newerPriceFeature a io:MaintenanceFee .
+                }
+              }
+
+              ?property io:hasRealEstateFeature ?surfaceFeature .
+              ?surfaceFeature a io:TotalSurface ;
+                              io:hasSurfaceValue ?surfaceSpec .
+              ?surfaceSpec gr:hasValue ?area .
+              FILTER(xsd:decimal(?area) > 0)
+
+              BIND(xsd:decimal(?price) / xsd:decimal(?area) AS ?ratio)
+            }
+          }
+        }
+        GROUP BY ?cohorte
+      }
+    }
+  }
+}

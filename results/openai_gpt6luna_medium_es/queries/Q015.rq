@@ -1,0 +1,65 @@
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?month (AVG(?listingRatio) AS ?averageUsdPerM2)
+WHERE {
+  {
+    SELECT ?listing ?month (SAMPLE(?ratio) AS ?listingRatio)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?land ;
+               io:hasListingFeature ?priceFeature .
+      ?land a io:Land ;
+            io:hasRealEstateFeature ?landArea, ?addressFeature .
+      ?landArea a io:LandSurface ;
+                io:hasSurfaceValue ?areaSpec .
+      ?areaSpec gr:hasValue ?area ;
+                gr:hasUnitOfMeasurement ?areaUnit .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?postalAddress .
+      ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                     io:neighborhood ?neighborhood .
+      ?neighborhood a io:GatedNeighborhood .
+
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime ?instant .
+      ?priceSpec gr:hasCurrency ?currency ;
+                 gr:hasCurrencyValue ?price .
+      ?instant time:inXSDDateTimeStamp ?observedAt .
+
+      FILTER(?observedAt >= "2025-02-01T00:00:00"^^xsd:dateTime &&
+             ?observedAt < "2026-03-01T00:00:00"^^xsd:dateTime)
+      FILTER(?currency = "USD")
+      FILTER(REGEX(LCASE(STR(?areaUnit)), "^(m2|m²|sqm|square meters?)$"))
+      FILTER(xsd:decimal(?area) > 0)
+
+      BIND(YEAR(?observedAt) AS ?year)
+      BIND(MONTH(?observedAt) AS ?monthNumber)
+      BIND(CONCAT(
+        STR(?year), "-",
+        IF(?monthNumber < 10, CONCAT("0", STR(?monthNumber)), STR(?monthNumber))
+      ) AS ?month)
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?newerPriceFeature .
+        ?newerPriceFeature a io:BasePrice ;
+                           io:hasTime ?newerInstant .
+        ?newerInstant time:inXSDDateTimeStamp ?newerObservedAt .
+        FILTER(?newerObservedAt > ?observedAt &&
+               YEAR(?newerObservedAt) = ?year &&
+               MONTH(?newerObservedAt) = ?monthNumber)
+      }
+
+      BIND(xsd:decimal(?price) / xsd:decimal(?area) AS ?ratio)
+    }
+    GROUP BY ?listing ?month
+  }
+}
+GROUP BY ?month
+ORDER BY ?month

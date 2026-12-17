@@ -1,0 +1,75 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?promedioOctubre2024 ?promedioOctubre2025
+       (?promedioOctubre2025 - ?promedioOctubre2024 AS ?variacionUSD)
+       ((?promedioOctubre2025 - ?promedioOctubre2024) / ?promedioOctubre2024 * 100 AS ?variacionPorcentual)
+WHERE {
+  {
+    SELECT (AVG(?precioListado) AS ?promedioOctubre2024)
+    WHERE {
+      {
+        SELECT ?listing (SAMPLE(?importe) AS ?precioListado)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   io:hasListingFeature ?precio .
+          ?precio a io:Price ;
+                  io:hasPriceValue ?especificacion ;
+                  io:hasTime ?instante .
+          ?instante time:inXSDDateTimeStamp ?fecha .
+          ?especificacion gr:hasCurrency "USD" ;
+                          gr:hasCurrencyValue ?importe .
+          FILTER NOT EXISTS { ?precio a io:MaintenanceFee }
+          FILTER(?fecha >= "2024-10-01T00:00:00"^^xsd:dateTime &&
+                 ?fecha <  "2024-11-01T00:00:00"^^xsd:dateTime)
+          FILTER NOT EXISTS {
+            ?listing io:hasListingFeature ?precioPosterior .
+            ?precioPosterior a io:Price ;
+                             io:hasTime ?instantePosterior .
+            ?instantePosterior time:inXSDDateTimeStamp ?fechaPosterior .
+            FILTER NOT EXISTS { ?precioPosterior a io:MaintenanceFee }
+            FILTER(?fechaPosterior >= "2024-10-01T00:00:00"^^xsd:dateTime &&
+                   ?fechaPosterior <  "2024-11-01T00:00:00"^^xsd:dateTime &&
+                   ?fechaPosterior > ?fecha)
+          }
+        }
+        GROUP BY ?listing
+      }
+    }
+  }
+  {
+    SELECT (AVG(?precioListado) AS ?promedioOctubre2025)
+    WHERE {
+      {
+        SELECT ?listing (SAMPLE(?importe) AS ?precioListado)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   io:hasListingFeature ?precio .
+          ?precio a io:Price ;
+                  io:hasPriceValue ?especificacion ;
+                  io:hasTime ?instante .
+          ?instante time:inXSDDateTimeStamp ?fecha .
+          ?especificacion gr:hasCurrency "USD" ;
+                          gr:hasCurrencyValue ?importe .
+          FILTER NOT EXISTS { ?precio a io:MaintenanceFee }
+          FILTER(?fecha >= "2025-10-01T00:00:00"^^xsd:dateTime &&
+                 ?fecha <  "2025-11-01T00:00:00"^^xsd:dateTime)
+          FILTER NOT EXISTS {
+            ?listing io:hasListingFeature ?precioPosterior .
+            ?precioPosterior a io:Price ;
+                             io:hasTime ?instantePosterior .
+            ?instantePosterior time:inXSDDateTimeStamp ?fechaPosterior .
+            FILTER NOT EXISTS { ?precioPosterior a io:MaintenanceFee }
+            FILTER(?fechaPosterior >= "2025-10-01T00:00:00"^^xsd:dateTime &&
+                   ?fechaPosterior <  "2025-11-01T00:00:00"^^xsd:dateTime &&
+                   ?fechaPosterior > ?fecha)
+          }
+        }
+        GROUP BY ?listing
+      }
+    }
+  }
+}

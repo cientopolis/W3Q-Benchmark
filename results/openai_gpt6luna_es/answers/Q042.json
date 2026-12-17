@@ -12,7 +12,7 @@
       {
         "tipo": {
           "type": "bnode",
-          "value": "node641369"
+          "value": "node642131"
         },
         "cantidadPrimerSemestre": {
           "datatype": "http://www.w3.org/2001/XMLSchema#integer",
@@ -33,7 +33,7 @@
       {
         "tipo": {
           "type": "bnode",
-          "value": "node641370"
+          "value": "node642132"
         },
         "cantidadPrimerSemestre": {
           "datatype": "http://www.w3.org/2001/XMLSchema#integer",

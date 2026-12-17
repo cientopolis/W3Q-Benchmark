@@ -1,0 +1,60 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT
+  (AVG(IF(?isPresale, ?ratio, 1 / 0)) AS ?presaleAverageUSDPerM2)
+  (AVG(IF(?isPresale, 1 / 0, ?ratio)) AS ?otherApartmentsAverageUSDPerM2)
+  (AVG(IF(?isPresale, ?ratio, 1 / 0)) < AVG(IF(?isPresale, 1 / 0, ?ratio)) AS ?presaleIsCheaper)
+WHERE {
+  {
+    SELECT DISTINCT ?listing ?isPresale ?ratio
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+
+      ?property a io:Apartment ;
+                geo:hasGeometry/geo:asWKT ?propertyWKT ;
+                io:hasRealEstateFeature ?surfaceFeature .
+      ?surfaceFeature a io:TotalSurface ;
+                      io:hasSurfaceValue ?surfaceSpec .
+      ?surfaceSpec gr:hasValue ?area .
+
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime ?priceInstant .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?amount .
+      ?priceInstant time:inXSDDateTimeStamp ?observedAt .
+
+      FILTER(geof:sfWithin(
+        ?propertyWKT,
+        "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.973481 -34.949876, -57.966465 -34.954888, -57.965499 -34.954114, -57.972408 -34.948996, -57.973481 -34.949876))"^^geo:wktLiteral
+      ))
+      FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> &&
+             ?observedAt <= "2026-05-01T00:00:00-03:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>)
+      FILTER(?area > 0)
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?newerPriceFeature .
+        ?newerPriceFeature a io:BasePrice ;
+                           io:hasTime ?newerInstant .
+        ?newerInstant time:inXSDDateTimeStamp ?newerObservedAt .
+        FILTER(?newerObservedAt > ?observedAt &&
+               ?newerObservedAt >= "2026-02-01T00:00:00-03:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> &&
+               ?newerObservedAt <= "2026-05-01T00:00:00-03:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>)
+      }
+
+      BIND(EXISTS {
+        ?listing io:hasListingFeature ?presaleFeature .
+        ?presaleFeature a io:PreSale
+      } AS ?isPresale)
+      BIND(?amount / ?area AS ?ratio)
+    }
+  }
+}

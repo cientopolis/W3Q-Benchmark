@@ -1,0 +1,19 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?localidad (SAMPLE(?nombre) AS ?nombre) (COUNT(DISTINCT ?aviso) AS ?cantidadOfertas)
+WHERE {
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble .
+  ?inmueble io:hasRealEstateFeature ?caracteristicaDireccion .
+  ?caracteristicaDireccion a io:Address ;
+                           io:hasAddressValue ?direccion .
+  ?direccion io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+             io:town ?localidad .
+  OPTIONAL { ?localidad rdfs:label ?nombre }
+}
+GROUP BY ?localidad
+ORDER BY DESC(?cantidadOfertas)
+LIMIT 3

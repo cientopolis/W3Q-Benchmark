@@ -1,0 +1,35 @@
+{
+  "head": {
+    "vars": [
+      "currentCount",
+      "count2023",
+      "hayMasAhora"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "currentCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "43"
+        },
+        "count2023": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "4"
+        },
+        "hayMasAhora": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  },
+  "query_id": "Q079",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

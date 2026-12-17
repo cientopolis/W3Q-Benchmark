@@ -1,0 +1,22 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+
+SELECT DISTINCT ?property ?streetAddress ?neighborhood ?town ?municipality ?province
+WHERE {
+  ?property a rec:RealEstate ;
+            io:hasRealEstateFeature ?poolFeature .
+  ?poolFeature a io:SwimmingPool ;
+               io:hasLiteralValue ?poolValue .
+  FILTER(?poolValue = true)
+
+  OPTIONAL {
+    ?property io:hasRealEstateFeature ?addressFeature .
+    ?addressFeature a io:Address ;
+                    io:hasAddressValue ?address .
+    OPTIONAL { ?address io:address ?streetAddress }
+    OPTIONAL { ?address io:neighborhood ?neighborhood }
+    OPTIONAL { ?address io:town ?town }
+    OPTIONAL { ?address io:municipality ?municipality }
+    OPTIONAL { ?address io:province ?province }
+  }
+}

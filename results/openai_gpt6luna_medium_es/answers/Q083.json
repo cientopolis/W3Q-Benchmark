@@ -1,0 +1,35 @@
+{
+  "head": {
+    "vars": [
+      "precioMedioPreventa",
+      "precioMedioAntiguedad10",
+      "diferenciaPrecioPorM2"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "precioMedioPreventa": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        },
+        "precioMedioAntiguedad10": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        },
+        "diferenciaPrecioPorM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q083",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

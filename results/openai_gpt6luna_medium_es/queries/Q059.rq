@@ -1,0 +1,34 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?type (AVG(?durationDays) AS ?averageDaysOnMarket)
+WHERE {
+  {
+    SELECT ?type ?listing (ofn:asDays(?exit - ?entry) AS ?durationDays)
+    WHERE {
+      {
+        SELECT ?type ?listing (MIN(?observedAt) AS ?entry) (MAX(?observedAt) AS ?lastObservedAt)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?property ;
+                   io:hasListingFeature ?price .
+          ?property a ?type .
+          ?type rdfs:subClassOf+ rec:RealEstate .
+          ?price a io:BasePrice ;
+                 io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+        }
+        GROUP BY ?type ?listing
+      }
+      BIND(?lastObservedAt + "P3M"^^xsd:duration AS ?exit)
+      FILTER(?exit <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+    }
+  }
+}
+GROUP BY ?type
+HAVING(AVG(?durationDays) > 183)

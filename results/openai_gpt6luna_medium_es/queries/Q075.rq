@@ -1,0 +1,62 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?delegacion (SAMPLE(?label) AS ?nombre) (AVG(?monto) AS ?precioPromedioUSD)
+WHERE {
+  {
+    SELECT ?delegacion ?listing (SAMPLE(?amount) AS ?monto)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:Price ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?fecha .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?amount .
+      FILTER NOT EXISTS { ?priceFeature a io:MaintenanceFee }
+      FILTER(?fecha = ?ultimaFecha)
+
+      {
+        SELECT ?listing (MAX(?fechaObservacion) AS ?ultimaFecha)
+        WHERE {
+          ?listing io:hasListingFeature ?observedPrice .
+          ?observedPrice a io:Price ;
+                         io:hasPriceValue ?observedSpec ;
+                         io:hasTime ?observedInstant .
+          ?observedInstant time:inXSDDateTimeStamp ?fechaObservacion .
+          FILTER NOT EXISTS { ?observedPrice a io:MaintenanceFee }
+          FILTER(
+            ?fechaObservacion >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+            ?fechaObservacion <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime
+          )
+        }
+        GROUP BY ?listing
+      }
+
+      FILTER(
+        ?fecha >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+        ?fecha <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime
+      )
+
+      ?property io:hasRealEstateFeature ?addressFeature .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?address .
+      ?address io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+               io:town ?delegacion .
+      ?delegacion a io:Town .
+    }
+    GROUP BY ?delegacion ?listing
+  }
+
+  OPTIONAL { ?delegacion rdfs:label ?label }
+}
+GROUP BY ?delegacion
+ORDER BY DESC(?precioPromedioUSD)
+LIMIT 1

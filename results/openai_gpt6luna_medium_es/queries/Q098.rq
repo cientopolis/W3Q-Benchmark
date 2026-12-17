@@ -1,0 +1,62 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property
+WHERE {
+  {
+    SELECT ?listing ?property (MAX(?date) AS ?currentDate)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?property a rec:RealEstate .
+      ?priceFeature a io:Price ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?date .
+      FILTER(?date >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?date <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+    }
+    GROUP BY ?listing ?property
+  }
+  ?listing io:hasListingFeature ?currentFeature .
+  ?currentFeature a io:Price ;
+                  io:hasTime ?currentInstant ;
+                  io:hasPriceValue ?currentSpec .
+  ?currentInstant time:inXSDDateTimeStamp ?currentDate .
+  FILTER(?currentDate = ?currentDate)
+  FILTER(?currentDate = ?currentDate)
+  ?currentSpec gr:hasCurrency "USD" ;
+               gr:hasCurrencyValue ?currentPrice .
+
+  {
+    SELECT ?listing ?property (MAX(?date) AS ?pastDate)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?property a rec:RealEstate .
+      ?priceFeature a io:Price ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?date .
+      FILTER(?date >= "2025-03-17T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?date <= "2025-06-16T00:00:00-03:00"^^xsd:dateTimeStamp)
+    }
+    GROUP BY ?listing ?property
+  }
+  ?listing io:hasListingFeature ?pastFeature .
+  ?pastFeature a io:Price ;
+               io:hasTime ?pastInstant ;
+               io:hasPriceValue ?pastSpec .
+  ?pastInstant time:inXSDDateTimeStamp ?pastDate .
+  ?pastSpec gr:hasCurrency "USD" ;
+            gr:hasCurrencyValue ?pastPrice .
+
+  FILTER(?currentDate = ?currentDate)
+  FILTER(?pastDate = ?pastDate)
+  FILTER(?currentPrice != ?pastPrice)
+}

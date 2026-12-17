@@ -1,0 +1,39 @@
+{
+  "head": {
+    "vars": [
+      "period",
+      "averagePriceUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "period": {
+          "type": "literal",
+          "value": "trimestre posterior"
+        },
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "471115.34"
+        }
+      },
+      {
+        "period": {
+          "type": "literal",
+          "value": "trimestre previo"
+        },
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "44333.332"
+        }
+      }
+    ]
+  },
+  "query_id": "Q026",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

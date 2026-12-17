@@ -1,0 +1,47 @@
+{
+  "head": {
+    "vars": [
+      "address",
+      "neighborhood"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "address": {
+          "type": "literal",
+          "value": "Barrio Norte, 8 E/ 41 Y 42"
+        }
+      },
+      {
+        "address": {
+          "type": "literal",
+          "value": "9 69 y 70"
+        }
+      },
+      {
+        "address": {
+          "type": "literal",
+          "value": "66 entre 18 y Plaza Sarmiento 1162"
+        }
+      },
+      {
+        "address": {
+          "type": "literal",
+          "value": "Calle 6 1524 (entre 63 Y 64) PB DC"
+        }
+      },
+      {
+        "address": {
+          "type": "literal",
+          "value": "3 1027 e/ 53 y 54 - 2°A"
+        }
+      }
+    ]
+  },
+  "query_id": "Q011",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

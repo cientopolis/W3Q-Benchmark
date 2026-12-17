@@ -1,0 +1,56 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?type ?firstSemesterCount ?secondSemesterCount
+       (?secondSemesterCount - ?firstSemesterCount AS ?change)
+       (?firstSemesterCount != ?secondSemesterCount AS ?changed)
+WHERE {
+  VALUES ?type {
+    io:Apartment
+    io:Condominium
+    io:CondominiumUnit
+    io:Farm
+    io:Hotel
+    io:House
+    io:Land
+    io:ParkingLot
+    io:Store
+    io:Warehouse
+  }
+
+  OPTIONAL {
+    SELECT ?type (COUNT(DISTINCT ?property) AS ?firstCount)
+    WHERE {
+      ?listing sioc:about ?property ;
+               io:hasListingFeature ?price .
+      ?price a io:Price ;
+             io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?date .
+      ?property a ?type .
+      FILTER(?date >= "2025-01-01T00:00:00Z"^^xsd:dateTime &&
+             ?date <  "2025-07-01T00:00:00Z"^^xsd:dateTime)
+    }
+    GROUP BY ?type
+  }
+
+  OPTIONAL {
+    SELECT ?type (COUNT(DISTINCT ?property) AS ?secondCount)
+    WHERE {
+      ?listing sioc:about ?property ;
+               io:hasListingFeature ?price .
+      ?price a io:Price ;
+             io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?date .
+      ?property a ?type .
+      FILTER(?date >= "2025-07-01T00:00:00Z"^^xsd:dateTime &&
+             ?date <  "2026-01-01T00:00:00Z"^^xsd:dateTime)
+    }
+    GROUP BY ?type
+  }
+
+  BIND(COALESCE(?firstCount, 0) AS ?firstSemesterCount)
+  BIND(COALESCE(?secondCount, 0) AS ?secondSemesterCount)
+}

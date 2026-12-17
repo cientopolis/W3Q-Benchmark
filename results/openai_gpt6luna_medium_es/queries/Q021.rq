@@ -1,0 +1,62 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?inmobiliaria ?localidad ?avisosActivosLocalidad
+WHERE {
+  {
+    SELECT ?inmobiliaria ?localidad (COUNT(DISTINCT ?aviso) AS ?avisosActivosLocalidad)
+    WHERE {
+      ?aviso a pronto:RealEstateListing ;
+             sioc:has_creator ?inmobiliaria ;
+             sioc:about ?inmueble .
+      ?inmueble a rec:RealEstate ;
+                io:hasRealEstateFeature ?direccion .
+      ?direccion a io:Address ;
+                 io:hasAddressValue ?direccionPostal .
+      ?direccionPostal io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                      io:town ?localidad .
+
+      FILTER EXISTS {
+        ?aviso io:hasListingFeature ?precio .
+        ?precio a io:Price ;
+                io:hasTime ?instante .
+        ?instante time:inXSDDateTimeStamp ?fecha .
+        FILTER(
+          ?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+          ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime
+        )
+      }
+    }
+    GROUP BY ?inmobiliaria ?localidad
+  }
+
+  {
+    SELECT ?inmobiliaria
+    WHERE {
+      {
+        SELECT ?inmobiliaria (COUNT(DISTINCT ?aviso) AS ?totalAvisosActivos)
+        WHERE {
+          ?aviso a pronto:RealEstateListing ;
+                 sioc:has_creator ?inmobiliaria .
+          FILTER EXISTS {
+            ?aviso io:hasListingFeature ?precio .
+            ?precio a io:Price ;
+                    io:hasTime ?instante .
+            ?instante time:inXSDDateTimeStamp ?fecha .
+            FILTER(
+              ?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+              ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime
+            )
+          }
+        }
+        GROUP BY ?inmobiliaria
+        HAVING(COUNT(DISTINCT ?aviso) >= 10)
+      }
+    }
+  }
+}
+ORDER BY ?inmobiliaria DESC(?avisosActivosLocalidad) ?localidad

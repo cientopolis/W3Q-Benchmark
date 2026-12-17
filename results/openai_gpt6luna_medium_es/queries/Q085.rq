@@ -1,0 +1,23 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT DISTINCT ?aviso1 ?aviso2 ?distancia
+WHERE {
+  ?aviso1 a pronto:RealEstateListing ;
+          sioc:about ?inmueble1 .
+  ?aviso2 a pronto:RealEstateListing ;
+          sioc:about ?inmueble2 .
+
+  ?inmueble1 a rec:RealEstate ;
+             geo:hasGeometry/geo:asWKT ?geometria1 .
+  ?inmueble2 a rec:RealEstate ;
+             geo:hasGeometry/geo:asWKT ?geometria2 .
+
+  FILTER(STR(?aviso1) < STR(?aviso2))
+  BIND(geof:distance(?geometria1, ?geometria2, uom:metre) AS ?distancia)
+  FILTER(?distancia <= 30)
+}

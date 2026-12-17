@@ -1,0 +1,19 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?inmueble
+WHERE {
+  ?inmueble a rec:RealEstate ;
+            geo:hasGeometry/geo:asWKT ?coordenadas .
+
+  ?inmueble io:hasRealEstateFeature ?direccion .
+  ?direccion a io:Address ;
+             io:hasAddressValue ?valorDireccion .
+  ?valorDireccion io:town ?ciudad ;
+                  geo:hasGeometry/geo:asWKT ?geometriaCiudad .
+
+  FILTER (!geof:sfWithin(?coordenadas, ?geometriaCiudad))
+}

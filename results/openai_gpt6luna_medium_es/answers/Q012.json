@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "differencePricePerM2",
+      "averageNewPricePerM2",
+      "averageUsedPricePerM2"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {}
+    ]
+  },
+  "query_id": "Q012",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

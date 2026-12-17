@@ -1,0 +1,28 @@
+{
+  "head": {
+    "vars": [
+      "propertyType",
+      "averageDaysOnMarket"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Store"
+        },
+        "averageDaysOnMarket": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "440"
+        }
+      }
+    ]
+  },
+  "query_id": "Q068",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

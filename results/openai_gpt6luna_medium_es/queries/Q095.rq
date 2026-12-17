@@ -1,0 +1,67 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?type ?areaRange ?roomRange ?ageRange (COUNT(DISTINCT ?property) AS ?propertyCount)
+WHERE {
+  ?property a ?type ;
+            rec:locatedIn ?popularNeighborhood ;
+            pronto:has_number_of_rooms ?roomValue ;
+            io:hasRealEstateFeature ?surfaceFeature, ?ageFeature .
+
+  VALUES ?type {
+    io:Apartment
+    io:Condominium
+    io:CondominiumUnit
+    io:Farm
+    io:Hotel
+    io:House
+    io:Land
+    io:ParkingLot
+    io:Store
+    io:Warehouse
+  }
+
+  ?popularNeighborhood a ter:PopularNeighborhood .
+
+  ?surfaceFeature a io:TotalSurface ;
+                  io:hasSurfaceValue ?surfaceSpec .
+  ?surfaceSpec gr:hasValue ?areaValue ;
+               gr:hasUnitOfMeasurement ?areaUnit .
+  FILTER(REGEX(STR(?areaUnit), "^(m2|m²|sqm|square ?met(er|re)s?)$", "i"))
+  FILTER(isNumeric(?areaValue))
+  BIND(xsd:decimal(?areaValue) AS ?area)
+
+  ?ageFeature a io:PropertyAge ;
+              io:hasLiteralValue ?ageValue .
+  FILTER(isNumeric(?ageValue))
+  BIND(xsd:decimal(?ageValue) AS ?age)
+
+  FILTER(isNumeric(?roomValue))
+  BIND(xsd:decimal(?roomValue) AS ?rooms)
+
+  BIND(
+    IF(?area < 50, "less than 50 m²",
+      IF(?area < 100, "50 to less than 100 m²",
+        IF(?area < 150, "100 to less than 150 m²",
+          IF(?area < 200, "150 to less than 200 m²", "200 m² or more"))))
+    AS ?areaRange
+  )
+  BIND(
+    IF(?rooms < 2, "1 room",
+      IF(?rooms < 3, "2 rooms", "3 or more rooms"))
+    AS ?roomRange
+  )
+  BIND(
+    IF(?age <= 5, "0–5 years",
+      IF(?age <= 10, "6–10 years",
+        IF(?age <= 20, "11–20 years", "more than 20 years")))
+    AS ?ageRange
+  )
+}
+GROUP BY ?type ?areaRange ?roomRange ?ageRange
+ORDER BY DESC(?propertyCount)
+LIMIT 1

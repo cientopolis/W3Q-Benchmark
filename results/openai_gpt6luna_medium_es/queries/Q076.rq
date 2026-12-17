@@ -1,0 +1,21 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?year (COUNT(DISTINCT ?property) AS ?propertiesInOffer)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?price .
+  ?price a io:Price ;
+         io:hasTime ?instant .
+  ?instant time:inXSDDateTimeStamp ?date .
+  FILTER(?date >= "2023-01-01T00:00:00Z"^^xsd:dateTimeStamp &&
+         ?date < "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp)
+  BIND(YEAR(?date) AS ?year)
+}
+GROUP BY ?year
+ORDER BY DESC(?propertiesInOffer)
+LIMIT 1

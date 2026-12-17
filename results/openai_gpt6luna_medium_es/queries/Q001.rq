@@ -1,0 +1,46 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?listingPrice) AS ?averagePriceUSD)
+WHERE {
+  {
+    SELECT ?listing (SAMPLE(?amount) AS ?listingPrice)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?property a io:House ;
+                io:hasRealEstateFeature ?addressFeature .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?postalAddress .
+      ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_Berisso_province_Buenos_Aires> .
+
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime ?instant .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?amount .
+      ?instant time:inXSDDateTimeStamp ?observedAt .
+      FILTER(?observedAt >= "2025-03-16T00:00:00"^^xsd:dateTime &&
+             ?observedAt <= "2025-06-16T00:00:00"^^xsd:dateTime)
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?laterPriceFeature .
+        ?laterPriceFeature a io:BasePrice ;
+                           io:hasPriceValue ?laterPriceSpec ;
+                           io:hasTime ?laterInstant .
+        ?laterPriceSpec gr:hasCurrency "USD" .
+        ?laterInstant time:inXSDDateTimeStamp ?laterObservedAt .
+        FILTER(?laterObservedAt > ?observedAt &&
+               ?laterObservedAt >= "2025-03-16T00:00:00"^^xsd:dateTime &&
+               ?laterObservedAt <= "2025-06-16T00:00:00"^^xsd:dateTime)
+      }
+    }
+    GROUP BY ?listing
+  }
+}

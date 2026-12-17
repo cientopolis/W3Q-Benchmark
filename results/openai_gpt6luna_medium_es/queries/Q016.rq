@@ -1,0 +1,59 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+  (?apartmentMeanUSD > ?houseMeanUSD AS ?apartmentsMoreExpensive)
+  ?apartmentMeanUSD
+  ?houseMeanUSD
+WHERE {
+  {
+    SELECT
+      (SUM(IF(?propertyType = io:Apartment, ?priceUSD, 0)) /
+       SUM(IF(?propertyType = io:Apartment, 1, 0)) AS ?apartmentMeanUSD)
+      (SUM(IF(?propertyType = io:House, ?priceUSD, 0)) /
+       SUM(IF(?propertyType = io:House, 1, 0)) AS ?houseMeanUSD)
+    WHERE {
+      {
+        SELECT ?listing ?property ?propertyType (MAX(?observationDate) AS ?latestDate)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?property ;
+                   io:hasListingFeature ?priceFeature .
+          ?property rdf:type ?propertyType ;
+                    pronto:has_number_of_rooms ?rooms ;
+                    io:hasRealEstateFeature ?addressFeature .
+          VALUES ?propertyType { io:Apartment io:House }
+          FILTER(?rooms = 2)
+
+          ?addressFeature a io:Address ;
+                          io:hasAddressValue ?postalAddress .
+          ?postalAddress io:municipality
+            <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+          ?priceFeature a io:BasePrice ;
+                        io:hasTime ?instant ;
+                        io:hasPriceValue ?priceSpec .
+          ?instant time:inXSDDateTimeStamp ?observationDate .
+          FILTER(
+            ?observationDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+            ?observationDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+          )
+        }
+        GROUP BY ?listing ?property ?propertyType
+      }
+
+      ?listing io:hasListingFeature ?latestPriceFeature .
+      ?latestPriceFeature a io:BasePrice ;
+                          io:hasTime ?latestInstant ;
+                          io:hasPriceValue ?latestPriceSpec .
+      ?latestInstant time:inXSDDateTimeStamp ?latestDate .
+      ?latestPriceSpec gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?priceUSD .
+    }
+  }
+}

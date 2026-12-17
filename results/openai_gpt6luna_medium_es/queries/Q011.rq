@@ -1,0 +1,29 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?address ?neighborhood
+WHERE {
+  ?apartment a io:Apartment ;
+             io:hasRealEstateFeature ?ageFeature, ?addressFeature .
+  ?ageFeature a io:PropertyAge ;
+              io:hasLiteralValue ?age .
+  FILTER(xsd:decimal(?age) = 0)
+
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:address ?address ;
+                 io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+  OPTIONAL { ?postalAddress io:neighborhood ?neighborhood }
+
+  FILTER EXISTS {
+    ?listing sioc:about ?apartment ;
+             io:hasListingFeature ?priceFeature .
+    ?priceFeature a io:Price ;
+                  io:hasTime ?instant .
+    ?instant time:inXSDDateTimeStamp ?observedAt .
+    FILTER(?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+           ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+  }
+}

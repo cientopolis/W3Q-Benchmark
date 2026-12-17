@@ -1,0 +1,67 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?tipoBarrio (AVG(?precioListado) AS ?precioPromedioUSD)
+WHERE {
+  {
+    SELECT ?listing ?tipoBarrio (SAMPLE(?importe) AS ?precioListado)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?propiedad ;
+               io:hasListingFeature ?precioFeature .
+      ?propiedad a io:House ;
+                 pronto:has_number_of_rooms ?habitaciones ;
+                 io:hasRealEstateFeature ?direccionFeature .
+      FILTER(xsd:integer(?habitaciones) = 4)
+
+      ?direccionFeature a io:Address ;
+                        io:hasAddressValue ?direccion .
+      ?direccion io:town <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires> ;
+                 io:neighborhood ?barrio .
+
+      {
+        FILTER EXISTS {
+          { ?barrio a io:GatedNeighborhood }
+          UNION
+          { ?barrio a ter:GatedNeighborhood }
+        }
+        BIND("Barrio cerrado" AS ?tipoBarrio)
+      }
+      UNION
+      {
+        FILTER NOT EXISTS {
+          { ?barrio a io:GatedNeighborhood }
+          UNION
+          { ?barrio a ter:GatedNeighborhood }
+        }
+        BIND("Barrio abierto" AS ?tipoBarrio)
+      }
+
+      ?precioFeature a io:BasePrice ;
+                     io:hasPriceValue ?especificacion ;
+                     io:hasTime/time:inXSDDateTimeStamp ?fecha .
+      ?especificacion gr:hasCurrency ?moneda ;
+                      gr:hasCurrencyValue ?importe .
+      FILTER(?moneda = "USD")
+      FILTER(?fecha >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+             ?fecha <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?precioPosterior .
+        ?precioPosterior a io:BasePrice ;
+                         io:hasTime/time:inXSDDateTimeStamp ?fechaPosterior .
+        FILTER(?fechaPosterior > ?fecha &&
+               ?fechaPosterior <= "2026-05-01T00:00:00"^^xsd:dateTime)
+      }
+    }
+    GROUP BY ?listing ?tipoBarrio
+  }
+}
+GROUP BY ?tipoBarrio
+ORDER BY ?tipoBarrio

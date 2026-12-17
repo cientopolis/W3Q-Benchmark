@@ -1,0 +1,15 @@
+{
+  "head": {
+    "vars": [
+      "inmueble"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q036",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

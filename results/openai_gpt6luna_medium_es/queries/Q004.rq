@@ -1,0 +1,45 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?priceValue) AS ?precioPromedioUSD)
+WHERE {
+  {
+    SELECT DISTINCT ?listing ?property ?priceValue
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?property a io:Apartment ;
+                geo:hasGeometry/geo:asWKT ?propertyWKT .
+
+      BIND(" <http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.92902 -34.897688, -57.945414 -34.90698, -57.930307 -34.919156, -57.913313 -34.907472, -57.92902 -34.897688))"^^geo:wktLiteral AS ?referenceWKT)
+      BIND(geof:distance(?propertyWKT, ?referenceWKT, uom:metre) AS ?distance)
+      FILTER(?distance < 5000)
+
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+      ?priceSpec gr:hasCurrencyValue ?priceValue ;
+                 gr:hasCurrency "USD" .
+
+      FILTER(?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?newerPriceFeature .
+        ?newerPriceFeature a io:BasePrice ;
+                           io:hasTime/time:inXSDDateTimeStamp ?newerPriceDate .
+        FILTER(?newerPriceDate > ?priceDate &&
+               ?newerPriceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+               ?newerPriceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      }
+    }
+  }
+}

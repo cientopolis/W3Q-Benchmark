@@ -1,0 +1,26 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+
+SELECT ?unit (AVG(?propertyArea) AS ?averageLandArea)
+WHERE {
+  {
+    SELECT ?property ?unit (AVG(?area) AS ?propertyArea)
+    WHERE {
+      ?property a io:Land ;
+                rec:locatedIn ?popularNeighborhood ;
+                io:hasRealEstateFeature ?surface .
+      ?popularNeighborhood a ter:PopularNeighborhood ;
+                           ter:locatedIn* <http://sw.cientopolis.org/inmontology/ter#Localidad_771_La_Plata> .
+      ?surface a io:LandSurface ;
+               io:hasSurfaceValue ?size .
+      ?size gr:hasValue ?area ;
+            gr:hasUnitOfMeasurement ?unit .
+      FILTER(isNumeric(?area))
+    }
+    GROUP BY ?property ?unit
+  }
+}
+GROUP BY ?unit

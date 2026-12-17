@@ -1,0 +1,50 @@
+{
+  "head": {
+    "vars": [
+      "sitio",
+      "cantidadAvisos"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "sitio": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/pronto#site2"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "37"
+        }
+      },
+      {
+        "sitio": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/pronto#site3"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "16"
+        }
+      },
+      {
+        "sitio": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/pronto#site1"
+        },
+        "cantidadAvisos": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "4"
+        }
+      }
+    ]
+  },
+  "query_id": "Q051",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

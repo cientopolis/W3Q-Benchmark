@@ -1,0 +1,32 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?beforePrice, ?afterPrice .
+  ?property a rec:RealEstate .
+
+  ?beforePrice a io:Price ;
+               io:hasTime/time:inXSDDateTimeStamp ?beforeDate .
+  ?afterPrice a io:Price ;
+              io:hasTime/time:inXSDDateTimeStamp ?afterDate .
+
+  FILTER (?afterDate > ?beforeDate)
+  FILTER (
+    (YEAR(?afterDate) * 12 + MONTH(?afterDate)) -
+    (YEAR(?beforeDate) * 12 + MONTH(?beforeDate)) >= 3
+  )
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?intermediatePrice .
+    ?intermediatePrice a io:Price ;
+                       io:hasTime/time:inXSDDateTimeStamp ?intermediateDate .
+    FILTER (?intermediateDate > ?beforeDate && ?intermediateDate < ?afterDate)
+  }
+}

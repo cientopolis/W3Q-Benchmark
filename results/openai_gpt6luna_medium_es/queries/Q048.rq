@@ -1,0 +1,20 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+
+SELECT DISTINCT ?aviso ?inmueble ?ciudadReportada
+WHERE {
+  ?aviso a pronto:RealEstateListing ;
+         sioc:about ?inmueble .
+  ?inmueble a rec:RealEstate ;
+            geo:hasGeometry/geo:asWKT ?geometriaInmueble ;
+            io:hasRealEstateFeature ?caracteristicaDireccion .
+  ?caracteristicaDireccion a io:Address ;
+                           io:hasAddressValue/io:town ?ciudadReportada .
+  ?ciudadReportada geo:hasGeometry/geo:asWKT ?geometriaCiudad .
+
+  FILTER(!geof:sfWithin(?geometriaInmueble, ?geometriaCiudad))
+}

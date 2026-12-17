@@ -1,0 +1,48 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?property ?propertyType ?surfaceType ?surfaceFeature ?value ?mean ?unit
+WHERE {
+  {
+    SELECT ?propertyType ?surfaceType ?unit
+           (AVG(?sampleValue) AS ?mean)
+           (AVG(?sampleValue * ?sampleValue) AS ?meanSquare)
+    WHERE {
+      ?sampleProperty a ?propertyType ;
+                      io:hasRealEstateFeature ?sampleSurfaceFeature .
+      ?propertyType rdfs:subClassOf* rec:RealEstate .
+      FILTER(?propertyType != rec:RealEstate)
+
+      ?sampleSurfaceFeature a ?surfaceType ;
+                            io:hasSurfaceValue ?sampleSize .
+      ?surfaceType rdfs:subClassOf* io:Surface .
+      FILTER(?surfaceType != io:Surface)
+
+      ?sampleSize gr:hasValue ?sampleValue ;
+                  gr:hasUnitOfMeasurement ?unit .
+      FILTER(isNumeric(?sampleValue))
+    }
+    GROUP BY ?propertyType ?surfaceType ?unit
+  }
+
+  BIND(?meanSquare - (?mean * ?mean) AS ?variance)
+
+  ?property a ?propertyType ;
+            io:hasRealEstateFeature ?surfaceFeature .
+  ?propertyType rdfs:subClassOf* rec:RealEstate .
+  FILTER(?propertyType != rec:RealEstate)
+
+  ?surfaceFeature a ?surfaceType ;
+                  io:hasSurfaceValue ?size .
+  ?surfaceType rdfs:subClassOf* io:Surface .
+  FILTER(?surfaceType != io:Surface)
+
+  ?size gr:hasValue ?value ;
+        gr:hasUnitOfMeasurement ?unit .
+  FILTER(isNumeric(?value))
+  FILTER((?value - ?mean) * (?value - ?mean) > ?variance)
+}

@@ -1,0 +1,35 @@
+{
+  "head": {
+    "vars": [
+      "avgHousePrice",
+      "avgApartmentPrice",
+      "housesAreMoreExpensive"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "avgHousePrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "312000.0"
+        },
+        "avgApartmentPrice": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "housesAreMoreExpensive": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  },
+  "query_id": "Q067",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

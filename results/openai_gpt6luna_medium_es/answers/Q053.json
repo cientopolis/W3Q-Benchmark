@@ -1,0 +1,82 @@
+{
+  "head": {
+    "vars": [
+      "propertyType",
+      "averagePrice2023",
+      "averagePrice2024",
+      "percentageVariation"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "averagePrice2023": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "averagePrice2024": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "percentageVariation": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9.375"
+        }
+      },
+      {
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "averagePrice2023": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55000.0"
+        },
+        "averagePrice2024": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "60000.0"
+        },
+        "percentageVariation": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9.090909"
+        }
+      },
+      {
+        "propertyType": {
+          "type": "uri",
+          "value": "https://w3id.org/rec/core/RealEstate"
+        },
+        "averagePrice2023": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55000.0"
+        },
+        "averagePrice2024": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "60000.0"
+        },
+        "percentageVariation": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9.090909"
+        }
+      }
+    ]
+  },
+  "query_id": "Q053",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 2,
+  "validation_errors": []
+}

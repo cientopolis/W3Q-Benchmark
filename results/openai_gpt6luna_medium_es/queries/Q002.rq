@@ -1,0 +1,53 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?pricePerSquareMeter) AS ?averagePricePerSquareMeter)
+WHERE {
+  ?listing sioc:about ?property ;
+           io:hasListingFeature ?priceFeature .
+  ?property a io:Land ;
+            io:hasRealEstateFeature ?addressFeature, ?surfaceFeature .
+
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?postalAddress .
+  ?postalAddress io:municipality
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?surfaceFeature a io:LandSurface ;
+                  io:hasSurfaceValue ?sizeSpecification .
+  ?sizeSpecification gr:hasValue ?area ;
+                     gr:hasUnitOfMeasurement ?areaUnit .
+  FILTER(xsd:decimal(?area) > 0)
+  FILTER(LCASE(STR(?areaUnit)) IN ("m2", "m²", "m^2"))
+
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpecification ;
+                io:hasTime ?priceInstant .
+  ?priceSpecification gr:hasCurrency ?currency ;
+                      gr:hasCurrencyValue ?priceAmount .
+  FILTER(?currency = "USD")
+
+  ?priceInstant time:inXSDDateTimeStamp ?priceDate .
+  FILTER(
+    ?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+    ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+  )
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?laterPriceFeature .
+    ?laterPriceFeature a io:BasePrice ;
+                       io:hasPriceValue ?laterPriceSpecification ;
+                       io:hasTime ?laterPriceInstant .
+    ?laterPriceInstant time:inXSDDateTimeStamp ?laterPriceDate .
+    FILTER(
+      ?laterPriceDate > ?priceDate &&
+      ?laterPriceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+    )
+  }
+
+  BIND(xsd:decimal(?priceAmount) / xsd:decimal(?area) AS ?pricePerSquareMeter)
+}

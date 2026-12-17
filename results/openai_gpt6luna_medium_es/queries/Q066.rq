@@ -1,0 +1,24 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+
+SELECT DISTINCT ?terreno ?barrio ?regularidad
+WHERE {
+  ?terreno a io:Land ;
+           io:hasRealEstateFeature ?direccion .
+  ?direccion a io:Address ;
+             io:hasAddressValue ?direccionPostal .
+  ?direccionPostal io:neighborhood ?barrio .
+  ?barrio a io:PopularNeighborhood .
+
+  OPTIONAL {
+    ?terreno io:hasRealEstateFeature ?loteIrregular .
+    ?loteIrregular a io:IrregularLot .
+  }
+
+  BIND(
+    IF(BOUND(?loteIrregular),
+       "irregular",
+       "sin dato explícito de irregularidad")
+    AS ?regularidad
+  )
+}

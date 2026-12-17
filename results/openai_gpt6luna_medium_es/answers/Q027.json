@@ -1,0 +1,1292 @@
+{
+  "head": {
+    "vars": [
+      "property",
+      "propertyType",
+      "listing",
+      "priceUSD",
+      "priceDate"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52636900"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "46000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-03-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52636900"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1655265194"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "65000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52636900"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "46000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-03-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1655265194"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1655265194"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "65000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_43420096"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_43420096"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "65000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1649874558"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1649874558"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "46000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1487525660"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1487525660"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "140000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_10094969"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_10094969"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "42000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-04T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1547558598"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1547558598"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "60000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2024-10-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1637713102"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1637713102"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401309277"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1401309277"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "82000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-06-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_47186970"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_47186970"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "122000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_12554293"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_12554293"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-04T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1288002399"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1288002399"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "52000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1112420858"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1112420858"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "75000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-06-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1104254670"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1104254670"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "120000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-06-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50363180"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_50363180"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1275704602"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1275704602"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-03-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1159949234"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1159949234"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "30000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1306306296"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1306306296"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "41900.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1156210373"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1156210373"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "53500.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1198286680"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1198286680"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "34000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1366297189"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1366297189"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "62000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1401601250"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1401601250"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2025-08-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1245132811"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1245132811"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "32000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-03-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51165451"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_51165451"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_57057642"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_57057642"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_59631486"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Apartment"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_59631486"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "45000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-04-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1375914402"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CondominiumUnit"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1375914402"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "77000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1456716006"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#CondominiumUnit"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1456716006"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "80000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1398824211"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1398824211"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "312000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51537136"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_51537136"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "90000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1399775127"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1399775127"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "78000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1155951623"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1155951623"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "65000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364176873"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1364176873"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "110000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1335394264"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1335394264"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "54000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360186513"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360186513"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "43000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A897933909"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A897933909"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "320000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_53405729"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#House"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_53405729"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "400000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1123810522"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1123810522"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "75500.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1287054352"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1287054352"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "720000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1330681289"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1330681289"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "35000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_52237274"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_52237274"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "420000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_11158191"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site1_11158191"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "42000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-04T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1389383093"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1389383093"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "10000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1467741842"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1467741842"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_50280715"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-05-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360237432"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360237432"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1360031980"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1360031980"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_51838202"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_51838202"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "21000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1364843133"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Land"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_A1364843133"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "9000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-02-01T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_46639008"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Store"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site3_46639008"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "47000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-01-02T00:00:00-03:00"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_1476955"
+        },
+        "propertyType": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#Store"
+        },
+        "listing": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#listing_site2_1476955"
+        },
+        "priceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "20000.0"
+        },
+        "priceDate": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+          "type": "literal",
+          "value": "2026-01-19T00:00:00-03:00"
+        }
+      }
+    ]
+  },
+  "query_id": "Q027",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

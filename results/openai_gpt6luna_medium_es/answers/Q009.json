@@ -1,0 +1,29 @@
+{
+  "head": {
+    "vars": [
+      "month",
+      "averagePriceUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "month": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "9"
+        },
+        "averagePriceUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "34375.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q009",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

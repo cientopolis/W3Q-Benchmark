@@ -1,0 +1,20 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?epoca (COUNT(DISTINCT ?aviso) AS ?cantidadAvisos)
+WHERE {
+  ?aviso a pronto:RealEstateListing ;
+         dcterms:issued ?fecha .
+
+  BIND(xsd:integer(SUBSTR(STR(?fecha), 6, 2)) AS ?mes)
+  BIND(
+    IF(?mes = 12 || ?mes <= 2, "Verano",
+      IF(?mes <= 5, "Otoño",
+        IF(?mes <= 8, "Invierno", "Primavera")))
+    AS ?epoca
+  )
+}
+GROUP BY ?epoca
+ORDER BY DESC(?cantidadAvisos)
+LIMIT 1

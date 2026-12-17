@@ -1,0 +1,29 @@
+{
+  "head": {
+    "vars": [
+      "agency",
+      "agencyLabel",
+      "activeListingsWithPriceDecrease"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "agency": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#account_site3_Deanna_Watts"
+        },
+        "activeListingsWithPriceDecrease": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "5"
+        }
+      }
+    ]
+  },
+  "query_id": "Q029",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

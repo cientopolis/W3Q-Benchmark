@@ -1,0 +1,18 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?property
+WHERE {
+  ?listing sioc:about ?property ;
+           sioc:has_space ?site ;
+           io:hasListingFeature ?price .
+  ?price a io:Price ;
+         io:hasTime ?instant .
+  ?instant time:inXSDDateTimeStamp ?observedAt .
+
+  FILTER(?observedAt >= "2026-02-01T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
+      && ?observedAt <= "2026-05-01T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>)
+}
+GROUP BY ?property
+HAVING (COUNT(DISTINCT ?site) > 1)

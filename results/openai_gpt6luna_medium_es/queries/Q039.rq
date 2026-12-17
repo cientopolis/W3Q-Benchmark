@@ -1,0 +1,19 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?place (COUNT(DISTINCT ?listing) AS ?offerCount)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           dcterms:issued ?issued ;
+           sioc:about ?property .
+  ?property rec:locatedIn ?place .
+  FILTER(
+    xsd:dateTime(?issued) >= "2026-02-01T00:00:00"^^xsd:dateTime &&
+    xsd:dateTime(?issued) <= "2026-05-01T00:00:00"^^xsd:dateTime
+  )
+}
+GROUP BY ?place
+ORDER BY DESC(?offerCount)

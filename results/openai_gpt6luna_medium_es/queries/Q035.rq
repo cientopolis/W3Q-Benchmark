@@ -1,0 +1,83 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?listing ?type ?price
+WHERE {
+  {
+    SELECT ?type
+           (AVG(?latestPrice) AS ?mean)
+           (AVG(?priceSquared) - (AVG(?latestPrice) * AVG(?latestPrice)) AS ?variance)
+    WHERE {
+      {
+        SELECT DISTINCT ?listing ?type ?latestPrice
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?property ;
+                   io:hasListingFeature ?priceFeature .
+          ?property a ?type .
+          ?type rdfs:subClassOf+ rec:RealEstate .
+          ?priceFeature a io:BasePrice ;
+                        io:hasTime ?instant ;
+                        io:hasPriceValue ?priceSpec .
+          ?instant time:inXSDDateTimeStamp ?observationDate .
+          ?priceSpec gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?latestPrice .
+
+          FILTER (?observationDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                  ?observationDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+          FILTER NOT EXISTS {
+            ?listing io:hasListingFeature ?newerPriceFeature .
+            ?newerPriceFeature a io:BasePrice ;
+                               io:hasTime ?newerInstant .
+            ?newerInstant time:inXSDDateTimeStamp ?newerDate .
+            FILTER (?newerDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                    ?newerDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                    ?newerDate > ?observationDate)
+          }
+        }
+      }
+      BIND (?latestPrice * ?latestPrice AS ?priceSquared)
+    }
+    GROUP BY ?type
+  }
+
+  {
+    SELECT DISTINCT ?listing ?type ?price
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?property a ?type .
+      ?type rdfs:subClassOf+ rec:RealEstate .
+      ?priceFeature a io:BasePrice ;
+                    io:hasTime ?instant ;
+                    io:hasPriceValue ?priceSpec .
+      ?instant time:inXSDDateTimeStamp ?observationDate .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?price .
+
+      FILTER (?observationDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+              ?observationDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?newerPriceFeature .
+        ?newerPriceFeature a io:BasePrice ;
+                           io:hasTime ?newerInstant .
+        ?newerInstant time:inXSDDateTimeStamp ?newerDate .
+        FILTER (?newerDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                ?newerDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+                ?newerDate > ?observationDate)
+      }
+    }
+  }
+
+  FILTER ((?price - ?mean) * (?price - ?mean) > ?variance)
+}

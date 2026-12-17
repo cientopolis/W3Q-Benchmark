@@ -1,0 +1,56 @@
+{
+  "head": {
+    "vars": [
+      "property",
+      "streetAddress",
+      "neighborhood"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site1_11158191"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "calle 139 y 508"
+        },
+        "neighborhood": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#barrio_Altos_de_don_carlos_municipality_La_Plata_Buenos_Aires_province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site2_A1389383093"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "Calle 133 Esq. 88 La Raquela"
+        },
+        "neighborhood": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#barrio_La_raquela_municipality_La_Plata_Buenos_Aires_province_Buenos_Aires"
+        }
+      },
+      {
+        "property": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#real_estate_site3_50280715"
+        },
+        "streetAddress": {
+          "type": "literal",
+          "value": "32 y 232"
+        }
+      }
+    ]
+  },
+  "query_id": "Q014",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

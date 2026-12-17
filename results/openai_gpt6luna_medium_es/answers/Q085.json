@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "aviso1",
+      "aviso2",
+      "distancia"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q085",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

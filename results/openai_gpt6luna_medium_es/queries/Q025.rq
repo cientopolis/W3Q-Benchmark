@@ -1,0 +1,33 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?price1, ?price2 .
+
+  ?price1 a io:BasePrice ;
+          io:hasPriceValue ?spec1 ;
+          io:hasTime/time:inXSDDateTimeStamp ?date1 .
+  ?spec1 gr:hasCurrencyValue ?amount1 ;
+         gr:hasCurrency ?currency1 .
+
+  ?price2 a io:BasePrice ;
+          io:hasPriceValue ?spec2 ;
+          io:hasTime/time:inXSDDateTimeStamp ?date2 .
+  ?spec2 gr:hasCurrencyValue ?amount2 ;
+         gr:hasCurrency ?currency2 .
+
+  FILTER (?price1 != ?price2)
+  FILTER (?date1 >= "2025-11-01T00:00:00-03:00"^^xsd:dateTime &&
+          ?date1 <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime &&
+          ?date2 >= "2025-11-01T00:00:00-03:00"^^xsd:dateTime &&
+          ?date2 <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+  FILTER (?date1 != ?date2)
+  FILTER (?amount1 != ?amount2 || ?currency1 != ?currency2)
+}

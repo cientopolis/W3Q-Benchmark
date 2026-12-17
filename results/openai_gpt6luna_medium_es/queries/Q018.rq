@@ -1,0 +1,62 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?usdPerM2) AS ?mediaUSDm2)
+WHERE {
+  {
+    SELECT DISTINCT ?listing ?usdPerM2
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?property a io:Apartment ;
+                geo:hasGeometry/geo:asWKT ?propertyWKT ;
+                io:hasRealEstateFeature ?ageFeature, ?surfaceFeature, ?addressFeature ;
+                pronto:has_number_of_rooms ?bedrooms .
+      ?ageFeature a io:PropertyAge ;
+                  io:hasLiteralValue ?age .
+      ?surfaceFeature a io:TotalSurface ;
+                      io:hasSurfaceValue ?areaSpecification .
+      ?areaSpecification gr:hasValue ?area ;
+                         gr:hasUnitOfMeasurement ?areaUnit .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue/io:municipality
+                        <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+      ?priceFeature a io:Price ;
+                    io:hasPriceValue ?priceSpecification ;
+                    io:hasTime/time:inXSDDateTimeStamp ?priceDate .
+      ?priceSpecification gr:hasCurrency ?currency ;
+                          gr:hasCurrencyValue ?price .
+
+      FILTER(?bedrooms = 2)
+      FILTER(xsd:decimal(?age) >= 30 && xsd:decimal(?age) <= 40)
+      FILTER(xsd:decimal(?area) > 0)
+      FILTER(?areaUnit IN ("m2", "m²", "m^2"))
+      FILTER(?currency = "USD")
+      FILTER(?priceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+             ?priceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp)
+      FILTER(geof:sfWithin(
+        ?propertyWKT,
+        "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-57.968545 -34.900609, -57.975368 -34.906276, -57.96833 -34.911273, -57.961807 -34.905572, -57.968545 -34.900609))"^^geo:wktLiteral
+      ))
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?laterPriceFeature .
+        ?laterPriceFeature a io:Price ;
+                           io:hasTime/time:inXSDDateTimeStamp ?laterPriceDate .
+        FILTER(?laterPriceDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+               ?laterPriceDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+               ?laterPriceDate > ?priceDate)
+      }
+
+      BIND(xsd:decimal(?price) / xsd:decimal(?area) AS ?usdPerM2)
+    }
+  }
+}

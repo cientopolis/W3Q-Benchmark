@@ -1,0 +1,48 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?price) AS ?precioPromedioUSD) (COUNT(?listing) AS ?cantidadAvisos)
+WHERE {
+  {
+    SELECT ?listing (SAMPLE(?amount) AS ?price)
+    WHERE {
+      {
+        SELECT ?listing (MAX(?date) AS ?latestDate)
+        WHERE {
+          ?listing a pronto:RealEstateListing ;
+                   sioc:about ?property ;
+                   io:hasListingFeature ?presaleFeature, ?priceFeature .
+          ?property a io:Apartment ;
+                    io:hasRealEstateFeature ?addressFeature .
+          ?addressFeature a io:Address ;
+                          io:hasAddressValue ?address .
+          ?address io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+          ?presaleFeature a io:PreSale .
+          ?priceFeature a io:Price ;
+                        io:hasPriceValue ?specification ;
+                        io:hasTime ?instant .
+          ?instant time:inXSDDateTimeStamp ?date .
+          ?specification gr:hasCurrency "USD" ;
+                         gr:hasCurrencyValue ?amount .
+          FILTER NOT EXISTS { ?priceFeature a io:MaintenanceFee }
+          FILTER (?date >= "2026-02-01T00:00:00"^^xsd:dateTimeStamp &&
+                  ?date <= "2026-05-01T00:00:00"^^xsd:dateTimeStamp)
+        }
+        GROUP BY ?listing
+      }
+      ?listing io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:Price ;
+                    io:hasPriceValue ?specification ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?latestDate .
+      ?specification gr:hasCurrency "USD" ;
+                     gr:hasCurrencyValue ?amount .
+      FILTER NOT EXISTS { ?priceFeature a io:MaintenanceFee }
+    }
+    GROUP BY ?listing
+  }
+}

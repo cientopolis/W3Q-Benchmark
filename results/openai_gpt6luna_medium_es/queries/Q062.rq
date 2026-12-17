@@ -1,0 +1,46 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?durationDays) AS ?averageDays)
+WHERE {
+  {
+    SELECT ?property (ofn:asDays(?propertyExit - ?propertyEntry) AS ?durationDays)
+    WHERE {
+      {
+        SELECT ?property
+               (MIN(?entryDate) AS ?propertyEntry)
+               (MAX(?listingExit) AS ?propertyExit)
+        WHERE {
+          {
+            SELECT ?property ?listing
+                   (MIN(xsd:dateTime(?issued)) AS ?entryDate)
+                   (MAX(xsd:dateTime(?observationDate)) AS ?lastObservation)
+            WHERE {
+              ?listing a pronto:RealEstateListing ;
+                       dcterms:issued ?issued ;
+                       sioc:about ?property ;
+                       io:hasListingFeature ?priceFeature .
+              ?priceFeature a io:Price ;
+                            io:hasTime ?instant .
+              ?instant time:inXSDDateTimeStamp ?observationDate .
+              ?property io:hasRealEstateFeature ?addressFeature .
+              ?addressFeature a io:Address ;
+                              io:hasAddressValue ?address .
+              ?address io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+            }
+            GROUP BY ?property ?listing
+          }
+          BIND(?lastObservation + "P3M"^^xsd:duration AS ?listingExit)
+        }
+        GROUP BY ?property
+      }
+      FILTER(?propertyExit >= "2025-05-01T00:00:00"^^xsd:dateTime &&
+             ?propertyExit <= "2026-05-01T00:00:00"^^xsd:dateTime)
+    }
+  }
+}

@@ -1,0 +1,42 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?month (AVG(?amount) AS ?averagePriceUSD)
+WHERE {
+  {
+    SELECT ?listing ?month (MAX(?date) AS ?latestDate)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?price .
+      ?property io:hasRealEstateFeature ?addressFeature .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?postalAddress .
+      ?postalAddress io:municipality
+        <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+      ?price a io:BasePrice ;
+             io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?date .
+      FILTER(?date >= "2025-01-01T00:00:00"^^xsd:dateTime &&
+             ?date < "2026-01-01T00:00:00"^^xsd:dateTime)
+      BIND(MONTH(?date) AS ?month)
+    }
+    GROUP BY ?listing ?month
+  }
+
+  ?listing io:hasListingFeature ?latestPrice .
+  ?latestPrice a io:BasePrice ;
+               io:hasTime ?latestInstant ;
+               io:hasPriceValue ?priceSpecification .
+  ?latestInstant time:inXSDDateTimeStamp ?latestDate .
+  ?priceSpecification gr:hasCurrency ?currency ;
+                      gr:hasCurrencyValue ?amount .
+  FILTER(STR(?currency) = "USD")
+}
+GROUP BY ?month
+ORDER BY ASC(AVG(?amount))
+LIMIT 1

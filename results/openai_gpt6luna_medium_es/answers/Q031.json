@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "partido",
+      "nearAvgUSDperM2",
+      "otherAvgUSDperM2",
+      "near_land_is_more_expensive"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q031",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property
+WHERE {
+  ?property a rec:RealEstate ;
+            geo:hasGeometry/geo:asWKT ?propertyWKT .
+
+  ?listing sioc:about ?property ;
+           io:hasListingFeature ?price .
+  ?price a io:Price ;
+         io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+
+  FILTER(
+    ?observedAt >= "2025-12-17T00:00:00-03:00"^^xsd:dateTimeStamp &&
+    ?observedAt <= "2026-03-16T00:00:00-03:00"^^xsd:dateTimeStamp
+  )
+
+  BIND(geof:distance(
+    ?propertyWKT,
+    "POINT(-57.935726 -34.923507)"^^geo:wktLiteral,
+    uom:metre
+  ) AS ?distance)
+
+  FILTER(?distance <= 150)
+}

@@ -1,0 +1,37 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?durationDays) AS ?averagePublicationDays)
+WHERE {
+  {
+    SELECT ?listing (ofn:asDays(?lastObservation - ?issuedDate) AS ?durationDays)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?land ;
+               dcterms:issued ?issued .
+
+      ?land a io:Land .
+
+      BIND(xsd:dateTime(?issued) AS ?issuedDate)
+      FILTER(?issuedDate >= "2024-05-01T00:00:00"^^xsd:dateTime &&
+             ?issuedDate <= "2026-05-01T00:00:00"^^xsd:dateTime)
+
+      {
+        SELECT ?listing (MAX(?observationDate) AS ?lastObservation)
+        WHERE {
+          ?listing io:hasListingFeature ?priceFeature .
+          ?priceFeature a io:Price ;
+                        io:hasTime/time:inXSDDateTimeStamp ?observationDate .
+          FILTER(?observationDate >= "2024-05-01T00:00:00Z"^^xsd:dateTimeStamp &&
+                 ?observationDate <= "2026-05-01T00:00:00Z"^^xsd:dateTimeStamp)
+        }
+        GROUP BY ?listing
+      }
+    }
+  }
+}

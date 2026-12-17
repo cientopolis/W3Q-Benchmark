@@ -1,0 +1,40 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?period (AVG(?amount) AS ?averagePriceUSD)
+WHERE {
+  {
+    SELECT DISTINCT ?period ?listing ?amount
+    WHERE {
+      VALUES (?period ?start ?end) {
+        ("trimestre previo" "2023-09-12T00:00:00-03:00"^^xsd:dateTimeStamp "2023-12-12T00:00:00-03:00"^^xsd:dateTimeStamp)
+        ("trimestre posterior" "2023-12-12T00:00:00-03:00"^^xsd:dateTimeStamp "2024-03-12T00:00:00-03:00"^^xsd:dateTimeStamp)
+      }
+
+      ?listing io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:BasePrice ;
+                    io:hasPriceValue ?spec ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?date .
+      ?spec gr:hasCurrency ?currency ;
+            gr:hasCurrencyValue ?amount .
+
+      FILTER (?date >= ?start && ?date < ?end)
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?newerFeature .
+        ?newerFeature a io:BasePrice ;
+                      io:hasPriceValue ?newerSpec ;
+                      io:hasTime ?newerInstant .
+        ?newerInstant time:inXSDDateTimeStamp ?newerDate .
+        FILTER (?newerDate > ?date && ?newerDate >= ?start && ?newerDate < ?end)
+      }
+
+      FILTER (?currency = "USD")
+    }
+  }
+}
+GROUP BY ?period
+ORDER BY ?period

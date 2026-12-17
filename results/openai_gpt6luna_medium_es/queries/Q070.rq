@@ -1,0 +1,26 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+
+SELECT ?delegation (SAMPLE(?label) AS ?delegationName) (COUNT(DISTINCT ?property) AS ?propertyCount)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           dcterms:issued ?issued .
+
+  ?property a rec:RealEstate ;
+            io:hasRealEstateFeature ?addressFeature .
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?address .
+  ?address io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+           io:town ?delegation .
+
+  FILTER(STRSTARTS(STR(?issued), "2026"))
+
+  OPTIONAL { ?delegation rdfs:label ?label }
+}
+GROUP BY ?delegation
+HAVING(COUNT(DISTINCT ?property) > 5)

@@ -1,0 +1,18 @@
+{
+  "head": {
+    "vars": [
+      "neighborhood",
+      "firstPeriodAverage",
+      "secondPeriodAverage",
+      "thirdPeriodAverage"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q032",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

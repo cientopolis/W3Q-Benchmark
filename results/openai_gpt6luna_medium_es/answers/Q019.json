@@ -1,0 +1,41 @@
+{
+  "head": {
+    "vars": [
+      "promedioOctubre2024",
+      "promedioOctubre2025",
+      "variacionUSD",
+      "variacionPorcentual"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "promedioOctubre2024": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "52000.0"
+        },
+        "promedioOctubre2025": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "variacionUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "-52000.0"
+        },
+        "variacionPorcentual": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "-100.0"
+        }
+      }
+    ]
+  },
+  "query_id": "Q019",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

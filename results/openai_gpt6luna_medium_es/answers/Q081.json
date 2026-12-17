@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "antiguedadPromedio"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "antiguedadPromedio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "15.142857142857142857142857"
+        }
+      }
+    ]
+  },
+  "query_id": "Q081",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

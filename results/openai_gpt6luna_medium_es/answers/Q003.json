@@ -1,0 +1,35 @@
+{
+  "head": {
+    "vars": [
+      "promedioVillaElvira",
+      "promedioCityBell",
+      "diferenciaUSDporM2"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "promedioVillaElvira": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "promedioCityBell": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "167.4609636938404061691732925"
+        },
+        "diferenciaUSDporM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "-167.4609636938404"
+        }
+      }
+    ]
+  },
+  "query_id": "Q003",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

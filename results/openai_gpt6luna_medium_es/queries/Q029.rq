@@ -1,0 +1,60 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?agency ?agencyLabel (COUNT(DISTINCT ?listing) AS ?activeListingsWithPriceDecrease)
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:has_creator ?agency ;
+           io:hasFeature ?firstPrice, ?lastPrice .
+
+  ?firstPrice a io:Price ;
+              io:hasPriceValue ?firstSpec ;
+              io:hasTime/time:inXSDDateTimeStamp ?firstDate .
+  ?firstSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?firstAmount .
+
+  ?lastPrice a io:Price ;
+             io:hasPriceValue ?lastSpec ;
+             io:hasTime/time:inXSDDateTimeStamp ?lastDate .
+  ?lastSpec gr:hasCurrency "USD" ;
+            gr:hasCurrencyValue ?lastAmount .
+
+  FILTER (?lastAmount < ?firstAmount)
+
+  FILTER NOT EXISTS {
+    ?listing io:hasFeature ?earlierPrice .
+    ?earlierPrice a io:Price ;
+                  io:hasPriceValue ?earlierSpec ;
+                  io:hasTime/time:inXSDDateTimeStamp ?earlierDate .
+    ?earlierSpec gr:hasCurrency "USD" .
+    FILTER (?earlierDate < ?firstDate)
+  }
+
+  FILTER NOT EXISTS {
+    ?listing io:hasFeature ?laterPrice .
+    ?laterPrice a io:Price ;
+                io:hasPriceValue ?laterSpec ;
+                io:hasTime/time:inXSDDateTimeStamp ?laterDate .
+    ?laterSpec gr:hasCurrency "USD" .
+    FILTER (?laterDate > ?lastDate)
+  }
+
+  FILTER EXISTS {
+    ?listing io:hasFeature ?activePrice .
+    ?activePrice a io:Price ;
+                 io:hasTime/time:inXSDDateTimeStamp ?activeDate .
+    FILTER (
+      ?activeDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+      ?activeDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime
+    )
+  }
+
+  OPTIONAL { ?agency rdfs:label ?agencyLabel }
+}
+GROUP BY ?agency ?agencyLabel
+HAVING (COUNT(DISTINCT ?listing) >= 5)

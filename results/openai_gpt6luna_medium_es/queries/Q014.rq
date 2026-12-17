@@ -1,0 +1,19 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?property ?streetAddress ?neighborhood
+WHERE {
+  ?property rdf:type io:Land ;
+            io:hasRealEstateFeature ?undividedFeature ;
+            io:hasRealEstateFeature ?addressFeature .
+
+  ?undividedFeature rdf:type io:UndividedLot .
+
+  ?addressFeature rdf:type io:Address ;
+                  io:hasAddressValue ?postalAddress .
+
+  ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                 io:address ?streetAddress .
+
+  OPTIONAL { ?postalAddress io:neighborhood ?neighborhood . }
+}

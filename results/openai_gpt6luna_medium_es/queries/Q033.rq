@@ -1,0 +1,18 @@
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?locality ?localityLabel (COUNT(DISTINCT ?property) AS ?propertyCount)
+WHERE {
+  VALUES ?laPlataDepartment {
+    <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata>
+  }
+  ?locality a ter:Locality ;
+            ter:locatedIn ?laPlataDepartment .
+  ?property a rec:RealEstate ;
+            rec:locatedIn ?locality .
+  OPTIONAL { ?locality rdfs:label ?localityLabel }
+}
+GROUP BY ?locality ?localityLabel
+HAVING (COUNT(DISTINCT ?property) > 10)
+ORDER BY DESC(?propertyCount) ?localityLabel

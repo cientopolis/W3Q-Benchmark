@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "terreno",
+      "barrio",
+      "regularidad"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q066",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

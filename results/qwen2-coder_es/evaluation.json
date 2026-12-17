@@ -570,7 +570,7 @@
       "query_id": "Q004",
       "validation_status": "INVALID",
       "status": "EXEC_ERROR",
-      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 11, column 84.  Encountered: '32' (32), after prefix \"POLYGON\"",
+      "notes": "HTTP 400: MALFORMED QUERY: Lexical error at line 11, column 86.  Encountered: '32' (32), after prefix \"POLYGON\"",
       "row_major_f1": 0.0,
       "row_major_em": 0
     },

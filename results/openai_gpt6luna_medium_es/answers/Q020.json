@@ -1,0 +1,35 @@
+{
+  "head": {
+    "vars": [
+      "presaleAverageUSDPerM2",
+      "otherApartmentsAverageUSDPerM2",
+      "presaleIsCheaper"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "presaleAverageUSDPerM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "otherApartmentsAverageUSDPerM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "presaleIsCheaper": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "false"
+        }
+      }
+    ]
+  },
+  "query_id": "Q020",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

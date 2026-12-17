@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "type",
+      "propertyCount",
+      "averageSurface",
+      "averageRooms",
+      "averageAge"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q078",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

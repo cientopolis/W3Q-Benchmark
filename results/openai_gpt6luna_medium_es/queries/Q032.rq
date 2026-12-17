@@ -1,0 +1,124 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?neighborhood
+       (MAX(IF(?period = 1, ?periodAverage, 0.0)) AS ?firstPeriodAverage)
+       (MAX(IF(?period = 2, ?periodAverage, 0.0)) AS ?secondPeriodAverage)
+       (MAX(IF(?period = 3, ?periodAverage, 0.0)) AS ?thirdPeriodAverage)
+WHERE {
+  {
+    SELECT ?neighborhood ?period (AVG(?price) AS ?periodAverage)
+    WHERE {
+      {
+        SELECT DISTINCT ?neighborhood ?period ?listing ?price
+        WHERE {
+          {
+            BIND(1 AS ?period)
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?property ;
+                     io:hasListingFeature ?basePrice .
+            ?basePrice a io:BasePrice ;
+                       io:hasPriceValue ?priceSpec ;
+                       io:hasTime ?instant .
+            ?priceSpec gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?price .
+            ?instant time:inXSDDateTimeStamp ?observed .
+            ?property io:hasRealEstateFeature ?addressFeature .
+            ?addressFeature a io:Address ;
+                            io:hasAddressValue ?address .
+            ?address io:neighborhood ?neighborhood .
+            FILTER(?observed >= "2025-08-01T00:00:00-03:00"^^xsd:dateTime &&
+                   ?observed <  "2025-11-01T00:00:00-03:00"^^xsd:dateTime)
+            FILTER NOT EXISTS {
+              ?listing io:hasListingFeature ?laterBasePrice .
+              ?laterBasePrice a io:BasePrice ;
+                              io:hasPriceValue ?laterPriceSpec ;
+                              io:hasTime ?laterInstant .
+              ?laterPriceSpec gr:hasCurrency "USD" ;
+                              gr:hasCurrencyValue ?laterPrice .
+              ?laterInstant time:inXSDDateTimeStamp ?laterObserved .
+              FILTER(?laterObserved > ?observed &&
+                     ?laterObserved >= "2025-08-01T00:00:00-03:00"^^xsd:dateTime &&
+                     ?laterObserved <  "2025-11-01T00:00:00-03:00"^^xsd:dateTime)
+            }
+          }
+          UNION
+          {
+            BIND(2 AS ?period)
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?property ;
+                     io:hasListingFeature ?basePrice .
+            ?basePrice a io:BasePrice ;
+                       io:hasPriceValue ?priceSpec ;
+                       io:hasTime ?instant .
+            ?priceSpec gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?price .
+            ?instant time:inXSDDateTimeStamp ?observed .
+            ?property io:hasRealEstateFeature ?addressFeature .
+            ?addressFeature a io:Address ;
+                            io:hasAddressValue ?address .
+            ?address io:neighborhood ?neighborhood .
+            FILTER(?observed >= "2025-11-01T00:00:00-03:00"^^xsd:dateTime &&
+                   ?observed <  "2026-02-01T00:00:00-03:00"^^xsd:dateTime)
+            FILTER NOT EXISTS {
+              ?listing io:hasListingFeature ?laterBasePrice .
+              ?laterBasePrice a io:BasePrice ;
+                              io:hasPriceValue ?laterPriceSpec ;
+                              io:hasTime ?laterInstant .
+              ?laterPriceSpec gr:hasCurrency "USD" ;
+                              gr:hasCurrencyValue ?laterPrice .
+              ?laterInstant time:inXSDDateTimeStamp ?laterObserved .
+              FILTER(?laterObserved > ?observed &&
+                     ?laterObserved >= "2025-11-01T00:00:00-03:00"^^xsd:dateTime &&
+                     ?laterObserved <  "2026-02-01T00:00:00-03:00"^^xsd:dateTime)
+            }
+          }
+          UNION
+          {
+            BIND(3 AS ?period)
+            ?listing a pronto:RealEstateListing ;
+                     sioc:about ?property ;
+                     io:hasListingFeature ?basePrice .
+            ?basePrice a io:BasePrice ;
+                       io:hasPriceValue ?priceSpec ;
+                       io:hasTime ?instant .
+            ?priceSpec gr:hasCurrency "USD" ;
+                       gr:hasCurrencyValue ?price .
+            ?instant time:inXSDDateTimeStamp ?observed .
+            ?property io:hasRealEstateFeature ?addressFeature .
+            ?addressFeature a io:Address ;
+                            io:hasAddressValue ?address .
+            ?address io:neighborhood ?neighborhood .
+            FILTER(?observed >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+                   ?observed <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+            FILTER NOT EXISTS {
+              ?listing io:hasListingFeature ?laterBasePrice .
+              ?laterBasePrice a io:BasePrice ;
+                              io:hasPriceValue ?laterPriceSpec ;
+                              io:hasTime ?laterInstant .
+              ?laterPriceSpec gr:hasCurrency "USD" ;
+                              gr:hasCurrencyValue ?laterPrice .
+              ?laterInstant time:inXSDDateTimeStamp ?laterObserved .
+              FILTER(?laterObserved > ?observed &&
+                     ?laterObserved >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime &&
+                     ?laterObserved <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+            }
+          }
+        }
+      }
+    }
+    GROUP BY ?neighborhood ?period
+  }
+}
+GROUP BY ?neighborhood
+HAVING(
+  COUNT(DISTINCT ?period) = 3 &&
+  MAX(IF(?period = 1, ?periodAverage, 0.0)) >
+  MAX(IF(?period = 2, ?periodAverage, 0.0)) &&
+  MAX(IF(?period = 3, ?periodAverage, 0.0)) >
+  MAX(IF(?period = 2, ?periodAverage, 0.0))
+)

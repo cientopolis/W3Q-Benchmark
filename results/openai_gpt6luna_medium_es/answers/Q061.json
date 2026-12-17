@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "inmobiliaria",
+      "inmueble",
+      "ubicacion"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q061",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

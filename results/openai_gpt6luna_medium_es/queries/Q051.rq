@@ -1,0 +1,10 @@
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+
+SELECT ?sitio (COUNT(DISTINCT ?aviso) AS ?cantidadAvisos)
+WHERE {
+  ?aviso a pronto:RealEstateListing ;
+         sioc:has_space ?sitio .
+}
+GROUP BY ?sitio
+ORDER BY DESC(?cantidadAvisos)

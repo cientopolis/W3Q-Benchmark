@@ -1,0 +1,15 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?inmueble ?wkt
+WHERE {
+  ?inmueble a rec:RealEstate ;
+            geo:hasGeometry/geo:asWKT ?wkt .
+  FILTER(REGEX(STR(?wkt), "^POINT\\s*\\(\\s*[-+]?[0-9]*\\.?[0-9]+\\s+[-+]?[0-9]*\\.?[0-9]+\\s*\\)$", "i"))
+  BIND(REPLACE(STR(?wkt), "^POINT\\s*\\(\\s*|\\s*\\)$", "", "i") AS ?coordenadas)
+  BIND(REPLACE(?coordenadas, "\\s+", " ") AS ?coordenadasNormalizadas)
+  BIND(xsd:double(STRBEFORE(?coordenadasNormalizadas, " ")) AS ?longitud)
+  BIND(xsd:double(STRAFTER(?coordenadasNormalizadas, " ")) AS ?latitud)
+  FILTER(?longitud < -180 || ?longitud > 180 || ?latitud < -90 || ?latitud > 90)
+}

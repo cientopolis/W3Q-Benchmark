@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "property",
+      "type",
+      "roomCat",
+      "ageCat",
+      "areaCat"
+    ]
+  },
+  "results": {
+    "bindings": []
+  },
+  "query_id": "Q060",
+  "category": "empty",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

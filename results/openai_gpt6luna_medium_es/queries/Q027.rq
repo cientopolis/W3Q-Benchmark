@@ -1,0 +1,40 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?property ?propertyType ?listing ?priceUSD ?priceDate
+WHERE {
+  ?listing a pronto:RealEstateListing ;
+           sioc:about ?property ;
+           io:hasListingFeature ?priceFeature .
+  ?property a ?propertyType ;
+            io:hasRealEstateFeature ?addressFeature .
+  VALUES ?propertyType {
+    io:Apartment io:Condominium io:CondominiumUnit io:Farm io:Hotel
+    io:House io:Land io:ParkingLot io:Store io:Warehouse
+  }
+  ?addressFeature a io:Address ;
+                  io:hasAddressValue ?address .
+  ?address io:municipality
+    <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+
+  ?priceFeature a io:BasePrice ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime ?priceInstant .
+  ?priceInstant time:inXSDDateTimeStamp ?priceDate .
+  ?priceSpec gr:hasCurrency ?currency ;
+             gr:hasCurrencyValue ?priceUSD .
+  FILTER(?currency = "USD")
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?newerPriceFeature .
+    ?newerPriceFeature a io:BasePrice ;
+                       io:hasTime ?newerInstant .
+    ?newerInstant time:inXSDDateTimeStamp ?newerDate .
+    FILTER(?newerDate > ?priceDate)
+  }
+}

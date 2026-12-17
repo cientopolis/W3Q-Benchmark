@@ -1,0 +1,35 @@
+{
+  "head": {
+    "vars": [
+      "avgBerisso",
+      "avgLaPlata",
+      "berissoIsCheaper"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "avgBerisso": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "69500.0"
+        },
+        "avgLaPlata": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "55577.777"
+        },
+        "berissoIsCheaper": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "false"
+        }
+      }
+    ]
+  },
+  "query_id": "Q010",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

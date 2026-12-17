@@ -1,0 +1,24 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+
+SELECT (AVG(?propertyAge) AS ?antiguedadPromedio)
+WHERE {
+  {
+    SELECT ?apartment (AVG(xsd:decimal(?ageValue)) AS ?propertyAge)
+    WHERE {
+      ?apartment a io:Apartment ;
+                 io:hasRealEstateFeature ?ageFeature .
+      ?ageFeature a io:PropertyAge ;
+                  io:hasLiteralValue ?ageValue .
+      FILTER(isNumeric(?ageValue))
+
+      FILTER EXISTS {
+        ?apartment io:hasRealEstateFeature ?addressFeature .
+        ?addressFeature a io:Address ;
+                        io:hasAddressValue ?postalAddress .
+        ?postalAddress io:municipality
+          <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+      }
+    }
+    GROUP BY ?apartment
+  }
+}

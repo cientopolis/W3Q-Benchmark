@@ -538,7 +538,7 @@
   },
   "row_major_metrics": {
     "evaluated_questions": 100,
-    "macro_f1": 0.03341119603516189,
+    "macro_f1": 0.03355113527530934,
     "em": 0.0
   },
   "results": [
@@ -1330,8 +1330,8 @@
       "query_id": "Q099",
       "validation_status": "VALID",
       "status": "WRONG_RESULT",
-      "notes": "F1 row-major=0.336977",
-      "row_major_f1": 0.3369770863989891,
+      "notes": "F1 row-major=0.350971",
+      "row_major_f1": 0.3509710104137333,
       "row_major_em": 0
     },
     {

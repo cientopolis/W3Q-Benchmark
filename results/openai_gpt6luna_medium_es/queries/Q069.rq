@@ -1,0 +1,8 @@
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?region ?name
+WHERE {
+  <http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell> ter:locatedIn+ ?region .
+  OPTIONAL { ?region rdfs:label ?name }
+}

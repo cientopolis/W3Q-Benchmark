@@ -1,0 +1,38 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?propertyType (AVG(?daysOnMarket) AS ?averageDaysOnMarket)
+WHERE {
+  {
+    SELECT ?listing ?property ?propertyType (MIN(?observationDate) AS ?entryDate) (MAX(?observationDate) AS ?lastObservationDate)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+      ?priceFeature a io:Price ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?observationDate .
+      ?property rdf:type ?propertyType .
+      ?propertyType rdfs:subClassOf* rec:RealEstate .
+      FILTER (?propertyType != rec:RealEstate)
+    }
+    GROUP BY ?listing ?property ?propertyType
+  }
+
+  BIND(?lastObservationDate + "P3M"^^xsd:duration AS ?exitDate)
+  FILTER (?lastObservationDate >= "2025-11-01T00:00:00-03:00"^^xsd:dateTime)
+  FILTER (?lastObservationDate <= "2026-02-01T00:00:00-03:00"^^xsd:dateTime)
+  FILTER (?exitDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime)
+  FILTER (?exitDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime)
+
+  BIND(ofn:asDays(?exitDate - ?entryDate) AS ?daysOnMarket)
+}
+GROUP BY ?propertyType
+HAVING (AVG(?daysOnMarket) > 365)

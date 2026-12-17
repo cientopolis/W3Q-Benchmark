@@ -1,0 +1,60 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?zona (AVG(?precio) AS ?precioPromedioUSD)
+WHERE {
+  ?listing a <http://sw.cientopolis.org/pronto#RealEstateListing> ;
+           sioc:about ?departamento ;
+           io:hasListingFeature ?priceFeature .
+  ?departamento a io:Apartment ;
+                geo:hasGeometry/geo:asWKT ?propertyWKT .
+  ?priceFeature a io:Price ;
+                io:hasPriceValue ?priceSpec ;
+                io:hasTime/time:inXSDDateTimeStamp ?observedAt .
+  ?priceSpec gr:hasCurrency "USD" ;
+             gr:hasCurrencyValue ?precio .
+
+  FILTER NOT EXISTS { ?priceFeature a io:MaintenanceFee }
+
+  FILTER(
+    ?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+    ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+  )
+
+  BIND(
+    geof:distance(
+      ?propertyWKT,
+      "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932)"^^geo:wktLiteral,
+      uom:metre
+    ) AS ?distancia
+  )
+  FILTER(?distancia <= 3000)
+
+  BIND(
+    IF(?distancia <= 300, "hasta 300 m",
+      IF(?distancia <= 1000, "más de 300 m y hasta 1 km",
+        "más de 1 km y hasta 3 km"
+      )
+    ) AS ?zona
+  )
+
+  FILTER NOT EXISTS {
+    ?listing io:hasListingFeature ?laterPrice .
+    ?laterPrice a io:Price ;
+                io:hasTime/time:inXSDDateTimeStamp ?laterObservedAt .
+    FILTER NOT EXISTS { ?laterPrice a io:MaintenanceFee }
+    FILTER(
+      ?laterObservedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+      ?laterObservedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+      ?laterObservedAt > ?observedAt
+    )
+  }
+}
+GROUP BY ?zona
+ORDER BY ?zona

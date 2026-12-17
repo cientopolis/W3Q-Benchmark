@@ -1,0 +1,102 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?avgHousePrice ?avgApartmentPrice (?avgHousePrice > ?avgApartmentPrice AS ?housesAreMoreExpensive)
+WHERE {
+  {
+    SELECT (AVG(?amount) AS ?avgHousePrice)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?house ;
+               io:hasListingFeature ?price .
+      ?house a io:House ;
+             io:hasRealEstateFeature ?pool .
+      ?pool a io:SwimmingPool ;
+            io:hasLiteralValue ?poolValue .
+      FILTER(?poolValue = true)
+
+      ?house io:hasRealEstateFeature ?addressFeature .
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?postalAddress .
+      ?postalAddress io:town ?town .
+      FILTER(
+        ?town = <http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires>
+        ||
+        EXISTS {
+          ?town rdfs:label ?townName .
+          FILTER(LCASE(STR(?townName)) = "gonnet")
+        }
+      )
+
+      ?price a io:BasePrice ;
+             io:hasPriceValue ?priceSpec ;
+             io:hasTime ?priceInstant .
+      ?priceInstant time:inXSDDateTimeStamp ?observedAt .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?amount .
+      FILTER(
+        ?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime
+        && ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime
+      )
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?laterPrice .
+        ?laterPrice a io:BasePrice ;
+                    io:hasTime ?laterInstant .
+        ?laterInstant time:inXSDDateTimeStamp ?laterObservedAt .
+        FILTER(
+          ?laterObservedAt > ?observedAt
+          && ?laterObservedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime
+        )
+      }
+    }
+  }
+  {
+    SELECT (AVG(?amount) AS ?avgApartmentPrice)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?apartment ;
+               io:hasListingFeature ?price .
+      ?apartment a io:Apartment ;
+                  geo:hasGeometry/geo:asWKT ?apartmentWKT .
+      FILTER(
+        geof:distance(
+          ?apartmentWKT,
+          "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(-57.9566035 -34.9228932)"^^geo:wktLiteral,
+          uom:metre
+        ) <= 500
+      )
+
+      ?price a io:BasePrice ;
+             io:hasPriceValue ?priceSpec ;
+             io:hasTime ?priceInstant .
+      ?priceInstant time:inXSDDateTimeStamp ?observedAt .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?amount .
+      FILTER(
+        ?observedAt >= "2026-02-01T00:00:00-03:00"^^xsd:dateTime
+        && ?observedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime
+      )
+
+      FILTER NOT EXISTS {
+        ?listing io:hasListingFeature ?laterPrice .
+        ?laterPrice a io:BasePrice ;
+                    io:hasTime ?laterInstant .
+        ?laterInstant time:inXSDDateTimeStamp ?laterObservedAt .
+        FILTER(
+          ?laterObservedAt > ?observedAt
+          && ?laterObservedAt <= "2026-05-01T00:00:00-03:00"^^xsd:dateTime
+        )
+      }
+    }
+  }
+}

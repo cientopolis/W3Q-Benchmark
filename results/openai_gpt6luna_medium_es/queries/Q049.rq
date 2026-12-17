@@ -1,0 +1,12 @@
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+
+SELECT ?barrio (COUNT(DISTINCT ?inmueble) AS ?cantidadInmuebles)
+WHERE {
+  ?barrio a ter:GatedNeighborhood ;
+          ter:locatedIn+ <http://sw.cientopolis.org/inmontology/ter#Departamento_06441_La_Plata> .
+  ?inmueble a rec:RealEstate ;
+            rec:locatedIn ?barrio .
+}
+GROUP BY ?barrio
+ORDER BY DESC(?cantidadInmuebles)

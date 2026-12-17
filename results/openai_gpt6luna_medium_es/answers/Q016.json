@@ -1,0 +1,19 @@
+{
+  "head": {
+    "vars": [
+      "apartmentsMoreExpensive",
+      "apartmentMeanUSD",
+      "houseMeanUSD"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {}
+    ]
+  },
+  "query_id": "Q016",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

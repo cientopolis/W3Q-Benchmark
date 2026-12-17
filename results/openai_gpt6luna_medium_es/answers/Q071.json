@@ -1,0 +1,187 @@
+{
+  "head": {
+    "vars": [
+      "delegacion",
+      "numeroInmuebles",
+      "precioPromedioUSD",
+      "areaPromedioM2"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "delegacion": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Villa_Elisa_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "numeroInmuebles": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "75500.0"
+        },
+        "areaPromedioM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "900"
+        }
+      },
+      {
+        "delegacion": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_762_Villa_Elisa"
+        },
+        "numeroInmuebles": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "75500.0"
+        },
+        "areaPromedioM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "900"
+        }
+      },
+      {
+        "delegacion": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_City_Bell_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "numeroInmuebles": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "227500.0"
+        },
+        "areaPromedioM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "1103"
+        }
+      },
+      {
+        "delegacion": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_765_City_Bell"
+        },
+        "numeroInmuebles": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "227500.0"
+        },
+        "areaPromedioM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "1103"
+        }
+      },
+      {
+        "delegacion": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Parque_Sicardi_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "numeroInmuebles": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "areaPromedioM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "400"
+        }
+      },
+      {
+        "delegacion": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_793_Villa_Garibaldi_Parque_Sicardi"
+        },
+        "numeroInmuebles": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "25000.0"
+        },
+        "areaPromedioM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "400"
+        }
+      },
+      {
+        "delegacion": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology#town_Abasto_municipality_La_Plata_province_Buenos_Aires"
+        },
+        "numeroInmuebles": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "areaPromedioM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "300"
+        }
+      },
+      {
+        "delegacion": {
+          "type": "uri",
+          "value": "http://sw.cientopolis.org/inmontology/ter#Localidad_763_Abasto"
+        },
+        "numeroInmuebles": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "precioPromedioUSD": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "type": "literal",
+          "value": "11000.0"
+        },
+        "areaPromedioM2": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "300"
+        }
+      }
+    ]
+  },
+  "query_id": "Q071",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

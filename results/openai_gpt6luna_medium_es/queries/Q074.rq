@@ -1,0 +1,42 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?locality (AVG(?landArea) AS ?averageLandArea) (COUNT(?land) AS ?numberOfLands)
+WHERE {
+  {
+    SELECT ?locality ?land (MAX(?areaValue) AS ?landArea)
+    WHERE {
+      ?land a io:Land ;
+            io:hasRealEstateFeature ?address, ?surface .
+      ?address a io:Address ;
+               io:hasAddressValue ?postalAddress .
+      ?postalAddress io:town ?locality .
+      ?surface a io:LandSurface ;
+               io:hasSurfaceValue ?size .
+      ?size gr:hasValue ?areaValue .
+      FILTER(isNumeric(?areaValue))
+
+      FILTER EXISTS {
+        ?listing a pronto:RealEstateListing ;
+                 sioc:about ?land ;
+                 io:hasListingFeature ?price .
+        ?price a io:Price ;
+               io:hasTime ?instant .
+        ?instant time:inXSDDateTimeStamp ?observationDate .
+        FILTER(
+          ?observationDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+          ?observationDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+        )
+      }
+    }
+    GROUP BY ?locality ?land
+  }
+}
+GROUP BY ?locality
+ORDER BY DESC(?averageLandArea)
+LIMIT 1

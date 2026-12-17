@@ -1,0 +1,41 @@
+{
+  "head": {
+    "vars": [
+      "precio_cerca_estacion",
+      "precio_centro",
+      "diferencia",
+      "mismo_precio"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "precio_cerca_estacion": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "precio_centro": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "diferencia": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "type": "literal",
+          "value": "0.0"
+        },
+        "mismo_precio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  },
+  "query_id": "Q084",
+  "category": "ok",
+  "generation_status": "VALID",
+  "attempt_count": 1,
+  "validation_errors": []
+}

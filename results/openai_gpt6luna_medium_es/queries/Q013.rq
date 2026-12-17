@@ -1,0 +1,60 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (AVG(?ratio) AS ?precioUSDporM2)
+WHERE {
+  {
+    SELECT DISTINCT ?listing (?amount / ?areaValue AS ?ratio)
+    WHERE {
+      ?listing a pronto:RealEstateListing ;
+               sioc:about ?property ;
+               io:hasListingFeature ?priceFeature .
+
+      ?property a io:Land ;
+                io:hasRealEstateFeature ?landSurface ;
+                io:hasRealEstateFeature ?addressFeature .
+
+      ?landSurface a io:LandSurface ;
+                   io:hasSurfaceValue ?areaSpec .
+      ?areaSpec gr:hasValue ?areaValue ;
+                gr:hasUnitOfMeasurement ?areaUnit .
+      FILTER(LCASE(STR(?areaUnit)) IN ("m2", "m²"))
+      FILTER(?areaValue > 0)
+
+      ?addressFeature a io:Address ;
+                      io:hasAddressValue ?postalAddress .
+      ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> ;
+                     io:neighborhood ?neighborhood .
+      ?neighborhood a io:GatedNeighborhood .
+
+      ?priceFeature a io:Price ;
+                    io:hasPriceValue ?priceSpec ;
+                    io:hasTime ?instant .
+      ?instant time:inXSDDateTimeStamp ?observedAt .
+      ?priceSpec gr:hasCurrency "USD" ;
+                 gr:hasCurrencyValue ?amount .
+
+      {
+        SELECT ?listing (MAX(?candidateDate) AS ?latestDate)
+        WHERE {
+          ?listing io:hasListingFeature ?candidatePrice .
+          ?candidatePrice a io:Price ;
+                          io:hasPriceValue ?candidateSpec ;
+                          io:hasTime ?candidateInstant .
+          ?candidateInstant time:inXSDDateTimeStamp ?candidateDate .
+          FILTER(
+            ?candidateDate >= "2026-02-01T00:00:00-03:00"^^xsd:dateTimeStamp &&
+            ?candidateDate <= "2026-05-01T00:00:00-03:00"^^xsd:dateTimeStamp
+          )
+        }
+        GROUP BY ?listing
+      }
+
+      FILTER(?observedAt = ?latestDate)
+    }
+  }
+}

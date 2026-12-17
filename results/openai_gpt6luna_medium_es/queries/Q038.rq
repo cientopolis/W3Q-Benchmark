@@ -1,0 +1,16 @@
+PREFIX ter: <http://sw.cientopolis.org/inmontology/ter#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?place ?label
+WHERE {
+  ?place a ter:Region .
+  OPTIONAL { ?place rdfs:label ?label }
+  FILTER NOT EXISTS {
+    ?listing a pronto:RealEstateListing ;
+             sioc:about ?property .
+    ?property rec:locatedIn+ ?place .
+  }
+}

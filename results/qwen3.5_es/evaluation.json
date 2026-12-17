@@ -513,14 +513,14 @@
   },
   "summary": {
     "EXEC_ERROR": 94,
-    "INVALID_QUERY": 5,
-    "WRONG_RESULT": 1
+    "WRONG_RESULT": 2,
+    "INVALID_QUERY": 4
   },
   "pipeline_summary": {
     "questions_with_nonempty_gold": 100,
     "invalid_generations": 99,
-    "invalid_queries_without_nonempty_result": 99,
-    "invalid_queries_with_nonempty_result": 0,
+    "invalid_queries_without_nonempty_result": 98,
+    "invalid_queries_with_nonempty_result": 1,
     "generation_errors": 0,
     "validated_queries": 1,
     "validated_query_outcomes": {
@@ -531,7 +531,7 @@
       "missing_answer": 0
     },
     "invalid_query_nonempty_outcomes": {
-      "wrong_result": 0,
+      "wrong_result": 1,
       "correct": 0
     }
   },
@@ -824,8 +824,8 @@
     {
       "query_id": "Q036",
       "validation_status": "INVALID",
-      "status": "INVALID_QUERY",
-      "notes": "['[UNBOUND_VARIABLE] ?listingIRI is projected but not in scope']",
+      "status": "WRONG_RESULT",
+      "notes": "F1 row-major=0.000000",
       "row_major_f1": 0.0,
       "row_major_em": 0
     },

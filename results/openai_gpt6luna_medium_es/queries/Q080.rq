@@ -1,0 +1,66 @@
+PREFIX io: <http://sw.cientopolis.org/inmontology#>
+PREFIX rec: <https://w3id.org/rec/core/>
+PREFIX pronto: <http://sw.cientopolis.org/pronto#>
+PREFIX gr: <http://purl.org/goodrelations/v1#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?type ?areaRange ?roomRange ?ageRange (COUNT(DISTINCT ?property) AS ?propertyCount)
+WHERE {
+  {
+    SELECT DISTINCT ?property ?type ?areaRange ?roomRange ?ageRange
+    WHERE {
+      ?property a ?type ;
+                io:hasRealEstateFeature ?totalSurface, ?propertyAge ;
+                pronto:has_number_of_rooms ?rooms .
+      ?type rdfs:subClassOf+ rec:RealEstate .
+
+      {
+        ?property rec:locatedIn+ <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+      }
+      UNION
+      {
+        ?property io:hasRealEstateFeature ?addressFeature .
+        ?addressFeature a io:Address ;
+                        io:hasAddressValue ?postalAddress .
+        ?postalAddress io:municipality <http://sw.cientopolis.org/inmontology#municipality_La_Plata_province_Buenos_Aires> .
+      }
+
+      ?totalSurface a io:TotalSurface ;
+                    io:hasSurfaceValue ?size .
+      ?size gr:hasValue ?area ;
+            gr:hasUnitOfMeasurement ?unit .
+      FILTER(isNumeric(?area) && STR(?unit) IN ("m2", "m²"))
+
+      ?propertyAge a io:PropertyAge ;
+                   io:hasLiteralValue ?age .
+      FILTER(isNumeric(?age) && isNumeric(?rooms))
+
+      BIND(xsd:decimal(?area) AS ?areaValue)
+      BIND(xsd:decimal(?age) AS ?ageValue)
+      BIND(xsd:decimal(?rooms) AS ?roomValue)
+
+      BIND(
+        IF(?areaValue < 50, "Menos de 50 m²",
+          IF(?areaValue < 100, "50 a menos de 100 m²",
+            IF(?areaValue < 150, "100 a menos de 150 m²",
+              IF(?areaValue < 200, "150 a menos de 200 m²", "200 m² o más"))))
+        AS ?areaRange
+      )
+      BIND(
+        IF(?roomValue < 2, "1 ambiente",
+          IF(?roomValue < 3, "2 ambientes", "3 o más ambientes"))
+        AS ?roomRange
+      )
+      BIND(
+        IF(?ageValue <= 5, "0–5 años",
+          IF(?ageValue <= 10, "6–10 años",
+            IF(?ageValue <= 20, "11–20 años", "Más de 20 años")))
+        AS ?ageRange
+      )
+    }
+  }
+}
+GROUP BY ?type ?areaRange ?roomRange ?ageRange
+ORDER BY DESC(?propertyCount)
+LIMIT 1
