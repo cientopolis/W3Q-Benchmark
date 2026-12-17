@@ -316,7 +316,7 @@
     "query_file": "Q079.rq"
   },
   {
-    "Question NL": "What is the typical real estate product in La Plata?",
+    "Question NL": "What is the typical property profile in La Plata?",
     "query_file": "Q080.rq"
   },
   {
@@ -376,15 +376,15 @@
     "query_file": "Q094.rq"
   },
   {
-    "Question NL": "What is the typical real estate product in popular neighborhoods?",
+    "Question NL": "What is the typical property profile in popular neighborhoods?",
     "query_file": "Q095.rq"
   },
   {
-    "Question NL": "What is the typical real estate product in La Plata's urban core?",
+    "Question NL": "What is the typical property profile in La Plata's urban core?",
     "query_file": "Q096.rq"
   },
   {
-    "Question NL": "Is the typical real estate product in La Plata's urban core the same now as it was two years ago?",
+    "Question NL": "Is the typical property profile in La Plata's urban core the same now as it was two years ago?",
     "query_file": "Q097.rq"
   },
   {
